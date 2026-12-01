@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.cache/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+# The real AD1C country file is never committed (research R6); synthetic fixtures are.
+*.dat
+!fixtures/cty/**/*.dat
+!test/fixtures/**/*.dat

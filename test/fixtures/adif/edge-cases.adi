@@ -1,0 +1,16 @@
+Synthetic ADIF fixture for War Machines tests (no real contacts).
+<ADIF_VER:5>3.1.4 <PROGRAMID:6>WSJT-X
+<EOH>
+<call:5>OH2XO <gridsquare:4>KP20 <mode:3>FT8 <qso_date:8>20261102 <time_on:6>123900 <band:3>20m <freq:9>14.075948 <station_callsign:6>M0TEST <my_gridsquare:6>IO91WM <eor>
+<call:6>DL1ABC <gridsquare:6>JO31ab <mode:3>FT8 <qso_date:8>20261103 <time_on:4>0800 <band:3>40m <station_callsign:8>M0TEST/P <eor>
+<call:5>F4XYZ <mode:3>FT8 <qso_date:8>20261103 <time_on:6>090000 <band:3>20m <station_callsign:6>M0TEST <my_gridsquare:4>IO91 <eor>
+<call:5>I2ABC <gridsquare:4>JN45 <mode:4>MFSK <submode:3>FT8 <qso_date:8>20261104 <time_on:6>101010 <freq:6>14.074 <eor>
+<call:5>S51AA <gridsquare:4>JN76 <mode:4>MFSK <submode:3>FT4 <qso_date:8>20261104 <time_on:6>111111 <band:3>20m <eor>
+<call:5>OK1AB <gridsquare:4>JO70 <mode:3>SSB <qso_date:8>20261104 <time_on:6>121212 <band:3>20m <eor>
+<call:5>W1AW  <gridsquare:4>FN31 <mode:3>FT8 <qso_date:8>20261105 <time_on:6>131313 <band:3>17m <eor>
+<CALL:5>HA5XX<GRIDSQUARE:4>JN97<MODE:3>FT8<QSO_DATE:8:D>20261105<TIME_ON:6>141414<BAND:3>15M<OPERATOR:6>M0TEST<EOR>
+<call:5>OE1AB <gridsquare:4>JN88 <mode:3>FT8 <qso_date:8>20261106 <time_on:6>151515 <band:3>20m <station_callsign:5>G4ZZZ <eor>
+<call:5>SP3AB <gridsquare:4>JO82 <mode:3>FT8 <qso_date:8>20261231 <time_on:6>235959 <band:3>20m <eor>
+<call:5>OH2XO <gridsquare:4>KP20 <mode:3>FT8 <qso_date:8>20261102 <time_on:6>123900 <band:3>20m <freq:9>14.075948 <station_callsign:6>M0TEST <eor>
+<call:5>PA0AB <gridsquare:4>JO22 <mode:3>FT8 <qso_date:8>20261107 <time_on:6>161616 <band:2>6m <name:6>Jürgen <eor>
+<call:5>ON4AB <gridsquare:4>JO20 <mode:3>FT8 <qso_date:8>20261108
