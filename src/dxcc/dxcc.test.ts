@@ -80,9 +80,21 @@ describe('lookup', () => {
     expect(entityOf('F/M1DST/P')).toBe('F');
     expect(entityOf('EA8/DL1ABC')).toBe('EA8');
     expect(entityOf('DL1ABC/EA8')).toBe('EA8');
+    expect(entityOf('G4ABC/P2')).toBe('P2');
+    expect(entityOf('DL1ABC/VE3')).toBe('VE');
+  });
+  it('does not read free-text suffixes as a country (real logs: /SUB, /AWARD, /JAMBOREE, /5WQRP)', () => {
+    expect(entityOf('DL5EN/R')).toBe('DL'); // rover, not Russia
+    expect(entityOf('DL1ABC/PAX')).toBe('DL'); // starts with PA, but isn't a prefix
+    expect(entityOf('PA6RCG/GALA')).toBe('PA');
+    expect(entityOf('IT9ABC/FOO')).toBe('IT9');
+    expect(entityOf('EA1SS/PAQRP')).toBe('EA');
+  });
+  it('lets the first of two designators decide', () => {
+    expect(entityOf('IT9ABC/I/F')).toBe('I');
   });
   it('ignores suffix designators that do not change the entity', () => {
-    for (const call of ['M1DST/P', 'M1DST/M', 'M1DST/A', 'M1DST/QRP', 'G4ABC/LH']) expect(entityOf(call), call).toBe('G');
+    for (const call of ['M1DST/P', 'M1DST/M', 'M1DST/A', 'M1DST/R', 'M1DST/QRP', 'G4ABC/LH']) expect(entityOf(call), call).toBe('G');
     expect(entityOf('GM3ZET/P')).toBe('GM/s');
   });
   it('treats maritime and aeronautical mobile as no entity', () => {
@@ -123,6 +135,13 @@ describe('wpxPrefix (CQ WPX rules V.C.1)', () => {
     ['N8BJQ/J', 'N8'],
     ['N8BJQ/QRP', 'N8'],
     ['N8BJQ/3', 'N3'],
+    ['N8BJQ/R', 'N8'],
+    ['KH6XX/W0', 'W0'],
+    ['IT9MRM/SUB', 'IT9'],
+    ['IQ8GT/AWARD', 'IQ8'],
+    ['IQ8TJ/DX80', 'IQ8'],
+    ['UT6HN/QRP4W', 'UT6'],
+    ['IK8NKQ/I/RM', 'I0'],
     ['', null],
     ['@@', null],
   ];

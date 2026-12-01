@@ -1,9 +1,8 @@
 /** Country lookup (contracts/dxcc.md "Lookup algorithm"). Pure and deterministic. */
 import { baseCallsign, normalizeCallsign } from '../ham/callsign.js';
+import { looksLikeDesignator, OPERATING_SUFFIXES } from './designator.js';
 import type { Alias, CountryTable, LookupResult } from './types.js';
 
-/** Suffix designators that never change the entity. */
-const NEUTRAL_SUFFIXES = new Set(['P', 'M', 'A', 'QRP', 'QRPP', 'LH', 'B', 'J', 'E']);
 
 function longestPrefix(table: CountryTable, s: string): { key: string; alias: Alias } | null {
   for (let len = s.length; len > 0; len--) {
@@ -51,12 +50,13 @@ export function lookup(table: CountryTable, input: string): LookupResult {
   let deciding = base;
   let callArea: string | null = null;
   for (const seg of segments) {
-    if (seg === base || NEUTRAL_SUFFIXES.has(seg)) continue;
+    if (seg === base || OPERATING_SUFFIXES.has(seg)) continue;
     if (/^\d$/.test(seg)) {
       callArea = seg;
       continue;
     }
-    if (longestPrefix(table, seg)) deciding = seg; // a location designator such as F, EA8 or VP2E
+    // The first location designator (F, EA8, VP2E…) decides; free text such as /SUB or /AWARD doesn't.
+    if (deciding === base && looksLikeDesignator(seg) && longestPrefix(table, seg)) deciding = seg;
   }
 
   if (deciding === base) {

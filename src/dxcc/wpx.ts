@@ -4,12 +4,14 @@
  * - A portable designator becomes the prefix; one without digits gets a zero after its second
  *   letter (after its only letter for a one-letter designator: documented interpretation).
  * - A call without digits gets a zero after its first two letters.
- * - /P /M /MM /AM /A /E /J /QRP and similar are not prefixes.
+ * - /P /M /MM /AM /A /E /J /R /QRP and similar are not prefixes, nor is free text that doesn't have
+ *   the shape of a prefix (/SUB, /AWARD, /QRP4W: see designator.ts). The first designator wins.
  * - A single-digit designator replaces the call's digit (documented interpretation).
  */
 import { baseCallsign, normalizeCallsign } from '../ham/callsign.js';
+import { looksLikeDesignator } from './designator.js';
 
-const IGNORED = new Set(['P', 'M', 'MM', 'AM', 'A', 'E', 'J', 'QRP', 'QRPP', 'LH', 'B']);
+const IGNORED = new Set(['P', 'M', 'MM', 'AM', 'A', 'E', 'J', 'R', 'QRP', 'QRPP', 'LH', 'B']);
 
 function prefixOf(call: string): string {
   const m = /^([A-Z0-9]*?\d+)[A-Z]+$/.exec(call);
@@ -32,7 +34,7 @@ export function wpxPrefix(input: string): string | null {
   const call = normalizeCallsign(input);
   const base = baseCallsign(call) ?? lettersOnlyCall(call);
   if (base === null) return null;
-  const others = call.split('/').filter((s) => s !== base && !IGNORED.has(s));
+  const others = call.split('/').filter((s) => s !== base && !IGNORED.has(s) && (/^\d$/.test(s) || looksLikeDesignator(s)));
   const designator = others[0];
   if (designator === undefined) return prefixOf(base);
   if (/^\d$/.test(designator)) {
