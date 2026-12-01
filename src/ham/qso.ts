@@ -121,7 +121,10 @@ export function normalizeQso(input: QsoInput): NormalizeResult {
   if (station !== null && !isValidCallsign(station)) return { ok: false, reason: 'INVALID_STATION_CALLSIGN' };
   // An unusable OPERATOR is ignored rather than rejecting the QSO (it is optional metadata).
   const operatorOk = operator !== null && isValidCallsign(operator) ? operator : null;
-  const gridRaw = opt(input.grid);
+  // FT8 loggers sometimes save the sign-off "RR73" as the locator. It is a real square (in the
+  // Arctic Ocean) but never meant as one, so it counts as no locator.
+  const gridLogged = opt(input.grid);
+  const gridRaw = gridLogged && gridLogged.toUpperCase() !== 'RR73' ? gridLogged : undefined;
   const parsed = gridRaw ? parseLocator(gridRaw) : null;
   const locatorStatus: LocatorStatus = !gridRaw ? 'missing' : parsed ? 'valid' : 'invalid';
   const qso: NormalizedQso = {

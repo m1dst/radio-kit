@@ -6,9 +6,14 @@
  * station callsigns are matched by base callsign (clarification C-2).
  */
 
-/** Prefix (1–4 alphanumerics) + one digit + optional alphanumerics + final letter. */
-const BASE_CALL_RE = /^[A-Z0-9]{1,4}[0-9][A-Z0-9]{0,4}[A-Z]$/;
-const SEGMENT_RE = /^[A-Z0-9]{1,8}$/;
+/**
+ * Prefix (1–4 alphanumerics) + one digit + up to 8 more alphanumerics ending in a letter, which
+ * admits special-event calls such as LY100RADIO, DA2026SKI, SP1956POZ and YO1BRANCUSI; or a
+ * digit-led prefix followed only by letters, such as the UN's 4UNR. Relaxed after real club logs
+ * showed these being rejected (Worked All, Scrabble 2026 replay).
+ */
+const BASE_CALL_RE = /^(?:[A-Z0-9]{1,4}[0-9][A-Z0-9]{0,7}[A-Z]|[0-9][A-Z]{2,5})$/;
+const SEGMENT_RE = /^[A-Z0-9]{1,13}$/;
 export const MAX_CALLSIGN_LENGTH = 20;
 
 export function normalizeCallsign(input: string): string {
@@ -21,7 +26,7 @@ function hasLetterAndDigit(s: string): boolean {
 
 /** True for a bare licence callsign (no `/` designators). Input must already be normalised. */
 export function isValidBaseCallsign(call: string): boolean {
-  return call.length >= 3 && call.length <= 12 && BASE_CALL_RE.test(call) && hasLetterAndDigit(call);
+  return call.length >= 3 && call.length <= 13 && BASE_CALL_RE.test(call) && hasLetterAndDigit(call);
 }
 
 /**

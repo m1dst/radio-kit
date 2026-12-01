@@ -16,11 +16,11 @@ import {
 } from './index.js';
 
 describe('callsigns', () => {
-  it.each(['M0IEP', '2E0LMI', 'G4ZAM', 'DL1ABC', 'K1A', 'GB13COL', '4X4AA', 'OH2XO', 'VK2ABC'])('accepts base callsign %s', (c) => {
+  it.each(['M0IEP', '2E0LMI', 'G4ZAM', 'DL1ABC', 'K1A', 'GB13COL', '4X4AA', 'OH2XO', 'VK2ABC', 'LY100RADIO', 'DA2026SKI', 'SP1956POZ', 'YO1BRANCUSI', 'TM101WARD', 'DA3650JAHR', '4UNR'])('accepts base callsign %s', (c) => {
     expect(isValidBaseCallsign(c)).toBe(true);
     expect(isValidCallsign(c)).toBe(true);
   });
-  it.each(['', 'ABC', '1234', 'M0', 'DL1ABC!', 'TOOLONGCALLSIGN123', 'G4ZAM/P/X/Y'])('rejects %s', (c) => {
+  it.each(['', 'ABC', '1234', 'M0', 'DL1ABC!', 'TOOLONGCALLSIGN123', 'G4ZAM/P/X/Y', 'TNX', 'RR73;', 'EA9367'])('rejects %s', (c) => {
     expect(isValidCallsign(c)).toBe(false);
   });
   it('normalises case and whitespace', () => {
@@ -34,6 +34,8 @@ describe('callsigns', () => {
     ['OH2/G4ZAM', 'G4ZAM'],
     ['M0IEP/QRP', 'M0IEP'],
     ['M0IEP', 'M0IEP'],
+    ['EA1SS/5WQRP', 'EA1SS'],
+    ['LY100RADIO/P', 'LY100RADIO'],
   ])('base callsign of %s is %s', (full, base) => {
     expect(baseCallsign(full)).toBe(base);
   });
@@ -135,6 +137,8 @@ describe('QSO normalisation', () => {
   it('keeps missing/invalid locators as eligible contacts (consume allowance, no shot)', () => {
     expect(normalizeQso({ ...base, grid: undefined })).toMatchObject({ ok: true, qso: { locator: null, locatorStatus: 'missing' } });
     expect(normalizeQso({ ...base, grid: 'XX99' })).toMatchObject({ ok: true, qso: { locator: null, locatorStatus: 'invalid' } });
+    // An FT8 sign-off saved as the locator is no locator.
+    for (const grid of ['RR73', 'rr73']) expect(normalizeQso({ ...base, grid })).toMatchObject({ ok: true, qso: { locator: null, locatorStatus: 'missing' } });
   });
   it('rejects invalid worked callsigns and datetimes', () => {
     expect(normalizeQso({ ...base, call: '??' })).toMatchObject({ ok: false, reason: 'INVALID_CALLSIGN' });
