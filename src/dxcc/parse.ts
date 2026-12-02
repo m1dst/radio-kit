@@ -7,6 +7,7 @@
 import { CONTINENTS, CountryFileError, type Alias, type AliasOverrides, type Continent, type CountryFile, type Entity } from './types.js';
 
 const VERSION_RE = /^VER(\d{4})(\d{2})(\d{2})$/;
+const PLAIN_RE = /^=?[A-Z0-9/]+$/;
 const ALIAS_RE = /^(=?)([A-Z0-9/]+)((?:\(\d+\)|\[\d+\]|<-?[\d.]+\/-?[\d.]+>|\{[A-Z]{2}\}|~-?[\d.]+~)*)$/;
 
 function num(text: string, line: number, what: string): number {
@@ -49,6 +50,7 @@ export function parseCountryFile(text: string, opts: { source: string }): Countr
   let current = -1;
   let open = false; // inside an alias list that has not seen ';'
   let openedAt = 0;
+  const primaries = new Set<string>();
 
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
@@ -65,7 +67,8 @@ export function parseCountryFile(text: string, opts: { source: string }): Countr
       if (!primaryRaw) throw new CountryFileError(lineNo, 'missing primary prefix');
       const waeOnly = primaryRaw.startsWith('*');
       const primaryPrefix = waeOnly ? primaryRaw.slice(1) : primaryRaw;
-      if (entities.some((e) => e.primaryPrefix === primaryPrefix)) throw new CountryFileError(lineNo, `duplicate primary prefix "${primaryPrefix}"`);
+      if (primaries.has(primaryPrefix)) throw new CountryFileError(lineNo, `duplicate primary prefix "${primaryPrefix}"`);
+      primaries.add(primaryPrefix);
       entities.push({
         primaryPrefix,
         name: fields[0]!.trim(),
@@ -91,11 +94,21 @@ export function parseCountryFile(text: string, opts: { source: string }): Countr
     for (const part of body.split(',')) {
       const token = part.trim().toUpperCase();
       if (token === '') continue;
-      const m = ALIAS_RE.exec(token);
-      if (!m) throw new CountryFileError(lineNo, `malformed alias "${part.trim()}"`);
-      const exact = m[1] === '=';
-      const name = m[2]!;
-      const overrides = parseOverrides(m[3] ?? '', lineNo);
+      // Fast path: most aliases are a bare prefix (or =CALL) with no overrides.
+      let exact: boolean;
+      let name: string;
+      let overrides: AliasOverrides;
+      if (PLAIN_RE.test(token)) {
+        exact = token.charCodeAt(0) === 61; // '='
+        name = exact ? token.slice(1) : token;
+        overrides = {};
+      } else {
+        const m = ALIAS_RE.exec(token);
+        if (!m) throw new CountryFileError(lineNo, `malformed alias "${part.trim()}"`);
+        exact = m[1] === '=';
+        name = m[2]!;
+        overrides = m[3] ? parseOverrides(m[3], lineNo) : {};
+      }
       if (exact) {
         const v = VERSION_RE.exec(name);
         if (v) {

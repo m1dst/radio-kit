@@ -42,7 +42,8 @@ const LT = 0x3c; // <
 const GT = 0x3e; // >
 const MAX_ERRORS = 200;
 
-const decoder = new TextDecoder('utf-8', { fatal: false });
+// ignoreBOM stated explicitly (its default) so the file also typechecks against @cloudflare/workers-types.
+const decoder = new TextDecoder('utf-8', { fatal: false, ignoreBOM: false });
 
 function isWhitespace(b: number): boolean {
   return b === 0x20 || b === 0x09 || b === 0x0a || b === 0x0d;
