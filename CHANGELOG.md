@@ -9,6 +9,14 @@ Local, unpublished work pulled forward by Worked All features 003 and 004 (001 t
   `checkSanity`, `isNewer`, `peekVersionMarker`), staged parsing (`splitCountryFile`,
   `mergeCompiledTables`) (001 T035, T036, T042, T043; Worked All 003).
 - `ops`: `openD1` over wrangler's `getPlatformProxy`, local or remote (Worked All 003).
+- `ops`: product-neutral backup and restore (Worked All 008; re-derived from War Machines'
+  scripts, which are unchanged): `createBackup` (SQL export plus a manifest without personal
+  data), `restoreBackup` (checksum, a "newer site" check by migrations, a guarded non-empty
+  target with a pre-restore backup, drop in foreign-key order, load through a D1 binding with
+  bound parameters, migrate, verify; recovery advice on a part-way failure), `encryptBackup` /
+  `decryptBackup` (AES-256-GCM, scrypt, a product's 6-byte magic), `dropOrder`, the dump format
+  (`splitStatements`, `parseInsert`, `dumpDatabase`), and a `WranglerRunner`. War Machines keeps
+  its own copy until its owner adopts these.
 - `http`: router, JSON body limits, error envelope, security headers, origin check, request log
   (001 T063, T068; Worked All 004).
 - `auth`: `defineProductIdentity`, `createAuth(identity, policy)`, access keys, recovery codes,
