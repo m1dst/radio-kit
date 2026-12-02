@@ -12,7 +12,10 @@
     "./ham": "./src/ham/index.ts",
     "./dxcc": "./src/dxcc/index.ts",
     "./testing": "./src/testing/index.ts",
-    "./ops": "./src/ops/index.ts"
+    "./ops": "./src/ops/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./http": "./src/http/index.ts",
+    "./web": "./src/web/index.ts"
   },
   "scripts": {
     "test": "vitest run",
@@ -22,13 +25,22 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.2",
     "@cloudflare/workers-types": "^5.20261129.1",
     "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.15.0",
     "fast-check": "^4.3.0",
     "globals": "^17.14.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
@@ -40,10 +52,14 @@
     "workerd@1.20261129.1": true
   },
   "peerDependencies": {
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.170.0",
+    "react": ">=19"
   },
   "peerDependenciesMeta": {
     "wrangler": {
+      "optional": true
+    },
+    "react": {
       "optional": true
     }
   }

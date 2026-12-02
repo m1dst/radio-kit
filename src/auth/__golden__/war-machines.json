@@ -1,0 +1,119 @@
+{
+  "source": {
+    "repository": "War Machines",
+    "commit": "048f1eab5d07ff15015ce04025e4b991fc921d4a"
+  },
+  "keys": [
+    {
+      "raw": "0123456789ABCDEFGHJKMNPQRS",
+      "display": "WM-0123-4567-89AB-CDEF-GHJK-MNPQ-RS"
+    },
+    {
+      "raw": "TVWXYZ0123456789ABCDEFGHJK",
+      "display": "WM-TVWX-YZ01-2345-6789-ABCD-EFGH-JK"
+    },
+    {
+      "raw": "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "display": "WM-ZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZ"
+    }
+  ],
+  "normalise": [
+    {
+      "input": "wm-0123-4567-89ab-cdef-ghjk-mnpq-rs",
+      "raw": "0123456789ABCDEFGHJKMNPQRS"
+    },
+    {
+      "input": " WM 0123 4567 89AB CDEF GHJK MNPQ RS ",
+      "raw": "0123456789ABCDEFGHJKMNPQRS"
+    },
+    {
+      "input": "o123456789abcdefghjkmnpqrs",
+      "raw": "0123456789ABCDEFGHJKMNPQRS"
+    },
+    {
+      "input": "O123456789ABCDEFGHJKMNPQRU",
+      "raw": null
+    }
+  ],
+  "accessKeyVerifiers": [
+    {
+      "raw": "0123456789ABCDEFGHJKMNPQRS",
+      "verifier": "sha256:1de7f006abbc967661450be2240ba720073c9e557ee333483ee94ee7af7db516"
+    },
+    {
+      "raw": "TVWXYZ0123456789ABCDEFGHJK",
+      "verifier": "sha256:56a97619359cfab817f661e616d4ca07db66fc35e2db326b4a36873d4564aa46"
+    },
+    {
+      "raw": "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "verifier": "sha256:6eb2848c50ab9ba5bdb61c080b2514ca171b6e5133ceb5621770c91be23ce639"
+    }
+  ],
+  "recoveryCodeVerifiers": [
+    {
+      "raw": "0123456789ABCDEFGHJKMNPQRS",
+      "verifier": "sha256:0d9e8c6e29f1a43192b23f1de7b7e815b4aab1677b4613e7798f131d1e47798c"
+    },
+    {
+      "raw": "TVWXYZ0123456789ABCDEFGHJK",
+      "verifier": "sha256:94aadb0edf1b58d14c1e822f2e89ed58473165780275356aa96d9529064b30e4"
+    },
+    {
+      "raw": "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "verifier": "sha256:12a1fd3cdfcd32cf76f8a4cb869d5b793a649a6318f6c48cf20fe34ded4f93c2"
+    }
+  ],
+  "sessionHashes": [
+    {
+      "token": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a813c02054520f6d6576faae80213455896cf6f9b12f4194c83028733b9a702b"
+    },
+    {
+      "token": "abababababababababababababababababababababababababababababababab",
+      "hash": "09f67378353efb8dceaedab085e7d3bb29f324021051f6283b99c010a4046d2a"
+    },
+    {
+      "token": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "hash": "288f1c43fd6c9a41472d69187c02d3c10dcc66b507d99f63c2d0b493e3925d40"
+    }
+  ],
+  "ipHashes": [
+    {
+      "ip": "203.0.113.7",
+      "salt": "test-salt",
+      "hash": "bce5df9e5b445736a0ff8ffbddfc6154"
+    },
+    {
+      "ip": "2001:db8::1",
+      "salt": "unsalted:war-machines",
+      "hash": "ec58327265ab219ef192fde70a89fd6b"
+    }
+  ],
+  "crockford": [
+    {
+      "bytes": [
+        11,
+        48,
+        85,
+        122,
+        159,
+        196,
+        233,
+        14,
+        51,
+        88,
+        125,
+        162,
+        199,
+        236,
+        17,
+        54,
+        91
+      ],
+      "text": "1CR5AYMZRKMGWCTRFPHCFV0H6S"
+    }
+  ],
+  "cookie": "__Host-wm_session=abababababababababababababababababababababababababababababababab; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax",
+  "clearCookie": "__Host-wm_session=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax",
+  "sessionTtlSeconds": 2592000
+}

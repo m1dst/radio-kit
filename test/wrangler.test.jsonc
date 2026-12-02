@@ -1,0 +1,8 @@
+// Test-only Wrangler config for radio-kit's workers project. No real ids or secrets.
+{
+  "name": "radio-kit-test",
+  "main": "auth-worker.ts",
+  "compatibility_date": "2026-11-20",
+  "d1_databases": [{ "binding": "DB", "database_name": "radio-kit-test", "database_id": "00000000-0000-0000-0000-000000000000" }],
+  "vars": { "ENVIRONMENT": "test", "INSTALLATION_ID": "test", "IP_HASH_SALT": "test-salt" }
+}
