@@ -20,12 +20,12 @@ export default defineConfig({
       { test: { name: 'ops', include: ['src/ops/**/*.test.ts'], environment: 'node' } },
       {
         plugins: [cloudflareTest({ wrangler: { configPath: './test/wrangler.test.jsonc' } })],
-        test: { name: 'workers', include: ['src/{auth,http}/**/*.test.ts'], setupFiles: [here('./test/workers-setup.ts')] },
+        test: { name: 'workers', include: ['src/{auth,http,imports}/**/*.test.ts'], setupFiles: [here('./test/workers-setup.ts')] },
       },
       {
         plugins: [react()],
         // Node's own (experimental) web storage would shadow jsdom's window.localStorage.
-        test: { name: 'web', include: ['src/web/**/*.test.tsx'], environment: 'jsdom', execArgv: ['--no-experimental-webstorage'] },
+        test: { name: 'web', include: ['src/web/**/*.test.{ts,tsx}'], environment: 'jsdom', execArgv: ['--no-experimental-webstorage'] },
       },
     ],
   },

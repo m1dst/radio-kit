@@ -16,6 +16,16 @@ Local, unpublished work pulled forward by Worked All features 003 and 004 (001 t
 - `web`: router, API client, remembered key, `KeyDialog` (with an optional password-manager form),
   `RememberKeyCheckbox` (001 T078, T081; Worked All 004).
 - Test projects `pure`, `ops`, `workers`, `web` (001 T006).
+- `imports`: the idempotent, resumable batch protocol moved from War Machines (ADR-0011):
+  `parseImportBatch`, `handleImportBatch` over a product `ImportStore`, `importStatus`,
+  `recentImports`; scope ids are opaque (War Machines months, Worked All contests)
+  (001 T064, T069; Worked All 005). Differences from War Machines' route: the import row is
+  claimed before the batch is prepared, so concurrent first batches of one upload share one id
+  (War Machines could fail a foreign key there); stores may report in-batch duplicates and read
+  each batch's D1 results (`afterApply`, for rows-written accounting).
+- `web`: `sendImport` (ordered batches, resume from `batchesReceived`, bounded retries; reads the
+  HTTP shape `ImportBatchResponse`, with the import as `import`) and
+  `newImportToken` (Worked All 005).
 
 ### Changed (contract)
 - `audit_log` is no longer a kit-required table: `auth` writes audit rows only through
