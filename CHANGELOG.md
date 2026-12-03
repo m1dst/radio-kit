@@ -17,6 +17,9 @@ Local, unpublished work pulled forward by Worked All features 003 and 004 (001 t
   `decryptBackup` (AES-256-GCM, scrypt, a product's 6-byte magic), `dropOrder`, the dump format
   (`splitStatements`, `parseInsert`, `dumpDatabase`), and a `WranglerRunner`. War Machines keeps
   its own copy until its owner adopts these.
+- `random`: a seeded, platform-independent PRNG (cyrb128 → xoshiro128**: `Prng` with
+  `nextUint32`, `nextInt`, `shuffle`), re-derived from War Machines' game engine (unchanged), for
+  Worked All 011's Bingo cards. War Machines keeps its copy until its owner adopts this one.
 - `ops`: setup, deploy, doctor and CI tooling (Worked All 009; re-derived from War Machines'
   scripts, which are unchanged): account and D1 operations (`whoami`, `listD1`/`findD1`/`ensureD1`,
   `d1Info`, `applyMigrations`, `pendingMigrations`, `secretNames`, `putSecret` with the value on

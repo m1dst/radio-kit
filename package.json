@@ -16,7 +16,8 @@
     "./auth": "./src/auth/index.ts",
     "./http": "./src/http/index.ts",
     "./web": "./src/web/index.ts",
-    "./imports": "./src/imports/index.ts"
+    "./imports": "./src/imports/index.ts",
+    "./random": "./src/random/index.ts"
   },
   "scripts": {
     "test": "vitest run",

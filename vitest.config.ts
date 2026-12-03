@@ -16,7 +16,7 @@ const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'pure', include: ['src/{adif,ham,dxcc,testing}/**/*.test.ts', 'test/**/*.test.ts'], environment: 'node' } },
+      { test: { name: 'pure', include: ['src/{adif,ham,dxcc,testing,random}/**/*.test.ts', 'test/**/*.test.ts'], environment: 'node' } },
       { test: { name: 'ops', include: ['src/ops/**/*.test.ts'], environment: 'node' } },
       {
         plugins: [cloudflareTest({ wrangler: { configPath: './test/wrangler.test.jsonc' } })],
