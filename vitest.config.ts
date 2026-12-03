@@ -17,7 +17,8 @@ export default defineConfig({
   test: {
     projects: [
       { test: { name: 'pure', include: ['src/{adif,ham,dxcc,testing,random}/**/*.test.ts', 'test/**/*.test.ts'], environment: 'node' } },
-      { test: { name: 'ops', include: ['src/ops/**/*.test.ts'], environment: 'node' } },
+      // ops tests start local Wrangler databases: 5 s isn't enough on a busy machine (Worked All 013).
+      { test: { name: 'ops', include: ['src/ops/**/*.test.ts'], environment: 'node', testTimeout: 60_000, hookTimeout: 60_000 } },
       {
         plugins: [cloudflareTest({ wrangler: { configPath: './test/wrangler.test.jsonc' } })],
         test: { name: 'workers', include: ['src/{auth,http,imports}/**/*.test.ts'], setupFiles: [here('./test/workers-setup.ts')] },

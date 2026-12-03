@@ -2,9 +2,18 @@
 
 ## Unreleased
 
-Local, unpublished work pulled forward by Worked All features 003 and 004 (001 tasks noted).
+## 0.1.0 — 2026-12-03
+
+The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks
+noted), until now used through a local folder link.
+
+### Known gaps
+- No ESLint configuration yet, so `npm run lint` doesn't run; the release check runs typecheck and
+  tests only.
 
 ### Added
+- `scripts/release-check.ts` (`npm run release:check`): version, changelog, a clean tree, no
+  existing tag, typecheck and tests; prints the owner's push and tag steps (Worked All 013).
 - `dxcc`: `diffCountryFiles`, `mergeDiffs`, update checks (`checkForUpdate`, `fetchCountryFile`,
   `checkSanity`, `isNewer`, `peekVersionMarker`), staged parsing (`splitCountryFile`,
   `mergeCompiledTables`) (001 T035, T036, T042, T043; Worked All 003).
