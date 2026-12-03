@@ -21,3 +21,30 @@ export {
   type CreateBackupOptions,
 } from './backup.js';
 export { restoreBackup, RestoreRefused, type RestoreOptions, type RestoreReport, type TargetClass } from './restore.js';
+export { wranglerBinPath, wranglerRunnerFor, type WranglerRunOptions } from './wrangler-runner.js';
+export { isValidCustomDomain, renderWranglerConfig, type RenderValues } from './config-render.js';
+export { changedFiles, fileAtRevision, resolveBase, trackedFiles, type ChangedFile } from './git.js';
+export { destructiveProblem, forwardOnlyProblems, migrationProblems, namingProblems, type MigrationCheckOptions } from './checks/migrations.js';
+export { formatFinding, KIT_RULES, redact, scanFiles, scanText, type Finding, type PortabilityConfig, type PortabilityRule } from './checks/portability.js';
+export { rollbackNoteProblems, rollbackSection } from './checks/rollback-note.js';
+export {
+  applyMigrations,
+  CloudflareLimitError,
+  d1Info,
+  deployWorker,
+  ensureD1,
+  findD1,
+  listD1,
+  parseJsonOutput,
+  parseWorkersDevUrl,
+  pendingMigrations,
+  putSecret,
+  secretNames,
+  timeTravelBookmark,
+  whoami,
+  type D1Info,
+  type Env as WranglerEnv,
+  type WhoAmI,
+} from './cloudflare.js';
+export { buildId, productVersion, type BuildIdOptions, type VersionOptions } from './version.js';
+export { runSmoke, waitForHealthy, waitForVersion, type SmokeCheck, type SmokeResult, type WaitOptions } from './smoke.js';

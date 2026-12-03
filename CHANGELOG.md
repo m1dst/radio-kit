@@ -17,6 +17,15 @@ Local, unpublished work pulled forward by Worked All features 003 and 004 (001 t
   `decryptBackup` (AES-256-GCM, scrypt, a product's 6-byte magic), `dropOrder`, the dump format
   (`splitStatements`, `parseInsert`, `dumpDatabase`), and a `WranglerRunner`. War Machines keeps
   its own copy until its owner adopts these.
+- `ops`: setup, deploy, doctor and CI tooling (Worked All 009; re-derived from War Machines'
+  scripts, which are unchanged): account and D1 operations (`whoami`, `listD1`/`findD1`/`ensureD1`,
+  `d1Info`, `applyMigrations`, `pendingMigrations`, `secretNames`, `putSecret` with the value on
+  stdin, `deployWorker` with new secrets in a temporary 0600 file, `timeTravelBookmark`,
+  `CloudflareLimitError`), `renderWranglerConfig` and `isValidCustomDomain`, `productVersion` and
+  `buildId`, smoke helpers (`waitForHealthy`, `waitForVersion`, `runSmoke`), git helpers
+  (`resolveBase`, `changedFiles`, `trackedFiles`, `fileAtRevision`), and the CI checks
+  (`migrationProblems`, the portability scan with `KIT_RULES`, `rollbackNoteProblems`). The
+  `WranglerRunner` takes `stdin` and `env`; `wranglerRunnerFor(bin)` and `wranglerBinPath()` are new.
 - `http`: router, JSON body limits, error envelope, security headers, origin check, request log
   (001 T063, T068; Worked All 004).
 - `auth`: `defineProductIdentity`, `createAuth(identity, policy)`, access keys, recovery codes,
