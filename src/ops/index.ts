@@ -52,8 +52,10 @@ export { kitPinProblems, type KitPinInput, type KitPinResult } from './kit-pin.j
 export {
   assertDatabaseOwner,
   assertInstallation,
+  databaseOwner,
   databaseOwnerProblem,
   InstallationRefused,
+  type DatabaseOwner,
   installationProblem,
   type QueryableD1,
 } from './installation-guards.js';

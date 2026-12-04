@@ -8,7 +8,16 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { ProductIdentity } from '../auth/identity.js';
-import { assertDatabaseOwner, assertInstallation, databaseOwnerProblem, InstallationRefused, installationProblem, openD1, type OpenD1Result } from './index.js';
+import {
+  assertDatabaseOwner,
+  assertInstallation,
+  databaseOwner,
+  databaseOwnerProblem,
+  InstallationRefused,
+  installationProblem,
+  openD1,
+  type OpenD1Result,
+} from './index.js';
 
 const root = mkdtempSync(join(tmpdir(), 'radio-kit-isolation-'));
 const configPath = join(root, 'wrangler.jsonc');
@@ -69,6 +78,16 @@ describe('the database guard', () => {
   it('refuses the other product’s database, naming both first migrations', async () => {
     const p = await databaseOwnerProblem(beta.db, '0001_alpha.sql', 'shared-id-db');
     expect(p).toMatch(/shared-id-db holds another product's data.*0001_beta\.sql.*0001_alpha\.sql.*Nothing was changed/);
+    expect(await databaseOwner(beta.db, '0001_alpha.sql')).toEqual({ owner: 'other', first: '0001_beta.sql' });
+    expect(await databaseOwner(alpha.db, '0001_alpha.sql')).toEqual({ owner: 'ours' });
+  });
+
+  it('refuses tables without a migration history, and an empty history beside other tables', async () => {
+    const bare = await database('bare', [], 0);
+    await bare.db.prepare('CREATE TABLE things (id INTEGER PRIMARY KEY)').run();
+    expect(await databaseOwnerProblem(bare.db, '0001_alpha.sql')).toMatch(/tables but no migration history/);
+    await bare.db.prepare('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE)').run();
+    expect(await databaseOwner(bare.db, '0001_alpha.sql')).toEqual({ owner: 'other', first: null });
   });
 
   it('a refused deploy changes neither database', async () => {
