@@ -46,13 +46,33 @@ describe('release check', () => {
     expect(out).toContain('✓ CHANGELOG.md has "## 0.1.0 — 2026-12-04"');
     expect(out).toContain('✓ working tree clean');
     expect(out).toContain('✓ tag v0.1.0 not yet created');
+    expect(out).toContain('✓ lint passes');
+    expect(out).toContain('✓ format check passes');
     expect(out).toContain('✓ typecheck and tests pass');
     for (const step of ['git push origin main', 'git tag -a v0.1.0 -m "radio-kit 0.1.0"', 'git push origin v0.1.0', 'RADIO_KIT_TOKEN'])
       expect(out).toContain(step);
     expect(ran).toEqual([
+      ['npm', 'run', 'lint'],
+      ['npm', 'run', 'format:check'],
       ['npm', 'run', 'typecheck'],
       ['npm', 'test'],
     ]);
+  });
+
+  // Worked All 018 (FR-003): lint and the format check are release steps, named when they fail.
+  it('a lint problem fails, names the step and runs nothing after it', () => {
+    ran.length = 0;
+    const r = releaseCheck(repo(), { runTests: true, run: (cmd, args) => (ran.push([cmd, ...args]), args[1] === 'lint' ? 1 : 0) });
+    expect(r.ok).toBe(false);
+    expect(r.lines.join('\n')).toMatch(/✗ npm run lint failed \(lint\)/);
+    expect(ran).toEqual([['npm', 'run', 'lint']]);
+    expect(r.lines.join('\n')).not.toContain('git push');
+  });
+
+  it('a formatting difference fails and names the step', () => {
+    const r = releaseCheck(repo(), { runTests: true, run: (_cmd, args) => (args[1] === 'format:check' ? 1 : 0) });
+    expect(r.ok).toBe(false);
+    expect(r.lines.join('\n')).toMatch(/✗ npm run format:check failed \(format check\)/);
   });
 
   it('a pre-release version fails', () => {
@@ -90,11 +110,14 @@ describe('release check', () => {
     expect(r.lines.join('\n')).toMatch(/✗ npm test failed/);
   });
 
-  it('--skip-tests skips typecheck and tests', () => {
+  it('--skip-tests skips typecheck and tests, not lint or the format check', () => {
     ran.length = 0;
     const r = releaseCheck(repo(), { runTests: false, run: passing });
     expect(r.ok).toBe(true);
-    expect(ran).toEqual([]);
+    expect(ran).toEqual([
+      ['npm', 'run', 'lint'],
+      ['npm', 'run', 'format:check'],
+    ]);
     expect(r.lines.join('\n')).toContain('typecheck and tests skipped (--skip-tests)');
   });
 });

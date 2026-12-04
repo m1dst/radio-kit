@@ -5,6 +5,7 @@
  * - a changelog heading for it;
  * - a clean working tree;
  * - no existing tag for it;
+ * - lint and the format check (Worked All 018; `--skip-tests` doesn't skip them);
  * - typecheck and tests.
  *
  * It never pushes or tags. When everything passes it prints the owner's remaining steps.
@@ -61,9 +62,19 @@ export function releaseCheck(root: string, opts: { runTests: boolean; run?: Runn
   if (git('tag', '--list', tag).trim()) fail(`tag ${tag} already exists (already tagged)`);
   else lines.push(`✓ tag ${tag} not yet created`);
 
+  // Worked All 018 (FR-003): lint and the format check, which `--skip-tests` doesn't skip.
+  const run = opts.run ?? npmRun;
+  for (const [name, args] of [
+    ['lint', ['run', 'lint']],
+    ['format check', ['run', 'format:check']],
+  ] as const) {
+    if (!ok) break;
+    if (run('npm', [...args], root) !== 0) fail(`npm ${args.join(' ')} failed (${name})`);
+    else lines.push(`✓ ${name} passes`);
+  }
+
   if (!opts.runTests) lines.push('– typecheck and tests skipped (--skip-tests)');
   else if (ok) {
-    const run = opts.run ?? npmRun;
     if (run('npm', ['run', 'typecheck'], root) !== 0) fail('npm run typecheck failed');
     else if (run('npm', ['test'], root) !== 0) fail('npm test failed');
     else lines.push('✓ typecheck and tests pass');
