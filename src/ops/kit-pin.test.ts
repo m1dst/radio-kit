@@ -82,3 +82,45 @@ describe('kit pin', () => {
     expect(kitPinProblems({ packageJson: { name: 'x' }, packageLock: null }).problems.join('\n')).toMatch(/isn't a dependency/);
   });
 });
+
+describe('check-kit-pin command', () => {
+  it('reads the folder, prints one line per problem, and exits 1 only when refused', async () => {
+    const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const { main } = await import('./check-kit-pin.js');
+    const d = mkdtempSync(join(tmpdir(), 'kit-pin-'));
+    try {
+      writeFileSync(join(d, 'package.json'), JSON.stringify(pkg('file:../radio-kit')));
+      const out: string[] = [];
+      expect(
+        main(
+          [],
+          d,
+          (l) => out.push(l),
+          (l) => out.push(l),
+        ),
+      ).toBe(0);
+      expect(
+        main(
+          ['--strict'],
+          d,
+          (l) => out.push(l),
+          (l) => out.push(l),
+        ),
+      ).toBe(1);
+      expect(out.join('\n')).toMatch(/not released yet[\s\S]*✗ .*folder link[\s\S]*✗ no package-lock\.json/);
+    } finally {
+      rmSync(d, { recursive: true, force: true });
+    }
+  });
+
+  it('knows when it is the program, also through a link (real paths compared)', async () => {
+    const { isProgram } = await import('./check-kit-pin.js');
+    const { fileURLToPath, pathToFileURL } = await import('node:url');
+    const self = fileURLToPath(new URL('./check-kit-pin.ts', import.meta.url));
+    expect(isProgram(self, pathToFileURL(self).href)).toBe(true);
+    expect(isProgram(undefined, pathToFileURL(self).href)).toBe(false);
+    expect(isProgram(fileURLToPath(import.meta.url), pathToFileURL(self).href)).toBe(false);
+  });
+});

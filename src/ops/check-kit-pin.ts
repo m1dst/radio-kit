@@ -3,7 +3,7 @@
  * (Worked All 018; 001 T050): reads package.json and package-lock.json in the current folder.
  * Exit 0 when released (or a folder link in local mode), 1 with one line per problem.
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kitPinProblems } from './kit-pin.js';
@@ -21,4 +21,17 @@ export function main(argv: string[], cwd = process.cwd(), log = console.log, err
   return r.state === 'refused' ? 1 : 0;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+/** True when this file is the program, also when run through a linked node_modules folder. */
+export function isProgram(argv1: string | undefined, moduleUrl: string): boolean {
+  if (!argv1) return false;
+  const real = (p: string) => {
+    try {
+      return realpathSync(p);
+    } catch {
+      return resolve(p);
+    }
+  };
+  return real(argv1) === real(fileURLToPath(moduleUrl));
+}
+
+if (isProgram(process.argv[1], import.meta.url)) process.exitCode = main(process.argv.slice(2));
