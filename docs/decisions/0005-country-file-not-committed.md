@@ -19,8 +19,9 @@ and a committed copy goes stale between commits.
 - The project is safe whatever the file's terms turn out to be. Confirming AD1C's terms in a
   browser stays an owner step before release.
   - *Update 2026-12-04 (Worked All 020):* the owner reports that the country files are distributed
-    under a permissive MIT-style licence. The site refuses automated reads (HTTP 403), so the owner
-    had it read with ChatGPT; nobody here has seen the licence text itself. The decision stands:
+    under a permissive MIT-style licence, stated at https://www.country-files.com/copyright/. The
+    site refuses automated reads (HTTP 403, that page included), so the owner had it read with
+    ChatGPT; the licence text itself isn't copied here. The decision stands:
     the file is still downloaded, not committed, because a committed copy goes stale. If a copy is
     ever redistributed (bundled, or committed as a fixture), its licence and copyright notice go
     with it, as MIT-style licences require. The ADIF specification's terms are still to be
