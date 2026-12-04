@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.1.0 — 2026-12-04
+
+The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks
+noted), until now used through a local folder link. Prepared on 2026-12-03; the work of Worked All
+016–020, done before any tag, is part of it (owner decision, 2026-12-04).
+
 ### Added
 - Browser-safe subpaths `./http/errors`, `./auth/keys` and `./imports/types`, for code compiled
   for both the browser and the Worker without Workers types (War Machines spec 011, Worked All 017).
@@ -30,40 +36,11 @@
   addresses or tokens, in the kit's code (Worked All 018; 001 T049).
 - Decision records `docs/decisions/0001`–`0005`, and a pull-request template with Consumer impact
   and Rollback (Worked All 018; 001 T008, T051).
-
 - `dxcc` (feature): the reference corpus, `buildCorpus`, `runCorpus` and `SPECIAL_CASES`, and
   `npm run corpus -- --cty <file>` (Worked All 020; 001 T046). The AD1C file VER20261130 agrees
   7,615/7,615 (`docs/corpus/cty-VER20261130.md`; the file itself is never committed).
 - `npm run bench`: the country lookup's speed in workerd (Worked All 020; 001 T045). Load ≤ 3 ms
   (001's 2 ms, settled by the owner), 500 lookups < 1 ms.
-
-### Changed
-- `dxcc` (feature, minor typing change): a compiled table loads as a read-only view over the parsed
-  JSON instead of copying every prefix into a `Map`: load in workerd 4.4 ms → about 2 ms, results
-  identical (Worked All 020). Consumer impact: `CountryTable.aliases` and `exactCalls` are
-  `ReadonlyMap` (a `CountryFile` from the parser keeps `Map`); both products compile unchanged.
-- `npm test` names its four projects, so the benchmark stays opt-in.
-- Formatting: every file matches Prettier; byte-compared fixtures (`src/auth/__golden__`,
-  `fixtures`) are excluded instead of reformatted (Worked All 018).
-- `typescript` is an optional peer dependency (the no-duplicates scan parses code with it).
-- The DXCC tests use a synthetic callsign (Worked All 018, forkability).
-
-### Consumer impact (Worked All 018)
-- Additive. Products should run `check:kit-pin` and `check:no-duplicates` in their checks, and call
-  the installation guards in setup, deploy and doctor before any change; both products now do.
-
-### Notes for consumers
-- War Machines (spec 011, Worked All 017) now uses the kit throughout. No kit setting changed for
-  it: its backups pass the magic `WMBAK2` through `BackupProduct`, and its Wrangler commands use the
-  default runner. The accepted differences D1–D19 are in Worked All's
-  `specs/017-war-machines-on-kit/contracts/differences.md`.
-
-## 0.1.0 — 2026-12-03
-
-The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks
-noted), until now used through a local folder link.
-
-### Added
 - `scripts/release-check.ts` (`npm run release:check`): version, changelog, a clean tree, no
   existing tag, typecheck and tests; prints the owner's push and tag steps (Worked All 013).
 - `dxcc`: `diffCountryFiles`, `mergeDiffs`, update checks (`checkForUpdate`, `fetchCountryFile`,
@@ -108,7 +85,26 @@ noted), until now used through a local folder link.
   HTTP shape `ImportBatchResponse`, with the import as `import`) and
   `newImportToken` (Worked All 005).
 
+### Changed
+- `dxcc` (feature, minor typing change): a compiled table loads as a read-only view over the parsed
+  JSON instead of copying every prefix into a `Map`: load in workerd 4.4 ms → about 2 ms, results
+  identical (Worked All 020). Consumer impact: `CountryTable.aliases` and `exactCalls` are
+  `ReadonlyMap` (a `CountryFile` from the parser keeps `Map`); both products compile unchanged.
+- `npm test` names its four projects, so the benchmark stays opt-in.
+- Formatting: every file matches Prettier; byte-compared fixtures (`src/auth/__golden__`,
+  `fixtures`) are excluded instead of reformatted (Worked All 018).
+- `typescript` is an optional peer dependency (the no-duplicates scan parses code with it).
+- The DXCC tests use a synthetic callsign (Worked All 018, forkability).
+
 ### Changed (contract)
 - `audit_log` is no longer a kit-required table: `auth` writes audit rows only through
   `AuthPolicy.audit`, which receives facts (player id, callsign, action) so each product formats
   its own row. War Machines keeps its table and needs no migration.
+
+### Notes for consumers
+- Additive. Products should run `check:kit-pin` and `check:no-duplicates` in their checks, and call
+  the installation guards in setup, deploy and doctor before any change; both products now do.
+- War Machines (spec 011, Worked All 017) now uses the kit throughout. No kit setting changed for
+  it: its backups pass the magic `WMBAK2` through `BackupProduct`, and its Wrangler commands use the
+  default runner. The accepted differences D1–D19 are in Worked All's
+  `specs/017-war-machines-on-kit/contracts/differences.md`.

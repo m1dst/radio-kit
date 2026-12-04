@@ -3,7 +3,7 @@
 Shared amateur-radio and platform foundations for SDARC club websites:
 [War Machines](https://github.com/m1dst/warmachines) and Worked All.
 
-> **Status:** 0.1.0 prepared, not yet tagged; both products use it through a folder link until the
+> **Status:** 0.1.0 prepared (2026-12-04), not yet tagged; both products use it through a folder link until the
 > owner releases it. See Worked All `specs/001-radio-kit-foundations/` for the specification,
 > plan and tasks.
 
