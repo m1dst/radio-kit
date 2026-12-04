@@ -21,3 +21,5 @@ export {
 } from './update.js';
 export type { FetchOptions, FetchRejectReason, FetchResult, SanityFailure, UpdateRejectReason, UpdateResult } from './update.js';
 export { mergeCompiledTables, splitCountryFile } from './split.js';
+export { buildCorpus, runCorpus, SPECIAL_CASES } from './corpus.js';
+export type { Corpus, CorpusCall, CorpusExpectation, CorpusReport, SpecialCase } from './corpus.js';
