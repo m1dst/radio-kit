@@ -58,7 +58,7 @@ standard for exchange of data between ham radio software packages available from
 vendors", and the specification is produced by the ADIF Developers Group, open to developers, by
 majority vote. The kit implements the format (reading and writing ADIF) and doesn't copy the
 specification's text. Not checked: the ADIF resources pages, the PROGRAMID register and the
-developers' group.
+developers' group. The owner accepted this on 2026-12-04, closing 001 T056.
 
 ## Alternatives
 - Committing `cty.dat`: stale between commits (the licence would allow it with its notice: owner report, 2026-12-04).
