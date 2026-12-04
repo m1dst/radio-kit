@@ -49,3 +49,11 @@ export {
 export { buildId, productVersion, type BuildIdOptions, type VersionOptions } from './version.js';
 export { runSmoke, waitForHealthy, waitForVersion, type SmokeCheck, type SmokeResult, type WaitOptions } from './smoke.js';
 export { kitPinProblems, type KitPinInput, type KitPinResult } from './kit-pin.js';
+export {
+  assertDatabaseOwner,
+  assertInstallation,
+  databaseOwnerProblem,
+  InstallationRefused,
+  installationProblem,
+  type QueryableD1,
+} from './installation-guards.js';
