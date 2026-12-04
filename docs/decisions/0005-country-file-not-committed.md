@@ -49,5 +49,16 @@ From https://www.country-files.com/copyright/. The copyright line arrived cut of
 > DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
 > OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+## The ADIF specification (001 T056, 2026-12-04)
+
+001 T056 also asked for the ADIF specification's usage terms, recorded here. Neither
+https://adif.org/ nor the current specification (https://adif.org/318/ADIF_318.htm, version 3.1.8,
+updated 2026-10-12) states a copyright, licence or terms of use. The home page calls ADIF "an open
+standard for exchange of data between ham radio software packages available from different
+vendors", and the specification is produced by the ADIF Developers Group, open to developers, by
+majority vote. The kit implements the format (reading and writing ADIF) and doesn't copy the
+specification's text. Not checked: the ADIF resources pages, the PROGRAMID register and the
+developers' group.
+
 ## Alternatives
 - Committing `cty.dat`: stale between commits (the licence would allow it with its notice: owner report, 2026-12-04).
