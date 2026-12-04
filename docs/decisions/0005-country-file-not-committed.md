@@ -19,14 +19,35 @@ and a committed copy goes stale between commits.
 - The project is safe whatever the file's terms turn out to be. Confirming AD1C's terms in a
   browser stays an owner step before release.
   - *Update 2026-12-04 (Worked All 020):* the owner reports that the country files are distributed
-    under a permissive MIT-style licence, stated at https://www.country-files.com/copyright/. The
-    site refuses automated reads (HTTP 403, that page included), so the owner had it read with
-    ChatGPT; the licence text itself isn't copied here. The decision stands:
+    under the MIT licence, stated at https://www.country-files.com/copyright/ (its text is quoted
+    below, as the owner copied it from a browser; the site refuses automated reads). The decision stands:
     the file is still downloaded, not committed, because a committed copy goes stale. If a copy is
     ever redistributed (bundled, or committed as a fixture), its licence and copyright notice go
     with it, as MIT-style licences require. The ADIF specification's terms are still to be
     confirmed (001 T056).
 - Lookups always use the version an installation downloaded, recorded with its results.
+
+## The licence (as copied by the owner on 2026-12-04)
+
+From https://www.country-files.com/copyright/. The copyright line arrived cut off after "1994-"
+(the end year and the holder are missing); check the page before quoting it in a notice.
+
+> Copyright © 1994-
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+> associated documentation files (the “Software”), to deal in the Software without restriction,
+> including without limitation the rights to use, copy, modify, merge, publish, distribute,
+> sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all copies or
+> substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+> NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+> NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+> DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT
+> OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Alternatives
 - Committing `cty.dat`: stale between commits (the licence would allow it with its notice: owner report, 2026-12-04).
