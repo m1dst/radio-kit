@@ -31,7 +31,18 @@
 - Decision records `docs/decisions/0001`–`0005`, and a pull-request template with Consumer impact
   and Rollback (Worked All 018; 001 T008, T051).
 
+- `dxcc` (feature): the reference corpus, `buildCorpus`, `runCorpus` and `SPECIAL_CASES`, and
+  `npm run corpus -- --cty <file>` (Worked All 020; 001 T046). The AD1C file VER20261130 agrees
+  7,615/7,615 (`docs/corpus/cty-VER20261130.md`; the file itself is never committed).
+- `npm run bench`: the country lookup's speed in workerd (Worked All 020; 001 T045). Load ≤ 3 ms
+  (001's 2 ms, settled by the owner), 500 lookups < 1 ms.
+
 ### Changed
+- `dxcc` (feature, minor typing change): a compiled table loads as a read-only view over the parsed
+  JSON instead of copying every prefix into a `Map`: load in workerd 4.4 ms → about 2 ms, results
+  identical (Worked All 020). Consumer impact: `CountryTable.aliases` and `exactCalls` are
+  `ReadonlyMap` (a `CountryFile` from the parser keeps `Map`); both products compile unchanged.
+- `npm test` names its four projects, so the benchmark stays opt-in.
 - Formatting: every file matches Prettier; byte-compared fixtures (`src/auth/__golden__`,
   `fixtures`) are excluded instead of reformatted (Worked All 018).
 - `typescript` is an optional peer dependency (the no-duplicates scan parses code with it).
