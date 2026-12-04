@@ -6,22 +6,25 @@ const base = { CALL: 'DL1ABC', QSO_DATE: '20270301', TIME_ON: '1200', MODE: 'SSB
 
 describe('extended ADIF fields (FR-010)', () => {
   it('maps the optional fields Worked All needs', () => {
-    const q = recordToQsoInput({
-      ...base,
-      PROP_MODE: 'sat',
-      SAT_NAME: 'QO-100',
-      POTA_REF: 'GB-0001',
-      SOTA_REF: 'G/SP-004',
-      WWFF_REF: 'GFF-0001',
-      IOTA: 'EU-005',
-      SIG: 'WAB',
-      SIG_INFO: 'SU18',
-      STATE: 'MA',
-      CNTY: 'MA,Middlesex',
-      TX_PWR: '100',
-      MY_GRIDSQUARE: 'IO91gm',
-      BAND_RX: '3cm',
-    }, { extended: true });
+    const q = recordToQsoInput(
+      {
+        ...base,
+        PROP_MODE: 'sat',
+        SAT_NAME: 'QO-100',
+        POTA_REF: 'GB-0001',
+        SOTA_REF: 'G/SP-004',
+        WWFF_REF: 'GFF-0001',
+        IOTA: 'EU-005',
+        SIG: 'WAB',
+        SIG_INFO: 'SU18',
+        STATE: 'MA',
+        CNTY: 'MA,Middlesex',
+        TX_PWR: '100',
+        MY_GRIDSQUARE: 'IO91gm',
+        BAND_RX: '3cm',
+      },
+      { extended: true },
+    );
     expect(q).toMatchObject({
       propMode: 'sat',
       satName: 'QO-100',

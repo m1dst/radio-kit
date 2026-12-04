@@ -164,7 +164,12 @@ describe('compiled tables', () => {
     const compiled = loadCompiledTable(JSON.parse(JSON.stringify(compileCountryTable(basic))));
     const prefixes = ['DL', 'G', 'GM', 'MM', 'IT9', 'I', 'F', 'EA8', 'EA', 'PA', 'R', 'UA', 'UA0', 'R9', 'PY', 'P2', 'W', 'W4', 'W6', 'VE', 'VE3', 'ZZ', 'Q'];
     const call = fc
-      .tuple(fc.constantFrom(...prefixes), fc.integer({ min: 0, max: 9 }), fc.stringMatching(/^[A-Z]{1,3}$/), fc.constantFrom('', '/P', '/MM', '/4', 'F/', 'EA8/'))
+      .tuple(
+        fc.constantFrom(...prefixes),
+        fc.integer({ min: 0, max: 9 }),
+        fc.stringMatching(/^[A-Z]{1,3}$/),
+        fc.constantFrom('', '/P', '/MM', '/4', 'F/', 'EA8/'),
+      )
       .map(([p, d, s, x]) => (x.endsWith('/') ? `${x}${p}${d}${s}` : `${p}${d}${s}${x}`));
     fc.assert(
       fc.property(call, (c) => {

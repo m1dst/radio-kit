@@ -25,7 +25,12 @@ const out = {
   accessKeyVerifiers: await Promise.all(raws.map(async (raw) => ({ raw, verifier: await crypto.accessKeyVerifier(raw) }))),
   recoveryCodeVerifiers: await Promise.all(raws.map(async (raw) => ({ raw, verifier: await crypto.recoveryCodeVerifier(raw) }))),
   sessionHashes: await Promise.all(tokens.map(async (token) => ({ token, hash: await crypto.sessionTokenHash(token) }))),
-  ipHashes: await Promise.all([['203.0.113.7', 'test-salt'], ['2001:db8::1', 'unsalted:war-machines']].map(async ([ip, salt]) => ({ ip, salt, hash: await crypto.hashIp(ip!, salt!) }))),
+  ipHashes: await Promise.all(
+    [
+      ['203.0.113.7', 'test-salt'],
+      ['2001:db8::1', 'unsalted:war-machines'],
+    ].map(async ([ip, salt]) => ({ ip, salt, hash: await crypto.hashIp(ip!, salt!) })),
+  ),
   crockford: [{ bytes: Array.from({ length: 17 }, (_, i) => (i * 37 + 11) & 255) }].map((x) => ({ ...x, text: keys.encodeCrockford(new Uint8Array(x.bytes)) })),
   cookie: session.sessionCookie(tokens[1], session.SESSION_TTL_SECONDS),
   clearCookie: session.clearSessionCookie(),

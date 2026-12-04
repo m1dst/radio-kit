@@ -35,9 +35,7 @@ async function call(router: Router<Env>, req: Request, e: Env = testEnv): Promis
 const url = (p: string) => `https://kit.test/api/v1${p}`;
 
 describe('Router', () => {
-  const r = new Router<Env>()
-    .get('/things/:id', (c) => jsonResponse({ id: c.params.id }))
-    .post('/things', () => jsonResponse({ ok: true }, { status: 201 }));
+  const r = new Router<Env>().get('/things/:id', (c) => jsonResponse({ id: c.params.id })).post('/things', () => jsonResponse({ ok: true }, { status: 201 }));
 
   it('matches params (URI-decoded), serves HEAD from GET, and distinguishes 405 from 404', async () => {
     expect(await (await call(r, new Request(url('/things/a%20b')))).json()).toEqual({ id: 'a b' });
@@ -80,7 +78,14 @@ describe('readJson', () => {
         ctl.close();
       },
     });
-    expect((await call(r, new Request(url('/echo'), { method: 'POST', body: stream, headers: { 'Content-Type': 'application/json' }, duplex: 'half' } as RequestInit))).status).toBe(413);
+    expect(
+      (
+        await call(
+          r,
+          new Request(url('/echo'), { method: 'POST', body: stream, headers: { 'Content-Type': 'application/json' }, duplex: 'half' } as RequestInit),
+        )
+      ).status,
+    ).toBe(413);
     const bad = await post('{nope');
     expect(bad.status).toBe(400);
     expect(((await bad.json()) as { error: { code: string } }).error.code).toBe('VALIDATION_FAILED');
@@ -103,7 +108,11 @@ describe('assertSameOrigin', () => {
     return jsonResponse({ ok: true });
   });
   const write = (origin: string | null, e: Env = testEnv) =>
-    call(r, new Request(url('/write'), { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) } }), e);
+    call(
+      r,
+      new Request(url('/write'), { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json', ...(origin ? { Origin: origin } : {}) } }),
+      e,
+    );
 
   it('accepts the site origin only; extra dev origins only in development', async () => {
     expect((await write('https://kit.test')).status).toBe(200);

@@ -17,7 +17,9 @@ const T0 = 1_800_000_000;
 
 const testAudit: AuthPolicy['audit'] = (db, f) =>
   f.playerId === null
-    ? db.prepare("INSERT INTO test_audit (at, actor, action, target) SELECT ?1, 'player:' || id, ?2, ?3 FROM players WHERE callsign = ?3").bind(f.at, f.action, f.callsign)
+    ? db
+        .prepare("INSERT INTO test_audit (at, actor, action, target) SELECT ?1, 'player:' || id, ?2, ?3 FROM players WHERE callsign = ?3")
+        .bind(f.at, f.action, f.callsign)
     : db.prepare('INSERT INTO test_audit (at, actor, action, target) VALUES (?1, ?2, ?3, ?4)').bind(f.at, `player:${f.playerId}`, f.action, f.callsign);
 
 interface Variant {
@@ -108,7 +110,11 @@ for (const v of VARIANTS) {
           if (body !== undefined) headers['Content-Type'] = 'application/json';
           const ctx = createExecutionContext();
           const e: Env = { ...(env as unknown as Env), ENVIRONMENT: 'test' };
-          const res = await app.handle(new Request(`https://kit.test/api/v1${path}`, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }), e, ctx);
+          const res = await app.handle(
+            new Request(`https://kit.test/api/v1${path}`, { method, headers, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }),
+            e,
+            ctx,
+          );
           await waitOnExecutionContext(ctx);
           const set = res.headers.get('Set-Cookie');
           if (set) {
@@ -130,7 +136,9 @@ for (const v of VARIANTS) {
       const r = await a.req('POST', '/auth/register', { callsign: 'm0abc' });
       expect(r.status).toBe(201);
       expect(r.json.accessKey).toMatch(new RegExp(`^${v.identity.keyPrefix}-([0-9A-HJKMNP-TV-Z]{4}-){6}[0-9A-HJKMNP-TV-Z]{2}$`));
-      expect(r.headers.get('Set-Cookie')).toMatch(new RegExp(`^${v.identity.sessionCookie}=[0-9a-f]{64}; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax$`));
+      expect(r.headers.get('Set-Cookie')).toMatch(
+        new RegExp(`^${v.identity.sessionCookie}=[0-9a-f]{64}; Path=/; Max-Age=2592000; Secure; HttpOnly; SameSite=Lax$`),
+      );
       const creds = await db().prepare('SELECT verifier FROM credentials').all<{ verifier: string }>();
       expect(creds.results).toHaveLength(1);
       expect(creds.results[0]!.verifier).toMatch(/^sha256:[0-9a-f]{64}$/);
@@ -150,7 +158,9 @@ for (const v of VARIANTS) {
       expect(dup.json.error.code).toBe('CALLSIGN_TAKEN');
       await db().prepare("INSERT INTO player_aliases (player_id, callsign, status, created_at) SELECT id, 'M7ABC', 'approved', 1 FROM players").run();
       expect((await client(app, '203.0.113.3').req('POST', '/auth/register', { callsign: 'M7ABC' })).json.error.code).toBe('CALLSIGN_TAKEN');
-      const results = await Promise.all(Array.from({ length: 20 }, (_, i) => client(app, `198.51.100.${i}`).req('POST', '/auth/register', { callsign: 'G4RACE' })));
+      const results = await Promise.all(
+        Array.from({ length: 20 }, (_, i) => client(app, `198.51.100.${i}`).req('POST', '/auth/register', { callsign: 'G4RACE' })),
+      );
       expect(results.filter((r) => r.status === 201)).toHaveLength(1);
       expect(results.filter((r) => r.status === 409)).toHaveLength(19);
     });
@@ -183,16 +193,23 @@ for (const v of VARIANTS) {
       const ok = await b.req('POST', '/auth/login', { callsign: 'm0abc', accessKey: key.toLowerCase().replace(/-/g, ' ') });
       expect(ok.status).toBe(200);
       expect(ok.json.principal.callsign).toBe('M0ABC');
-      const wrongKey = await client(app, '203.0.113.10').req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key.replace(/.$/, (c) => (c === 'A' ? 'B' : 'A')) });
+      const wrongKey = await client(app, '203.0.113.10').req('POST', '/auth/login', {
+        callsign: 'M0ABC',
+        accessKey: key.replace(/.$/, (c) => (c === 'A' ? 'B' : 'A')),
+      });
       const unknown = await client(app, '203.0.113.11').req('POST', '/auth/login', { callsign: 'G4NONE', accessKey: key });
       expect(wrongKey.status).toBe(401);
       expect({ ...wrongKey.json, requestId: 0 }).toEqual({ ...unknown.json, requestId: 0 });
       const other = v.identity === WAR_MACHINES_IDENTITY ? WORKED_ALL_IDENTITY : WAR_MACHINES_IDENTITY;
-      const foreign = await client(app, '203.0.113.12').req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key.replace(v.identity.keyPrefix, other.keyPrefix) });
+      const foreign = await client(app, '203.0.113.12').req('POST', '/auth/login', {
+        callsign: 'M0ABC',
+        accessKey: key.replace(v.identity.keyPrefix, other.keyPrefix),
+      });
       expect(foreign.json.error).toMatchObject({ code: 'INVALID_CREDENTIALS', details: { wrongProduct: true } });
 
       // Failures per callsign: the (max+1)th attempt is refused, even from fresh addresses; existing sessions keep working.
-      for (let i = 0; i < v.loginFailMax - 2; i++) await client(app, `192.0.2.${i}`).req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: 'WA-0000-0000-0000-0000-0000-0000-00' });
+      for (let i = 0; i < v.loginFailMax - 2; i++)
+        await client(app, `192.0.2.${i}`).req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: 'WA-0000-0000-0000-0000-0000-0000-00' });
       const limited = await client(app, '192.0.2.200').req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key });
       expect(limited.status).toBe(429);
       expect(limited.json.error.details.retryAfterSeconds).toBeGreaterThan(0);
@@ -284,7 +301,11 @@ for (const v of VARIANTS) {
       try {
         const reg = await withSecret(client(app)).req('POST', '/auth/register', { callsign: 'M0ABC' });
         expect(reg.json.error.code).toBe('TURNSTILE_FAILED');
-        const rec = await client(app, '203.0.113.60').req('POST', '/auth/recover', { callsign: 'M0ABC', recoveryCode: 'WA-0000-0000-0000-0000-0000-0000-00', turnstileToken: 't' });
+        const rec = await client(app, '203.0.113.60').req('POST', '/auth/recover', {
+          callsign: 'M0ABC',
+          recoveryCode: 'WA-0000-0000-0000-0000-0000-0000-00',
+          turnstileToken: 't',
+        });
         expect(rec.json.error.code).toBe(v.name === 'War Machines' ? 'RECOVERY_INVALID' : 'TURNSTILE_FAILED');
       } finally {
         delete e.TURNSTILE_SECRET_KEY;

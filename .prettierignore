@@ -20,3 +20,7 @@ tests/fixtures
 wrangler.jsonc
 wrangler.*.jsonc
 test/fixtures/characterisation
+# 018: golden and characterisation fixtures are compared byte for byte; never reformat them.
+src/auth/__golden__
+fixtures
+.cache

@@ -83,7 +83,10 @@ describe('createApiClient', () => {
     expect(lost).toHaveBeenCalledTimes(1);
     expect(await api.get('/d')).toEqual({ ok: true });
     expect(fetchMock).toHaveBeenCalledWith('/api/v1/a', expect.objectContaining({ method: 'POST', credentials: 'same-origin', body: '{"b":1}' }));
-    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('offline'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('offline'))),
+    );
     const net = await api.get('/e').catch((e: ApiClientError) => e);
     expect(net).toMatchObject({ code: 'NETWORK_ERROR' });
     expect(api.isTransient(net)).toBe(true);
@@ -91,7 +94,10 @@ describe('createApiClient', () => {
 
   it('uses a hint when the server gives no message', async () => {
     const api = createApiClient({ prefix: '/api/v1', hints: { RATE_LIMITED: 'Slow down.' } });
-    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ error: { code: 'RATE_LIMITED' }, requestId: 'r' }), { status: 429 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ error: { code: 'RATE_LIMITED' }, requestId: 'r' }), { status: 429 })),
+    );
     await expect(api.get('/x')).rejects.toMatchObject({ message: 'Slow down.' });
   });
 });

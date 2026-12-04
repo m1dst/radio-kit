@@ -77,8 +77,8 @@ export function KeyDialog({ callsign, accessKey, onConfirm, store, download, tit
         {title}
       </h2>
       <p id={`${id}-desc`}>
-        This is shown <strong>only once</strong>. Save it now: you need it with your callsign <strong>{callsign}</strong> to sign in on another device. The
-        club cannot read it back; a lost key needs the organiser's help.
+        This is shown <strong>only once</strong>. Save it now: you need it with your callsign <strong>{callsign}</strong> to sign in on another device. The club
+        cannot read it back; a lost key needs the organiser's help.
       </p>
       <p className="key" data-testid="access-key">
         {accessKey}

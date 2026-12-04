@@ -3,12 +3,7 @@ import { fail } from '../http/errors.js';
 
 export const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
-export async function verifyTurnstile(opts: {
-  secret: string | undefined;
-  token: string | undefined;
-  remoteIp: string;
-  fetch?: typeof fetch;
-}): Promise<void> {
+export async function verifyTurnstile(opts: { secret: string | undefined; token: string | undefined; remoteIp: string; fetch?: typeof fetch }): Promise<void> {
   if (!opts.secret) return;
   if (!opts.token) throw fail('TURNSTILE_FAILED', 'Please complete the human verification check.');
   const form = new FormData();

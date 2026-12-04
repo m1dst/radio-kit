@@ -3,7 +3,6 @@ import { baseCallsign, normalizeCallsign } from '../ham/callsign.js';
 import { looksLikeDesignator, OPERATING_SUFFIXES } from './designator.js';
 import type { Alias, CountryTable, LookupResult } from './types.js';
 
-
 function longestPrefix(table: CountryTable, s: string): { key: string; alias: Alias } | null {
   for (let len = s.length; len > 0; len--) {
     const key = s.slice(0, len);

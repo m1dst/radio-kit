@@ -31,7 +31,13 @@ function unpack(rec: CompiledCountryTable['prefixes']): Map<string, Alias> {
 }
 
 export function compileCountryTable(table: CountryTable): CompiledCountryTable {
-  return { format: FORMAT, version: table.version, entities: table.entities.map((e) => ({ ...e })), prefixes: pack(table.aliases), exact: pack(table.exactCalls) };
+  return {
+    format: FORMAT,
+    version: table.version,
+    entities: table.entities.map((e) => ({ ...e })),
+    prefixes: pack(table.aliases),
+    exact: pack(table.exactCalls),
+  };
 }
 
 export function loadCompiledTable(json: CompiledCountryTable): CountryTable {

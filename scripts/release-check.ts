@@ -26,8 +26,8 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** npm through its JavaScript entry and Node itself: no `.cmd` shim, no shell (works on Windows too). */
 const npmRun: Runner = (_cmd, args, cwd) => {
-  const cli = [process.env.npm_execpath, join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js')].find(
-    (p): p is string => Boolean(p && p.endsWith('.js') && existsSync(p)),
+  const cli = [process.env.npm_execpath, join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js')].find((p): p is string =>
+    Boolean(p && p.endsWith('.js') && existsSync(p)),
   );
   if (!cli) {
     console.log("✗ can't find npm's npm-cli.js; run this through npm run release:check");

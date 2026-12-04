@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": [
-      "ES2023",
-      "DOM",
-      "DOM.Iterable"
-    ],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "strict": true,
@@ -20,19 +16,8 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
-    "types": [
-      "node",
-      "@cloudflare/workers-types",
-      "@cloudflare/vitest-plugin/types",
-      "vite/client"
-    ],
+    "types": ["node", "@cloudflare/workers-types", "@cloudflare/vitest-plugin/types", "vite/client"],
     "jsx": "react-jsx"
   },
-  "include": [
-    "src",
-    "test",
-    "tools",
-    "scripts",
-    "vitest.config.ts"
-  ]
+  "include": ["src", "test", "tools", "scripts", "vitest.config.ts"]
 }

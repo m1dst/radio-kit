@@ -4,7 +4,12 @@ import { adif, fakeFetch } from './index.js';
 
 describe('testing helpers', () => {
   it('adif() builds parseable ADIF', () => {
-    const r = parseAdif(adif([{ CALL: 'DL1ABC', QSO_DATE: '20270301', TIME_ON: '1200', MODE: 'CW', BAND: '20m' }, { CALL: 'Ü1X', MODE: 'SSB' }]));
+    const r = parseAdif(
+      adif([
+        { CALL: 'DL1ABC', QSO_DATE: '20270301', TIME_ON: '1200', MODE: 'CW', BAND: '20m' },
+        { CALL: 'Ü1X', MODE: 'SSB' },
+      ]),
+    );
     expect(r.errors).toEqual([]);
     expect(r.records.map((x) => x.CALL)).toEqual(['DL1ABC', 'Ü1X']);
   });

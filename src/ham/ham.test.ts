@@ -16,7 +16,24 @@ import {
 } from './index.js';
 
 describe('callsigns', () => {
-  it.each(['M0IEP', '2E0LMI', 'G4ZAM', 'DL1ABC', 'K1A', 'GB13COL', '4X4AA', 'OH2XO', 'VK2ABC', 'LY100RADIO', 'DA2026SKI', 'SP1956POZ', 'YO1BRANCUSI', 'TM101WARD', 'DA3650JAHR', '4UNR'])('accepts base callsign %s', (c) => {
+  it.each([
+    'M0IEP',
+    '2E0LMI',
+    'G4ZAM',
+    'DL1ABC',
+    'K1A',
+    'GB13COL',
+    '4X4AA',
+    'OH2XO',
+    'VK2ABC',
+    'LY100RADIO',
+    'DA2026SKI',
+    'SP1956POZ',
+    'YO1BRANCUSI',
+    'TM101WARD',
+    'DA3650JAHR',
+    '4UNR',
+  ])('accepts base callsign %s', (c) => {
     expect(isValidBaseCallsign(c)).toBe(true);
     expect(isValidCallsign(c)).toBe(true);
   });

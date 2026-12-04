@@ -59,7 +59,24 @@ export interface QsoExtras {
   myWwffRef?: string;
 }
 
-export const QSO_EXTENDED_FIELDS = ['propMode', 'satName', 'potaRef', 'sotaRef', 'wwffRef', 'iota', 'sig', 'sigInfo', 'state', 'cnty', 'txPwr', 'myGrid', 'bandRx', 'myPotaRef', 'mySotaRef', 'myWwffRef'] as const;
+export const QSO_EXTENDED_FIELDS = [
+  'propMode',
+  'satName',
+  'potaRef',
+  'sotaRef',
+  'wwffRef',
+  'iota',
+  'sig',
+  'sigInfo',
+  'state',
+  'cnty',
+  'txPwr',
+  'myGrid',
+  'bandRx',
+  'myPotaRef',
+  'mySotaRef',
+  'myWwffRef',
+] as const;
 
 export type LocatorStatus = 'valid' | 'missing' | 'invalid';
 

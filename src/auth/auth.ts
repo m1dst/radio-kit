@@ -102,7 +102,10 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
   }
 
   async function principalFor(db: D1Database, callsign: string, expiresAt: number): Promise<Principal> {
-    const p = await db.prepare('SELECT id, callsign, status FROM players WHERE callsign = ?1').bind(callsign).first<{ id: number; callsign: string; status: string }>();
+    const p = await db
+      .prepare('SELECT id, callsign, status FROM players WHERE callsign = ?1')
+      .bind(callsign)
+      .first<{ id: number; callsign: string; status: string }>();
     if (!p) throw fail('INTERNAL_ERROR', 'Player not found after write');
     const aliases = await db
       .prepare("SELECT callsign FROM player_aliases WHERE player_id = ?1 AND status = 'approved' ORDER BY callsign")
@@ -136,7 +139,15 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
          FROM sessions s JOIN players p ON p.id = s.player_id WHERE s.token_hash = ?1`,
     )
       .bind(hash)
-      .first<{ session_id: number; player_id: number; callsign: string; status: string; expires_at: number; last_seen_at: number; revoked_at: number | null }>();
+      .first<{
+        session_id: number;
+        player_id: number;
+        callsign: string;
+        status: string;
+        expires_at: number;
+        last_seen_at: number;
+        revoked_at: number | null;
+      }>();
     if (!row || row.revoked_at !== null || row.expires_at <= c.now || row.status === 'deleted') return null;
     if (c.now - row.last_seen_at > SESSION_TOUCH_INTERVAL) {
       c.ctx.waitUntil(
@@ -196,7 +207,9 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
       // One transaction: UNIQUE(callsign) makes concurrent claims atomic.
       await db.batch([
         db.prepare('INSERT INTO players (callsign, status, created_at, updated_at) VALUES (?1, ?2, ?3, ?3)').bind(callsign, 'active', c.now),
-        db.prepare("INSERT INTO credentials (player_id, kind, verifier, created_at) SELECT id, 'access_key', ?2, ?3 FROM players WHERE callsign = ?1").bind(callsign, verifier, c.now),
+        db
+          .prepare("INSERT INTO credentials (player_id, kind, verifier, created_at) SELECT id, 'access_key', ?2, ?3 FROM players WHERE callsign = ?1")
+          .bind(callsign, verifier, c.now),
         session.stmt,
         ...audit(db, { at: c.now, playerId: null, callsign, action: 'register' }),
       ]);
@@ -222,7 +235,10 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     const verifier = kind && 'raw' in kind ? await cc.accessKeyVerifier(kind.raw) : null;
     const row = verifier ? await db.prepare(SELECT_LIVE_KEY).bind(callsign, verifier).first<{ id: number; status: string }>() : null;
     if (!row) {
-      await db.batch([incrementStatement(db, policy.limits.loginFailPerClient, ip, c.now), incrementStatement(db, policy.limits.loginFailPerCallsign, callsign, c.now)]);
+      await db.batch([
+        incrementStatement(db, policy.limits.loginFailPerClient, ip, c.now),
+        incrementStatement(db, policy.limits.loginFailPerCallsign, callsign, c.now),
+      ]);
       c.log('warn', 'login_failed', {});
       throw fail('INVALID_CREDENTIALS', 'Callsign or access key is incorrect.', kind && 'wrongProduct' in kind ? { wrongProduct: true } : undefined);
     }
@@ -266,7 +282,9 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
       db.prepare('UPDATE credentials SET used_at = ?2 WHERE id = ?1 AND used_at IS NULL').bind(row.credential_id, c.now),
       db.prepare("UPDATE credentials SET revoked_at = ?2 WHERE player_id = ?1 AND kind = 'access_key' AND revoked_at IS NULL").bind(row.player_id, c.now),
       db.prepare('UPDATE sessions SET revoked_at = ?2 WHERE player_id = ?1 AND revoked_at IS NULL').bind(row.player_id, c.now),
-      db.prepare("INSERT INTO credentials (player_id, kind, verifier, created_at, created_by) VALUES (?1, 'access_key', ?2, ?3, 'recovery')").bind(row.player_id, newVerifier, c.now),
+      db
+        .prepare("INSERT INTO credentials (player_id, kind, verifier, created_at, created_by) VALUES (?1, 'access_key', ?2, ?3, 'recovery')")
+        .bind(row.player_id, newVerifier, c.now),
       session.stmt,
       ...audit(db, { at: c.now, playerId: row.player_id, callsign, action: 'recover' }),
     ]);
@@ -329,9 +347,13 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     const verifier = (await cc.recoveryCodeVerifier(raw))!;
     const display = `${identity.keyPrefix}-${raw.match(/.{1,4}/g)!.join('-')}`;
     const statements = [
-      db.prepare("UPDATE credentials SET revoked_at = ?2 WHERE player_id = ?1 AND kind = 'recovery_code' AND used_at IS NULL AND revoked_at IS NULL").bind(playerId, now),
       db
-        .prepare("INSERT INTO credentials (player_id, kind, verifier, created_at, created_by, expires_at) VALUES (?1, 'recovery_code', ?2, ?3, 'organiser', ?4)")
+        .prepare("UPDATE credentials SET revoked_at = ?2 WHERE player_id = ?1 AND kind = 'recovery_code' AND used_at IS NULL AND revoked_at IS NULL")
+        .bind(playerId, now),
+      db
+        .prepare(
+          "INSERT INTO credentials (player_id, kind, verifier, created_at, created_by, expires_at) VALUES (?1, 'recovery_code', ?2, ?3, 'organiser', ?4)",
+        )
         .bind(playerId, verifier, now, now + ttlSeconds),
       revokeAllSessionsStatement(db, playerId, now),
     ];

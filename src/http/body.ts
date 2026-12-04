@@ -50,7 +50,6 @@ export function requireString(o: Record<string, unknown>, key: string, max: numb
 export function optionalString(o: Record<string, unknown>, key: string, max: number): string | undefined {
   const v = o[key];
   if (v === undefined || v === null || v === '') return undefined;
-  if (typeof v !== 'string' || v.length > max)
-    throw fail('VALIDATION_FAILED', `Field "${key}" must be a string of at most ${max} characters`, { field: key });
+  if (typeof v !== 'string' || v.length > max) throw fail('VALIDATION_FAILED', `Field "${key}" must be a string of at most ${max} characters`, { field: key });
   return v;
 }
