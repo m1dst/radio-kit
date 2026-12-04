@@ -1,6 +1,6 @@
 /**
  * Parser for AD1C country files (`cty.dat` family; contracts/dxcc.md "File grammar").
- * Port of SdarcFunctions' PrefixProcessorService with its gaps fixed: position and UTC
+ * Port of an earlier club codebase's PrefixProcessorService with its gaps fixed: position and UTC
  * overrides are honoured, the `=VER` marker is a version, not a callsign, and malformed input
  * throws a CountryFileError with a line number instead of being silently skipped.
  */

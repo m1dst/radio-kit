@@ -77,7 +77,7 @@ describe('lookup', () => {
     expect(w4).toMatchObject({ cqZone: 5, ituZone: 8, lat: 35, lon: -80 });
   });
   it('lets a prefix designator decide the entity', () => {
-    expect(entityOf('F/M1DST/P')).toBe('F');
+    expect(entityOf('F/M1ABC/P')).toBe('F');
     expect(entityOf('EA8/DL1ABC')).toBe('EA8');
     expect(entityOf('DL1ABC/EA8')).toBe('EA8');
     expect(entityOf('G4ABC/P2')).toBe('P2');
@@ -94,7 +94,7 @@ describe('lookup', () => {
     expect(entityOf('IT9ABC/I/F')).toBe('I');
   });
   it('ignores suffix designators that do not change the entity', () => {
-    for (const call of ['M1DST/P', 'M1DST/M', 'M1DST/A', 'M1DST/R', 'M1DST/QRP', 'G4ABC/LH']) expect(entityOf(call), call).toBe('G');
+    for (const call of ['M1ABC/P', 'M1ABC/M', 'M1ABC/A', 'M1ABC/R', 'M1ABC/QRP', 'G4ABC/LH']) expect(entityOf(call), call).toBe('G');
     expect(entityOf('GM3ZET/P')).toBe('GM/s');
   });
   it('treats maritime and aeronautical mobile as no entity', () => {
@@ -123,7 +123,7 @@ describe('wpxPrefix (CQ WPX rules V.C.1)', () => {
     ['N8BJQ/W1', 'W1'],
     ['EA8/DL1ABC', 'EA8'],
     ['PA/N8BJQ', 'PA0'],
-    ['F/M1DST', 'F0'],
+    ['F/M1ABC', 'F0'],
     ['XEFTJW', 'XE0'],
     ['RAEM', 'RA0'],
     ['N8BJQ/P', 'N8'],
