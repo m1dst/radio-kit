@@ -65,3 +65,29 @@ describe('extended ADIF fields (FR-010)', () => {
     expect(parsed.records.length).toBeGreaterThan(0);
   });
 });
+
+describe("the entrant's own outdoor references (Worked All 016)", () => {
+  it('reads MY_POTA_REF, MY_SOTA_REF and MY_WWFF_REF with { extended: true }', () => {
+    const q = recordToQsoInput({ ...base, MY_POTA_REF: 'GB-0010', MY_SOTA_REF: 'G/SP-004', MY_WWFF_REF: 'GFF-0010' }, { extended: true });
+    expect(q).toMatchObject({ myPotaRef: 'GB-0010', mySotaRef: 'G/SP-004', myWwffRef: 'GFF-0010' });
+  });
+
+  it('upper-cases and trims them, and keeps a list as logged', () => {
+    const r = normalizeQso(recordToQsoInput({ ...base, MY_POTA_REF: ' gb-0010,gb-0011 ', MY_SOTA_REF: 'g/sp-004' }, { extended: true }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.qso.extra).toEqual({ myPotaRef: 'GB-0010,GB-0011', mySotaRef: 'G/SP-004' });
+  });
+
+  it('gives no key for an empty or absent value', () => {
+    const q = recordToQsoInput({ ...base, MY_POTA_REF: '  ' }, { extended: true });
+    expect('myPotaRef' in q || 'mySotaRef' in q || 'myWwffRef' in q).toBe(false);
+    const r = normalizeQso(q);
+    expect(r.ok && 'extra' in r.qso).toBe(false);
+  });
+
+  it('ignores them without { extended: true }', () => {
+    const q = recordToQsoInput({ ...base, MY_POTA_REF: 'GB-0010', MY_SOTA_REF: 'G/SP-004', MY_WWFF_REF: 'GFF-0010' });
+    expect('myPotaRef' in q || 'mySotaRef' in q || 'myWwffRef' in q).toBe(false);
+  });
+});

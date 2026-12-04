@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- ADIF: `MY_POTA_REF`, `MY_SOTA_REF` and `MY_WWFF_REF` as `myPotaRef`, `mySotaRef` and
+  `myWwffRef`, read with `{ extended: true }` and upper-cased like the other references
+  (Worked All 016).
+
 ## 0.1.0 — 2026-12-03
 
 The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks

@@ -33,6 +33,10 @@ export interface QsoInput {
   txPwr?: string | undefined;
   myGrid?: string | undefined;
   bandRx?: string | undefined;
+  // The entrant's own outdoor references (Worked All 016).
+  myPotaRef?: string | undefined;
+  mySotaRef?: string | undefined;
+  myWwffRef?: string | undefined;
 }
 
 /** Normalised extended fields; present on NormalizedQso only when at least one was supplied. */
@@ -50,9 +54,12 @@ export interface QsoExtras {
   txPower?: number;
   myGrid?: string;
   bandRx?: string;
+  myPotaRef?: string;
+  mySotaRef?: string;
+  myWwffRef?: string;
 }
 
-export const QSO_EXTENDED_FIELDS = ['propMode', 'satName', 'potaRef', 'sotaRef', 'wwffRef', 'iota', 'sig', 'sigInfo', 'state', 'cnty', 'txPwr', 'myGrid', 'bandRx'] as const;
+export const QSO_EXTENDED_FIELDS = ['propMode', 'satName', 'potaRef', 'sotaRef', 'wwffRef', 'iota', 'sig', 'sigInfo', 'state', 'cnty', 'txPwr', 'myGrid', 'bandRx', 'myPotaRef', 'mySotaRef', 'myWwffRef'] as const;
 
 export type LocatorStatus = 'valid' | 'missing' | 'invalid';
 
@@ -142,7 +149,7 @@ export function normalizeQso(input: QsoInput): NormalizeResult {
   return { ok: true, qso };
 }
 
-const UPPER_FIELDS = ['propMode', 'potaRef', 'sotaRef', 'wwffRef', 'iota', 'sig', 'sigInfo', 'state', 'cnty'] as const;
+const UPPER_FIELDS = ['propMode', 'potaRef', 'sotaRef', 'wwffRef', 'iota', 'sig', 'sigInfo', 'state', 'cnty', 'myPotaRef', 'mySotaRef', 'myWwffRef'] as const;
 
 function normalizeExtras(input: QsoInput): QsoExtras | null {
   const out: QsoExtras = {};

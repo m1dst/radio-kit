@@ -246,6 +246,9 @@ const EXTENDED: ReadonlyArray<[keyof QsoInput, string]> = [
   ['txPwr', 'TX_PWR'],
   ['myGrid', 'MY_GRIDSQUARE'],
   ['bandRx', 'BAND_RX'],
+  ['myPotaRef', 'MY_POTA_REF'],
+  ['mySotaRef', 'MY_SOTA_REF'],
+  ['myWwffRef', 'MY_WWFF_REF'],
 ];
 
 /** Extended optional fields (radio-kit FR-010): keys appear only when the record has a value. */
