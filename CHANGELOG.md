@@ -16,10 +16,30 @@
   in shipped code. The kit passes with no code change (Worked All 018).
 - The release check runs `npm run lint` and `npm run format:check` after the tag check;
   `--skip-tests` doesn't skip them (Worked All 018).
+- `ops` (feature): the kit-pin check, `kitPinProblems` and `src/ops/check-kit-pin.ts [--strict]`
+  (Worked All 018; 001 T048, T050). A folder link is pending in local mode and refused in strict
+  mode.
+- `ops` (feature): the no-duplicates scan, `duplicateProblems` and
+  `src/ops/check-no-duplicates.ts [--allowed <file.json>]` (Worked All 018; 001 T085).
+- `ops` (feature): installation guards, `installationProblem`/`assertInstallation` (a record
+  naming another product) and `databaseOwner`/`databaseOwnerProblem`/`assertDatabaseOwner` (a
+  database whose first migration isn't the product's, or with tables but no migration history),
+  with `InstallationRefused` (Worked All 018; 001 T076, T080).
+- `auth` (feature): `identityClashes` and `assertNoIdentityClash` (Worked All 018).
+- Forkability test (`test/forkability.test.ts`): no owner or club name, and no installation's ids,
+  addresses or tokens, in the kit's code (Worked All 018; 001 T049).
+- Decision records `docs/decisions/0001`–`0005`, and a pull-request template with Consumer impact
+  and Rollback (Worked All 018; 001 T008, T051).
 
 ### Changed
 - Formatting: every file matches Prettier; byte-compared fixtures (`src/auth/__golden__`,
   `fixtures`) are excluded instead of reformatted (Worked All 018).
+- `typescript` is an optional peer dependency (the no-duplicates scan parses code with it).
+- The DXCC tests use a synthetic callsign (Worked All 018, forkability).
+
+### Consumer impact (Worked All 018)
+- Additive. Products should run `check:kit-pin` and `check:no-duplicates` in their checks, and call
+  the installation guards in setup, deploy and doctor before any change; both products now do.
 
 ### Notes for consumers
 - War Machines (spec 011, Worked All 017) now uses the kit throughout. No kit setting changed for
