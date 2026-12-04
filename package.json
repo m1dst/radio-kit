@@ -23,7 +23,8 @@
     "./random": "./src/random/index.ts"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run --project pure --project ops --project workers --project web",
+    "bench": "vitest run --project bench",
     "release:check": "tsx scripts/release-check.ts",
     "corpus": "tsx scripts/corpus.ts",
     "typecheck": "tsc -p tsconfig.json",

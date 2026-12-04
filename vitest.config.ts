@@ -28,6 +28,11 @@ export default defineConfig({
         // Node's own (experimental) web storage would shadow jsdom's window.localStorage.
         test: { name: 'web', include: ['src/web/**/*.test.{ts,tsx}'], environment: 'jsdom', execArgv: ['--no-experimental-webstorage'] },
       },
+      // Worked All 020: speed in workerd, opt-in with `npm run bench` (`npm test` names the projects above).
+      {
+        plugins: [cloudflareTest({ wrangler: { configPath: './test/wrangler.test.jsonc' } })],
+        test: { name: 'bench', include: ['bench/**/*.bench-test.ts'], testTimeout: 120_000 },
+      },
     ],
   },
 });
