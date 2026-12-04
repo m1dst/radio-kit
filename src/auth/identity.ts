@@ -42,3 +42,28 @@ export function defineProductIdentity(i: ProductIdentity): Readonly<ProductIdent
   if (problems.length) throw new Error(`Invalid product identity: ${problems.join('; ')}`);
   return Object.freeze({ ...i, backup: Object.freeze({ ...i.backup }) });
 }
+
+/** The values that decide which product a key, cookie, verifier, record or backup belongs to (Worked All 018 R8). */
+const DISTINGUISHING: readonly [string, (i: ProductIdentity) => string][] = [
+  ['productId', (i) => i.productId],
+  ['keyPrefix', (i) => i.keyPrefix],
+  ['cryptoDomain', (i) => i.cryptoDomain],
+  ['sessionCookie', (i) => i.sessionCookie],
+  ['manifestDir', (i) => i.manifestDir],
+  ['backup.extension', (i) => i.backup.extension],
+  ['backup.cryptoDomain', (i) => i.backup.cryptoDomain],
+  ['backup.magic', (i) => i.backup.magic],
+];
+
+/**
+ * The distinguishing values two products share (001 contracts/product-identity.md rule 1). Empty
+ * when they can live side by side in one Cloudflare account. Only exact matches count.
+ */
+export function identityClashes(a: ProductIdentity, b: ProductIdentity): { field: string; value: string }[] {
+  return DISTINGUISHING.filter(([, get]) => get(a) === get(b)).map(([field, get]) => ({ field, value: get(a) }));
+}
+
+export function assertNoIdentityClash(a: ProductIdentity, b: ProductIdentity): void {
+  const c = identityClashes(a, b);
+  if (c.length) throw new Error(`Product identities clash: ${c.map((x) => `${x.field}=${JSON.stringify(x.value)}`).join(', ')}`);
+}
