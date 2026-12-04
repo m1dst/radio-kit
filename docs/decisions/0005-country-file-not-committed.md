@@ -28,4 +28,4 @@ and a committed copy goes stale between commits.
 - Lookups always use the version an installation downloaded, recorded with its results.
 
 ## Alternatives
-- Committing `cty.dat`: licence unclear, and stale.
+- Committing `cty.dat`: stale between commits (the licence would allow it with its notice: owner report, 2026-12-04).
