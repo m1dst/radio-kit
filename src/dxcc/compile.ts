@@ -6,7 +6,7 @@ import type { Alias, AliasOverrides, CompiledCountryTable, CountryTable } from '
 
 const FORMAT = 'radio-kit/cty-compiled@1';
 
-function pack(map: Map<string, Alias>): CompiledCountryTable['prefixes'] {
+function pack(map: ReadonlyMap<string, Alias>): CompiledCountryTable['prefixes'] {
   const out: CompiledCountryTable['prefixes'] = {};
   for (const key of [...map.keys()].sort()) {
     const a = map.get(key)!;
@@ -24,10 +24,45 @@ function sortedOverrides(o: AliasOverrides): AliasOverrides | null {
   return out as AliasOverrides;
 }
 
-function unpack(rec: CompiledCountryTable['prefixes']): Map<string, Alias> {
-  const map = new Map<string, Alias>();
-  for (const [key, v] of Object.entries(rec)) map.set(key, { entity: v[0], overrides: v[1] ?? {} });
-  return map;
+const NO_OVERRIDES: AliasOverrides = Object.freeze({});
+
+/**
+ * A read-only map over the compiled record, without copying it (Worked All 020): building a Map of
+ * every prefix took as long as parsing the JSON. Entries are made on demand by `get`; results are
+ * identical (proven by the reference corpus).
+ */
+class PackedAliases implements ReadonlyMap<string, Alias> {
+  #size: number | undefined;
+  constructor(private readonly rec: CompiledCountryTable['prefixes']) {}
+  get size(): number {
+    return (this.#size ??= Object.keys(this.rec).length);
+  }
+  has(key: string): boolean {
+    return Object.hasOwn(this.rec, key);
+  }
+  get(key: string): Alias | undefined {
+    const v = Object.hasOwn(this.rec, key) ? this.rec[key] : undefined;
+    return v && { entity: v[0], overrides: v[1] ?? NO_OVERRIDES };
+  }
+  *entries(): MapIterator<[string, Alias]> {
+    for (const key of Object.keys(this.rec)) yield [key, this.get(key)!];
+  }
+  *keys(): MapIterator<string> {
+    yield* Object.keys(this.rec);
+  }
+  *values(): MapIterator<Alias> {
+    for (const key of Object.keys(this.rec)) yield this.get(key)!;
+  }
+  forEach(fn: (value: Alias, key: string, map: ReadonlyMap<string, Alias>) => void): void {
+    for (const [k, v] of this.entries()) fn(v, k, this);
+  }
+  [Symbol.iterator](): MapIterator<[string, Alias]> {
+    return this.entries();
+  }
+}
+
+function unpack(rec: CompiledCountryTable['prefixes']): ReadonlyMap<string, Alias> {
+  return new PackedAliases(rec);
 }
 
 export function compileCountryTable(table: CountryTable): CompiledCountryTable {

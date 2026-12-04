@@ -47,11 +47,13 @@ export interface CountryFileVersion {
 export interface CountryTable {
   version: CountryFileVersion | null;
   entities: Entity[];
-  aliases: Map<string, Alias>;
-  exactCalls: Map<string, Alias>;
+  aliases: ReadonlyMap<string, Alias>;
+  exactCalls: ReadonlyMap<string, Alias>;
 }
 
 export interface CountryFile extends CountryTable {
+  aliases: Map<string, Alias>;
+  exactCalls: Map<string, Alias>;
   source: string;
 }
 
