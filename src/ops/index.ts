@@ -59,3 +59,4 @@ export {
   installationProblem,
   type QueryableD1,
 } from './installation-guards.js';
+export { duplicateProblems, normaliseCode, type AllowedCopy, type DuplicateFinding, type DuplicateOptions } from './no-duplicates.js';

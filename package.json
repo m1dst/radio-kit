@@ -59,13 +59,17 @@
   },
   "peerDependencies": {
     "wrangler": "^4.170.0",
-    "react": ">=19"
+    "react": ">=19",
+    "typescript": ">=5.9"
   },
   "peerDependenciesMeta": {
     "wrangler": {
       "optional": true
     },
     "react": {
+      "optional": true
+    },
+    "typescript": {
       "optional": true
     }
   }
