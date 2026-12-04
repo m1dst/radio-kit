@@ -48,3 +48,4 @@ export {
 } from './cloudflare.js';
 export { buildId, productVersion, type BuildIdOptions, type VersionOptions } from './version.js';
 export { runSmoke, waitForHealthy, waitForVersion, type SmokeCheck, type SmokeResult, type WaitOptions } from './smoke.js';
+export { kitPinProblems, type KitPinInput, type KitPinResult } from './kit-pin.js';
