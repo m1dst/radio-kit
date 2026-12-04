@@ -1,0 +1,262 @@
+{
+  "capturedAt": "048f1ea",
+  "input": "tests/fixtures/adif/edge-cases.adi",
+  "player": {
+    "callsign": "M0TEST",
+    "aliases": [
+      "GB0TST"
+    ]
+  },
+  "results": [
+    {
+      "index": 0,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "OH2XO",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1793623140,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "KP20",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|OH2XO|20261102T123900|20m|FT8"
+    },
+    {
+      "index": 1,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST/P",
+        "operator": null,
+        "qsoAt": 1793692800,
+        "band": "40m",
+        "mode": "FT8",
+        "locator": "JO31AB",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST/P"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20261103T080000|40m|FT8"
+    },
+    {
+      "index": 2,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "F4XYZ",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1793696400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": null,
+        "locatorStatus": "missing"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|F4XYZ|20261103T090000|20m|FT8"
+    },
+    {
+      "index": 3,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "I2ABC",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1793787010,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JN45",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|I2ABC|20261104T101010|20m|FT8"
+    },
+    {
+      "index": 4,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "S51AA",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1793790671,
+        "band": "20m",
+        "mode": "FT4",
+        "locator": "JN76",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|S51AA|20261104T111111|20m|FT4"
+    },
+    {
+      "index": 5,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "OK1AB",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1793794332,
+        "band": "20m",
+        "mode": "SSB",
+        "locator": "JO70",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|OK1AB|20261104T121212|20m|SSB"
+    },
+    {
+      "index": 6,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "W1AW",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1793884393,
+        "band": "17m",
+        "mode": "FT8",
+        "locator": "FN31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|W1AW|20261105T131313|17m|FT8"
+    },
+    {
+      "index": 7,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "HA5XX",
+        "stationCallsign": null,
+        "operator": "M0TEST",
+        "qsoAt": 1793888054,
+        "band": "15m",
+        "mode": "FT8",
+        "locator": "JN97",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "operator",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|HA5XX|20261105T141414|15m|FT8"
+    },
+    {
+      "index": 8,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "OE1AB",
+        "stationCallsign": "G4ZZZ",
+        "operator": null,
+        "qsoAt": 1793978115,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JN88",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": false,
+        "reason": "STATION_MISMATCH"
+      },
+      "fingerprint": null
+    },
+    {
+      "index": 9,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "SP3AB",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1798761599,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO82",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|SP3AB|20261231T235959|20m|FT8"
+    },
+    {
+      "index": 10,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "OH2XO",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1793623140,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "KP20",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|OH2XO|20261102T123900|20m|FT8"
+    },
+    {
+      "index": 11,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "PA0AB",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1794068176,
+        "band": "6m",
+        "mode": "FT8",
+        "locator": "JO22",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|PA0AB|20261107T161616|6m|FT8"
+    }
+  ]
+}

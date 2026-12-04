@@ -1,0 +1,1339 @@
+{
+  "capturedAt": "048f1ea",
+  "input": "syntheticRecords()",
+  "player": {
+    "callsign": "M0TEST",
+    "aliases": [
+      "GB0TST"
+    ]
+  },
+  "records": [
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "jo31ab"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "RR73"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "rr73"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "RR72"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "AA00"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "IO91WM"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "IO91wm12"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "ZZ99"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO3"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": ""
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "R R73"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "RR73XX"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "ft8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "MFSK",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31",
+      "submode": "FT4"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "MFSK",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31",
+      "submode": "FT8"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "DATA",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31",
+      "submode": "FT8"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "CW",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20M",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "2m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "70cm",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "13cm",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "630m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "nonsense",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "000000",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "235959",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270229",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20280229",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "2027031",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "2400",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "12",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "station": "GB0TST"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "station": "M1T",
+      "operator": "M0TEST"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "station": "M1T"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "station": "M0TEST/P"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "station": ""
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31",
+      "operator": "GB0TST"
+    },
+    {
+      "call": "DL1ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO31"
+    },
+    {
+      "call": "LY100RADIO",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "4UNR",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "GB2RS",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "g4abc",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "G4ABC/P",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "F/G4ABC",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "1234",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    },
+    {
+      "call": "",
+      "date": "20270301",
+      "time": "1200",
+      "mode": "FT8",
+      "band": "20m",
+      "station": "M0TEST",
+      "grid": "JO31"
+    }
+  ],
+  "results": [
+    {
+      "index": 0,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 1,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31AB",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 2,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "RR73",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 3,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "RR73",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 4,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "RR72",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 5,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "AA00",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 6,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "IO91WM",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 7,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "IO91WM12",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 8,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": null,
+        "locatorStatus": "invalid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 9,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": null,
+        "locatorStatus": "invalid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 10,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": null,
+        "locatorStatus": "missing"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 11,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": null,
+        "locatorStatus": "invalid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 12,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "RR73XX",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 13,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 14,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 15,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT4",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT4"
+    },
+    {
+      "index": 16,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 17,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "DATA",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|DATA"
+    },
+    {
+      "index": 18,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "CW",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|CW"
+    },
+    {
+      "index": 19,
+      "ok": false,
+      "reason": "INVALID_MODE"
+    },
+    {
+      "index": 20,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 21,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 22,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "2m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|2m|FT8"
+    },
+    {
+      "index": 23,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "70cm",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|70cm|FT8"
+    },
+    {
+      "index": 24,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "13cm",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|13cm|FT8"
+    },
+    {
+      "index": 25,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "630m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|630m|FT8"
+    },
+    {
+      "index": 26,
+      "ok": false,
+      "reason": "UNSUPPORTED_BAND"
+    },
+    {
+      "index": 27,
+      "ok": false,
+      "reason": "UNSUPPORTED_BAND"
+    },
+    {
+      "index": 28,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803859200,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T000000|20m|FT8"
+    },
+    {
+      "index": 29,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803945599,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T235959|20m|FT8"
+    },
+    {
+      "index": 30,
+      "ok": false,
+      "reason": "INVALID_DATETIME"
+    },
+    {
+      "index": 31,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1835438400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20280229T120000|20m|FT8"
+    },
+    {
+      "index": 32,
+      "ok": false,
+      "reason": "INVALID_DATETIME"
+    },
+    {
+      "index": 33,
+      "ok": false,
+      "reason": "INVALID_DATETIME"
+    },
+    {
+      "index": 34,
+      "ok": false,
+      "reason": "INVALID_DATETIME"
+    },
+    {
+      "index": 35,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "GB0TST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "GB0TST",
+        "stationCallsign": "GB0TST"
+      },
+      "fingerprint": "GB0TST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 36,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M1T",
+        "operator": "M0TEST",
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "operator",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 37,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M1T",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": false,
+        "reason": "STATION_MISMATCH"
+      },
+      "fingerprint": null
+    },
+    {
+      "index": 38,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": "M0TEST/P",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST/P"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 39,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 40,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": null,
+        "operator": "GB0TST",
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "operator",
+        "stationBase": "GB0TST",
+        "stationCallsign": "GB0TST"
+      },
+      "fingerprint": "GB0TST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 41,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "DL1ABC",
+        "stationCallsign": null,
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "assumed",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|DL1ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 42,
+      "ok": false,
+      "reason": "INVALID_CALLSIGN"
+    },
+    {
+      "index": 43,
+      "ok": false,
+      "reason": "INVALID_CALLSIGN"
+    },
+    {
+      "index": 44,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "GB2RS",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|GB2RS|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 45,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "G4ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|G4ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 46,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "G4ABC/P",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|G4ABC/P|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 47,
+      "ok": true,
+      "qso": {
+        "workedCallsign": "F/G4ABC",
+        "stationCallsign": "M0TEST",
+        "operator": null,
+        "qsoAt": 1803902400,
+        "band": "20m",
+        "mode": "FT8",
+        "locator": "JO31",
+        "locatorStatus": "valid"
+      },
+      "station": {
+        "ok": true,
+        "source": "station_callsign",
+        "stationBase": "M0TEST",
+        "stationCallsign": "M0TEST"
+      },
+      "fingerprint": "M0TEST|F/G4ABC|20270301T120000|20m|FT8"
+    },
+    {
+      "index": 48,
+      "ok": false,
+      "reason": "INVALID_CALLSIGN"
+    },
+    {
+      "index": 49,
+      "ok": false,
+      "reason": "INVALID_CALLSIGN"
+    }
+  ]
+}

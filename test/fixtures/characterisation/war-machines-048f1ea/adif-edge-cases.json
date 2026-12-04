@@ -1,0 +1,237 @@
+{
+  "capturedAt": "048f1ea",
+  "input": "tests/fixtures/adif/edge-cases.adi",
+  "parsed": {
+    "headerText": "Synthetic ADIF fixture for War Machines tests (no real contacts).",
+    "header": {
+      "ADIF_VER": "3.1.4",
+      "PROGRAMID": "WSJT-X"
+    },
+    "records": [
+      {
+        "CALL": "OH2XO",
+        "GRIDSQUARE": "KP20",
+        "MODE": "FT8",
+        "QSO_DATE": "20261102",
+        "TIME_ON": "123900",
+        "BAND": "20m",
+        "FREQ": "14.075948",
+        "STATION_CALLSIGN": "M0TEST",
+        "MY_GRIDSQUARE": "IO91WM"
+      },
+      {
+        "CALL": "DL1ABC",
+        "GRIDSQUARE": "JO31ab",
+        "MODE": "FT8",
+        "QSO_DATE": "20261103",
+        "TIME_ON": "0800",
+        "BAND": "40m",
+        "STATION_CALLSIGN": "M0TEST/P"
+      },
+      {
+        "CALL": "F4XYZ",
+        "MODE": "FT8",
+        "QSO_DATE": "20261103",
+        "TIME_ON": "090000",
+        "BAND": "20m",
+        "STATION_CALLSIGN": "M0TEST",
+        "MY_GRIDSQUARE": "IO91"
+      },
+      {
+        "CALL": "I2ABC",
+        "GRIDSQUARE": "JN45",
+        "MODE": "MFSK",
+        "SUBMODE": "FT8",
+        "QSO_DATE": "20261104",
+        "TIME_ON": "101010",
+        "FREQ": "14.074"
+      },
+      {
+        "CALL": "S51AA",
+        "GRIDSQUARE": "JN76",
+        "MODE": "MFSK",
+        "SUBMODE": "FT4",
+        "QSO_DATE": "20261104",
+        "TIME_ON": "111111",
+        "BAND": "20m"
+      },
+      {
+        "CALL": "OK1AB",
+        "GRIDSQUARE": "JO70",
+        "MODE": "SSB",
+        "QSO_DATE": "20261104",
+        "TIME_ON": "121212",
+        "BAND": "20m"
+      },
+      {
+        "CALL": "W1AW ",
+        "GRIDSQUARE": "FN31",
+        "MODE": "FT8",
+        "QSO_DATE": "20261105",
+        "TIME_ON": "131313",
+        "BAND": "17m"
+      },
+      {
+        "CALL": "HA5XX",
+        "GRIDSQUARE": "JN97",
+        "MODE": "FT8",
+        "QSO_DATE": "20261105",
+        "TIME_ON": "141414",
+        "BAND": "15M",
+        "OPERATOR": "M0TEST"
+      },
+      {
+        "CALL": "OE1AB",
+        "GRIDSQUARE": "JN88",
+        "MODE": "FT8",
+        "QSO_DATE": "20261106",
+        "TIME_ON": "151515",
+        "BAND": "20m",
+        "STATION_CALLSIGN": "G4ZZZ"
+      },
+      {
+        "CALL": "SP3AB",
+        "GRIDSQUARE": "JO82",
+        "MODE": "FT8",
+        "QSO_DATE": "20261231",
+        "TIME_ON": "235959",
+        "BAND": "20m"
+      },
+      {
+        "CALL": "OH2XO",
+        "GRIDSQUARE": "KP20",
+        "MODE": "FT8",
+        "QSO_DATE": "20261102",
+        "TIME_ON": "123900",
+        "BAND": "20m",
+        "FREQ": "14.075948",
+        "STATION_CALLSIGN": "M0TEST"
+      },
+      {
+        "CALL": "PA0AB",
+        "GRIDSQUARE": "JO22",
+        "MODE": "FT8",
+        "QSO_DATE": "20261107",
+        "TIME_ON": "161616",
+        "BAND": "6m",
+        "NAME": "Jürgen"
+      }
+    ],
+    "errors": [
+      {
+        "code": "MISSING_EOR",
+        "message": "Last record has no <EOR> and was ignored",
+        "offset": 1664,
+        "record": 12
+      }
+    ],
+    "bytes": 1664
+  },
+  "qsoInputs": [
+    {
+      "call": "OH2XO",
+      "station": "M0TEST",
+      "date": "20261102",
+      "time": "123900",
+      "mode": "FT8",
+      "band": "20m",
+      "freq": "14.075948",
+      "grid": "KP20"
+    },
+    {
+      "call": "DL1ABC",
+      "station": "M0TEST/P",
+      "date": "20261103",
+      "time": "0800",
+      "mode": "FT8",
+      "band": "40m",
+      "grid": "JO31ab"
+    },
+    {
+      "call": "F4XYZ",
+      "station": "M0TEST",
+      "date": "20261103",
+      "time": "090000",
+      "mode": "FT8",
+      "band": "20m"
+    },
+    {
+      "call": "I2ABC",
+      "date": "20261104",
+      "time": "101010",
+      "mode": "MFSK",
+      "submode": "FT8",
+      "freq": "14.074",
+      "grid": "JN45"
+    },
+    {
+      "call": "S51AA",
+      "date": "20261104",
+      "time": "111111",
+      "mode": "MFSK",
+      "submode": "FT4",
+      "band": "20m",
+      "grid": "JN76"
+    },
+    {
+      "call": "OK1AB",
+      "date": "20261104",
+      "time": "121212",
+      "mode": "SSB",
+      "band": "20m",
+      "grid": "JO70"
+    },
+    {
+      "call": "W1AW",
+      "date": "20261105",
+      "time": "131313",
+      "mode": "FT8",
+      "band": "17m",
+      "grid": "FN31"
+    },
+    {
+      "call": "HA5XX",
+      "operator": "M0TEST",
+      "date": "20261105",
+      "time": "141414",
+      "mode": "FT8",
+      "band": "15M",
+      "grid": "JN97"
+    },
+    {
+      "call": "OE1AB",
+      "station": "G4ZZZ",
+      "date": "20261106",
+      "time": "151515",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JN88"
+    },
+    {
+      "call": "SP3AB",
+      "date": "20261231",
+      "time": "235959",
+      "mode": "FT8",
+      "band": "20m",
+      "grid": "JO82"
+    },
+    {
+      "call": "OH2XO",
+      "station": "M0TEST",
+      "date": "20261102",
+      "time": "123900",
+      "mode": "FT8",
+      "band": "20m",
+      "freq": "14.075948",
+      "grid": "KP20"
+    },
+    {
+      "call": "PA0AB",
+      "date": "20261107",
+      "time": "161616",
+      "mode": "FT8",
+      "band": "6m",
+      "grid": "JO22"
+    }
+  ]
+}

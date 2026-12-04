@@ -1,0 +1,1206 @@
+{
+  "capturedAt": "048f1ea",
+  "input": "scripts/test/fixtures/callsigns.txt",
+  "results": [
+    {
+      "call": "G4ABC",
+      "normal": "G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4ABC/P",
+      "normal": "G4ABC/P",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4ABC/M",
+      "normal": "G4ABC/M",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4ABC/MM",
+      "normal": "G4ABC/MM",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4ABC/AM",
+      "normal": "G4ABC/AM",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4ABC/QRP",
+      "normal": "G4ABC/QRP",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "F/G4ABC",
+      "normal": "F/G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "EA8/DL1ABC/P",
+      "normal": "EA8/DL1ABC/P",
+      "valid": true,
+      "base": "DL1ABC"
+    },
+    {
+      "call": "DL1ABC/4",
+      "normal": "DL1ABC/4",
+      "valid": true,
+      "base": "DL1ABC"
+    },
+    {
+      "call": "W1AW/4",
+      "normal": "W1AW/4",
+      "valid": true,
+      "base": "W1AW"
+    },
+    {
+      "call": "VK2IO/MM",
+      "normal": "VK2IO/MM",
+      "valid": true,
+      "base": "VK2IO"
+    },
+    {
+      "call": "M0KYB/P",
+      "normal": "M0KYB/P",
+      "valid": true,
+      "base": "M0KYB"
+    },
+    {
+      "call": "2E0LMI",
+      "normal": "2E0LMI",
+      "valid": true,
+      "base": "2E0LMI"
+    },
+    {
+      "call": "GB2RS",
+      "normal": "GB2RS",
+      "valid": true,
+      "base": "GB2RS"
+    },
+    {
+      "call": "GB60ATG",
+      "normal": "GB60ATG",
+      "valid": true,
+      "base": "GB60ATG"
+    },
+    {
+      "call": "GB1900",
+      "normal": "GB1900",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "TM0100",
+      "normal": "TM0100",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "LY100RADIO",
+      "normal": "LY100RADIO",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "4UNR",
+      "normal": "4UNR",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "K1A",
+      "normal": "K1A",
+      "valid": true,
+      "base": "K1A"
+    },
+    {
+      "call": "9A1AA",
+      "normal": "9A1AA",
+      "valid": true,
+      "base": "9A1AA"
+    },
+    {
+      "call": "PA0X",
+      "normal": "PA0X",
+      "valid": true,
+      "base": "PA0X"
+    },
+    {
+      "call": "JA1ABC/QRP",
+      "normal": "JA1ABC/QRP",
+      "valid": true,
+      "base": "JA1ABC"
+    },
+    {
+      "call": "MM0ZET",
+      "normal": "MM0ZET",
+      "valid": true,
+      "base": "MM0ZET"
+    },
+    {
+      "call": "GM3ZET",
+      "normal": "GM3ZET",
+      "valid": true,
+      "base": "GM3ZET"
+    },
+    {
+      "call": "IT9ABC",
+      "normal": "IT9ABC",
+      "valid": true,
+      "base": "IT9ABC"
+    },
+    {
+      "call": "UA9XYZ",
+      "normal": "UA9XYZ",
+      "valid": true,
+      "base": "UA9XYZ"
+    },
+    {
+      "call": "OH2XO",
+      "normal": "OH2XO",
+      "valid": true,
+      "base": "OH2XO"
+    },
+    {
+      "call": "g4abc",
+      "normal": "G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": " G4ABC ",
+      "normal": "G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G4 ABC",
+      "normal": "G4 ABC",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "G4ABC//P",
+      "normal": "G4ABC//P",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "/P",
+      "normal": "/P",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "P/",
+      "normal": "P/",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "",
+      "normal": "",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "1234",
+      "normal": "1234",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "ABCD",
+      "normal": "ABCD",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "G4ABCDEFGHIJKLMNOP",
+      "normal": "G4ABCDEFGHIJKLMNOP",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "GB100ABCDEFG",
+      "normal": "GB100ABCDEFG",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "X",
+      "normal": "X",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "G4ABC-1",
+      "normal": "G4ABC-1",
+      "valid": false,
+      "base": null
+    },
+    {
+      "call": "M0TEST",
+      "normal": "M0TEST",
+      "valid": true,
+      "base": "M0TEST"
+    },
+    {
+      "call": "M0TEST/P",
+      "normal": "M0TEST/P",
+      "valid": true,
+      "base": "M0TEST"
+    },
+    {
+      "call": "GB0TST",
+      "normal": "GB0TST",
+      "valid": true,
+      "base": "GB0TST"
+    },
+    {
+      "call": "OE1ABC",
+      "normal": "OE1ABC",
+      "valid": true,
+      "base": "OE1ABC"
+    },
+    {
+      "call": "VE3ABC",
+      "normal": "VE3ABC",
+      "valid": true,
+      "base": "VE3ABC"
+    },
+    {
+      "call": "ZL1ABC",
+      "normal": "ZL1ABC",
+      "valid": true,
+      "base": "ZL1ABC"
+    },
+    {
+      "call": "PY2XYZ",
+      "normal": "PY2XYZ",
+      "valid": true,
+      "base": "PY2XYZ"
+    },
+    {
+      "call": "LU1ABC",
+      "normal": "LU1ABC",
+      "valid": true,
+      "base": "LU1ABC"
+    },
+    {
+      "call": "KH6ABC",
+      "normal": "KH6ABC",
+      "valid": true,
+      "base": "KH6ABC"
+    },
+    {
+      "call": "KL7ABC",
+      "normal": "KL7ABC",
+      "valid": true,
+      "base": "KL7ABC"
+    },
+    {
+      "call": "VP8ABC",
+      "normal": "VP8ABC",
+      "valid": true,
+      "base": "VP8ABC"
+    },
+    {
+      "call": "3DA0ABC",
+      "normal": "3DA0ABC",
+      "valid": true,
+      "base": "3DA0ABC"
+    },
+    {
+      "call": "A61AB",
+      "normal": "A61AB",
+      "valid": true,
+      "base": "A61AB"
+    },
+    {
+      "call": "E51ABC",
+      "normal": "E51ABC",
+      "valid": true,
+      "base": "E51ABC"
+    },
+    {
+      "call": "T88AB",
+      "normal": "T88AB",
+      "valid": true,
+      "base": "T88AB"
+    },
+    {
+      "call": "5B4ABC",
+      "normal": "5B4ABC",
+      "valid": true,
+      "base": "5B4ABC"
+    },
+    {
+      "call": "SV1ABC/A",
+      "normal": "SV1ABC/A",
+      "valid": true,
+      "base": "SV1ABC"
+    },
+    {
+      "call": "HB0/DL1ABC",
+      "normal": "HB0/DL1ABC",
+      "valid": true,
+      "base": "DL1ABC"
+    },
+    {
+      "call": "DL/G4ABC",
+      "normal": "DL/G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "G/DL1ABC/P",
+      "normal": "G/DL1ABC/P",
+      "valid": true,
+      "base": "DL1ABC"
+    },
+    {
+      "call": "EI/G4ABC",
+      "normal": "EI/G4ABC",
+      "valid": true,
+      "base": "G4ABC"
+    },
+    {
+      "call": "GW4ABC",
+      "normal": "GW4ABC",
+      "valid": true,
+      "base": "GW4ABC"
+    },
+    {
+      "call": "GI4ABC",
+      "normal": "GI4ABC",
+      "valid": true,
+      "base": "GI4ABC"
+    },
+    {
+      "call": "GD4ABC",
+      "normal": "GD4ABC",
+      "valid": true,
+      "base": "GD4ABC"
+    },
+    {
+      "call": "GU4ABC",
+      "normal": "GU4ABC",
+      "valid": true,
+      "base": "GU4ABC"
+    },
+    {
+      "call": "GJ4ABC",
+      "normal": "GJ4ABC",
+      "valid": true,
+      "base": "GJ4ABC"
+    },
+    {
+      "call": "MW0ABC",
+      "normal": "MW0ABC",
+      "valid": true,
+      "base": "MW0ABC"
+    },
+    {
+      "call": "2W0ABC",
+      "normal": "2W0ABC",
+      "valid": true,
+      "base": "2W0ABC"
+    },
+    {
+      "call": "M7ABC",
+      "normal": "M7ABC",
+      "valid": true,
+      "base": "M7ABC"
+    },
+    {
+      "call": "G0A",
+      "normal": "G0A",
+      "valid": true,
+      "base": "G0A"
+    },
+    {
+      "call": "N1A",
+      "normal": "N1A",
+      "valid": true,
+      "base": "N1A"
+    },
+    {
+      "call": "LZ3A",
+      "normal": "LZ3A",
+      "valid": true,
+      "base": "LZ3A"
+    },
+    {
+      "call": "OK5A",
+      "normal": "OK5A",
+      "valid": true,
+      "base": "OK5A"
+    },
+    {
+      "call": "ON7A",
+      "normal": "ON7A",
+      "valid": true,
+      "base": "ON7A"
+    },
+    {
+      "call": "F9A",
+      "normal": "F9A",
+      "valid": true,
+      "base": "F9A"
+    },
+    {
+      "call": "2E1AB",
+      "normal": "2E1AB",
+      "valid": true,
+      "base": "2E1AB"
+    },
+    {
+      "call": "JA2AB",
+      "normal": "JA2AB",
+      "valid": true,
+      "base": "JA2AB"
+    },
+    {
+      "call": "W4AB",
+      "normal": "W4AB",
+      "valid": true,
+      "base": "W4AB"
+    },
+    {
+      "call": "YO6AB",
+      "normal": "YO6AB",
+      "valid": true,
+      "base": "YO6AB"
+    },
+    {
+      "call": "SP8AB",
+      "normal": "SP8AB",
+      "valid": true,
+      "base": "SP8AB"
+    },
+    {
+      "call": "I0ABC",
+      "normal": "I0ABC",
+      "valid": true,
+      "base": "I0ABC"
+    },
+    {
+      "call": "DL2ABC",
+      "normal": "DL2ABC",
+      "valid": true,
+      "base": "DL2ABC"
+    },
+    {
+      "call": "M4ABC",
+      "normal": "M4ABC",
+      "valid": true,
+      "base": "M4ABC"
+    },
+    {
+      "call": "VE5ABC",
+      "normal": "VE5ABC",
+      "valid": true,
+      "base": "VE5ABC"
+    },
+    {
+      "call": "K7ABC",
+      "normal": "K7ABC",
+      "valid": true,
+      "base": "K7ABC"
+    },
+    {
+      "call": "HA9ABC",
+      "normal": "HA9ABC",
+      "valid": true,
+      "base": "HA9ABC"
+    },
+    {
+      "call": "PA1XYZ",
+      "normal": "PA1XYZ",
+      "valid": true,
+      "base": "PA1XYZ"
+    },
+    {
+      "call": "EA3XYZ",
+      "normal": "EA3XYZ",
+      "valid": true,
+      "base": "EA3XYZ"
+    },
+    {
+      "call": "GM5XYZ",
+      "normal": "GM5XYZ",
+      "valid": true,
+      "base": "GM5XYZ"
+    },
+    {
+      "call": "G7XYZ",
+      "normal": "G7XYZ",
+      "valid": true,
+      "base": "G7XYZ"
+    },
+    {
+      "call": "N8XYZ",
+      "normal": "N8XYZ",
+      "valid": true,
+      "base": "N8XYZ"
+    },
+    {
+      "call": "LZ0QRZ",
+      "normal": "LZ0QRZ",
+      "valid": true,
+      "base": "LZ0QRZ"
+    },
+    {
+      "call": "OK2QRZ",
+      "normal": "OK2QRZ",
+      "valid": true,
+      "base": "OK2QRZ"
+    },
+    {
+      "call": "ON4QRZ",
+      "normal": "ON4QRZ",
+      "valid": true,
+      "base": "ON4QRZ"
+    },
+    {
+      "call": "F6QRZ",
+      "normal": "F6QRZ",
+      "valid": true,
+      "base": "F6QRZ"
+    },
+    {
+      "call": "2E8QRZ",
+      "normal": "2E8QRZ",
+      "valid": true,
+      "base": "2E8QRZ"
+    },
+    {
+      "call": "JA9QRZ",
+      "normal": "JA9QRZ",
+      "valid": true,
+      "base": "JA9QRZ"
+    },
+    {
+      "call": "W1ZZ",
+      "normal": "W1ZZ",
+      "valid": true,
+      "base": "W1ZZ"
+    },
+    {
+      "call": "YO3ZZ",
+      "normal": "YO3ZZ",
+      "valid": true,
+      "base": "YO3ZZ"
+    },
+    {
+      "call": "SP5ZZ",
+      "normal": "SP5ZZ",
+      "valid": true,
+      "base": "SP5ZZ"
+    },
+    {
+      "call": "I7ZZ",
+      "normal": "I7ZZ",
+      "valid": true,
+      "base": "I7ZZ"
+    },
+    {
+      "call": "DL9ZZ",
+      "normal": "DL9ZZ",
+      "valid": true,
+      "base": "DL9ZZ"
+    },
+    {
+      "call": "M1TST",
+      "normal": "M1TST",
+      "valid": true,
+      "base": "M1TST"
+    },
+    {
+      "call": "VE2TST",
+      "normal": "VE2TST",
+      "valid": true,
+      "base": "VE2TST"
+    },
+    {
+      "call": "K4TST",
+      "normal": "K4TST",
+      "valid": true,
+      "base": "K4TST"
+    },
+    {
+      "call": "HA6TST",
+      "normal": "HA6TST",
+      "valid": true,
+      "base": "HA6TST"
+    },
+    {
+      "call": "PA8TST",
+      "normal": "PA8TST",
+      "valid": true,
+      "base": "PA8TST"
+    },
+    {
+      "call": "EA0KYB",
+      "normal": "EA0KYB",
+      "valid": true,
+      "base": "EA0KYB"
+    },
+    {
+      "call": "GM2KYB",
+      "normal": "GM2KYB",
+      "valid": true,
+      "base": "GM2KYB"
+    },
+    {
+      "call": "G4KYB",
+      "normal": "G4KYB",
+      "valid": true,
+      "base": "G4KYB"
+    },
+    {
+      "call": "N5KYB",
+      "normal": "N5KYB",
+      "valid": true,
+      "base": "N5KYB"
+    },
+    {
+      "call": "LZ7KYB",
+      "normal": "LZ7KYB",
+      "valid": true,
+      "base": "LZ7KYB"
+    },
+    {
+      "call": "OK9KYB",
+      "normal": "OK9KYB",
+      "valid": true,
+      "base": "OK9KYB"
+    },
+    {
+      "call": "ON1AND",
+      "normal": "ON1AND",
+      "valid": true,
+      "base": "ON1AND"
+    },
+    {
+      "call": "F3AND",
+      "normal": "F3AND",
+      "valid": true,
+      "base": "F3AND"
+    },
+    {
+      "call": "2E5AND",
+      "normal": "2E5AND",
+      "valid": true,
+      "base": "2E5AND"
+    },
+    {
+      "call": "JA6AND",
+      "normal": "JA6AND",
+      "valid": true,
+      "base": "JA6AND"
+    },
+    {
+      "call": "W8AND",
+      "normal": "W8AND",
+      "valid": true,
+      "base": "W8AND"
+    },
+    {
+      "call": "YO0XO",
+      "normal": "YO0XO",
+      "valid": true,
+      "base": "YO0XO"
+    },
+    {
+      "call": "SP2XO",
+      "normal": "SP2XO",
+      "valid": true,
+      "base": "SP2XO"
+    },
+    {
+      "call": "I4XO",
+      "normal": "I4XO",
+      "valid": true,
+      "base": "I4XO"
+    },
+    {
+      "call": "DL6XO",
+      "normal": "DL6XO",
+      "valid": true,
+      "base": "DL6XO"
+    },
+    {
+      "call": "M8XO",
+      "normal": "M8XO",
+      "valid": true,
+      "base": "M8XO"
+    },
+    {
+      "call": "VE9XO",
+      "normal": "VE9XO",
+      "valid": true,
+      "base": "VE9XO"
+    },
+    {
+      "call": "HA3A",
+      "normal": "HA3A",
+      "valid": true,
+      "base": "HA3A"
+    },
+    {
+      "call": "PA5A",
+      "normal": "PA5A",
+      "valid": true,
+      "base": "PA5A"
+    },
+    {
+      "call": "EA7A",
+      "normal": "EA7A",
+      "valid": true,
+      "base": "EA7A"
+    },
+    {
+      "call": "GM9A",
+      "normal": "GM9A",
+      "valid": true,
+      "base": "GM9A"
+    },
+    {
+      "call": "G1AB",
+      "normal": "G1AB",
+      "valid": true,
+      "base": "G1AB"
+    },
+    {
+      "call": "N2AB",
+      "normal": "N2AB",
+      "valid": true,
+      "base": "N2AB"
+    },
+    {
+      "call": "LZ4AB",
+      "normal": "LZ4AB",
+      "valid": true,
+      "base": "LZ4AB"
+    },
+    {
+      "call": "OK6AB",
+      "normal": "OK6AB",
+      "valid": true,
+      "base": "OK6AB"
+    },
+    {
+      "call": "ON8AB",
+      "normal": "ON8AB",
+      "valid": true,
+      "base": "ON8AB"
+    },
+    {
+      "call": "F0ABC",
+      "normal": "F0ABC",
+      "valid": true,
+      "base": "F0ABC"
+    },
+    {
+      "call": "2E2ABC",
+      "normal": "2E2ABC",
+      "valid": true,
+      "base": "2E2ABC"
+    },
+    {
+      "call": "JA3ABC",
+      "normal": "JA3ABC",
+      "valid": true,
+      "base": "JA3ABC"
+    },
+    {
+      "call": "W5ABC",
+      "normal": "W5ABC",
+      "valid": true,
+      "base": "W5ABC"
+    },
+    {
+      "call": "YO7ABC",
+      "normal": "YO7ABC",
+      "valid": true,
+      "base": "YO7ABC"
+    },
+    {
+      "call": "SP9ABC",
+      "normal": "SP9ABC",
+      "valid": true,
+      "base": "SP9ABC"
+    },
+    {
+      "call": "I1XYZ",
+      "normal": "I1XYZ",
+      "valid": true,
+      "base": "I1XYZ"
+    },
+    {
+      "call": "DL3XYZ",
+      "normal": "DL3XYZ",
+      "valid": true,
+      "base": "DL3XYZ"
+    },
+    {
+      "call": "M5XYZ",
+      "normal": "M5XYZ",
+      "valid": true,
+      "base": "M5XYZ"
+    },
+    {
+      "call": "VE6XYZ",
+      "normal": "VE6XYZ",
+      "valid": true,
+      "base": "VE6XYZ"
+    },
+    {
+      "call": "K8XYZ",
+      "normal": "K8XYZ",
+      "valid": true,
+      "base": "K8XYZ"
+    },
+    {
+      "call": "HA0QRZ",
+      "normal": "HA0QRZ",
+      "valid": true,
+      "base": "HA0QRZ"
+    },
+    {
+      "call": "PA2QRZ",
+      "normal": "PA2QRZ",
+      "valid": true,
+      "base": "PA2QRZ"
+    },
+    {
+      "call": "EA4QRZ",
+      "normal": "EA4QRZ",
+      "valid": true,
+      "base": "EA4QRZ"
+    },
+    {
+      "call": "GM6QRZ",
+      "normal": "GM6QRZ",
+      "valid": true,
+      "base": "GM6QRZ"
+    },
+    {
+      "call": "G8QRZ",
+      "normal": "G8QRZ",
+      "valid": true,
+      "base": "G8QRZ"
+    },
+    {
+      "call": "N9QRZ",
+      "normal": "N9QRZ",
+      "valid": true,
+      "base": "N9QRZ"
+    },
+    {
+      "call": "LZ1ZZ",
+      "normal": "LZ1ZZ",
+      "valid": true,
+      "base": "LZ1ZZ"
+    },
+    {
+      "call": "OK3ZZ",
+      "normal": "OK3ZZ",
+      "valid": true,
+      "base": "OK3ZZ"
+    },
+    {
+      "call": "ON5ZZ",
+      "normal": "ON5ZZ",
+      "valid": true,
+      "base": "ON5ZZ"
+    },
+    {
+      "call": "F7ZZ",
+      "normal": "F7ZZ",
+      "valid": true,
+      "base": "F7ZZ"
+    },
+    {
+      "call": "2E9ZZ",
+      "normal": "2E9ZZ",
+      "valid": true,
+      "base": "2E9ZZ"
+    },
+    {
+      "call": "JA0TST",
+      "normal": "JA0TST",
+      "valid": true,
+      "base": "JA0TST"
+    },
+    {
+      "call": "W2TST",
+      "normal": "W2TST",
+      "valid": true,
+      "base": "W2TST"
+    },
+    {
+      "call": "YO4TST",
+      "normal": "YO4TST",
+      "valid": true,
+      "base": "YO4TST"
+    },
+    {
+      "call": "SP6TST",
+      "normal": "SP6TST",
+      "valid": true,
+      "base": "SP6TST"
+    },
+    {
+      "call": "I8TST",
+      "normal": "I8TST",
+      "valid": true,
+      "base": "I8TST"
+    },
+    {
+      "call": "DL0KYB",
+      "normal": "DL0KYB",
+      "valid": true,
+      "base": "DL0KYB"
+    },
+    {
+      "call": "M2KYB",
+      "normal": "M2KYB",
+      "valid": true,
+      "base": "M2KYB"
+    },
+    {
+      "call": "VE3KYB",
+      "normal": "VE3KYB",
+      "valid": true,
+      "base": "VE3KYB"
+    },
+    {
+      "call": "K5KYB",
+      "normal": "K5KYB",
+      "valid": true,
+      "base": "K5KYB"
+    },
+    {
+      "call": "HA7KYB",
+      "normal": "HA7KYB",
+      "valid": true,
+      "base": "HA7KYB"
+    },
+    {
+      "call": "PA9KYB",
+      "normal": "PA9KYB",
+      "valid": true,
+      "base": "PA9KYB"
+    },
+    {
+      "call": "EA1AND",
+      "normal": "EA1AND",
+      "valid": true,
+      "base": "EA1AND"
+    },
+    {
+      "call": "GM3AND",
+      "normal": "GM3AND",
+      "valid": true,
+      "base": "GM3AND"
+    },
+    {
+      "call": "G5AND",
+      "normal": "G5AND",
+      "valid": true,
+      "base": "G5AND"
+    },
+    {
+      "call": "N6AND",
+      "normal": "N6AND",
+      "valid": true,
+      "base": "N6AND"
+    },
+    {
+      "call": "LZ8AND",
+      "normal": "LZ8AND",
+      "valid": true,
+      "base": "LZ8AND"
+    },
+    {
+      "call": "OK0XO",
+      "normal": "OK0XO",
+      "valid": true,
+      "base": "OK0XO"
+    },
+    {
+      "call": "ON2XO",
+      "normal": "ON2XO",
+      "valid": true,
+      "base": "ON2XO"
+    },
+    {
+      "call": "F4XO",
+      "normal": "F4XO",
+      "valid": true,
+      "base": "F4XO"
+    },
+    {
+      "call": "2E6XO",
+      "normal": "2E6XO",
+      "valid": true,
+      "base": "2E6XO"
+    },
+    {
+      "call": "JA7XO",
+      "normal": "JA7XO",
+      "valid": true,
+      "base": "JA7XO"
+    },
+    {
+      "call": "W9XO",
+      "normal": "W9XO",
+      "valid": true,
+      "base": "W9XO"
+    },
+    {
+      "call": "YO1A",
+      "normal": "YO1A",
+      "valid": true,
+      "base": "YO1A"
+    },
+    {
+      "call": "SP3A",
+      "normal": "SP3A",
+      "valid": true,
+      "base": "SP3A"
+    },
+    {
+      "call": "I5A",
+      "normal": "I5A",
+      "valid": true,
+      "base": "I5A"
+    },
+    {
+      "call": "DL7A",
+      "normal": "DL7A",
+      "valid": true,
+      "base": "DL7A"
+    },
+    {
+      "call": "M9A",
+      "normal": "M9A",
+      "valid": true,
+      "base": "M9A"
+    },
+    {
+      "call": "VE0AB",
+      "normal": "VE0AB",
+      "valid": true,
+      "base": "VE0AB"
+    },
+    {
+      "call": "K2AB",
+      "normal": "K2AB",
+      "valid": true,
+      "base": "K2AB"
+    },
+    {
+      "call": "HA4AB",
+      "normal": "HA4AB",
+      "valid": true,
+      "base": "HA4AB"
+    },
+    {
+      "call": "PA6AB",
+      "normal": "PA6AB",
+      "valid": true,
+      "base": "PA6AB"
+    },
+    {
+      "call": "EA8AB",
+      "normal": "EA8AB",
+      "valid": true,
+      "base": "EA8AB"
+    },
+    {
+      "call": "GM0ABC",
+      "normal": "GM0ABC",
+      "valid": true,
+      "base": "GM0ABC"
+    },
+    {
+      "call": "G2ABC",
+      "normal": "G2ABC",
+      "valid": true,
+      "base": "G2ABC"
+    },
+    {
+      "call": "N3ABC",
+      "normal": "N3ABC",
+      "valid": true,
+      "base": "N3ABC"
+    },
+    {
+      "call": "LZ5ABC",
+      "normal": "LZ5ABC",
+      "valid": true,
+      "base": "LZ5ABC"
+    },
+    {
+      "call": "OK7ABC",
+      "normal": "OK7ABC",
+      "valid": true,
+      "base": "OK7ABC"
+    },
+    {
+      "call": "ON9ABC",
+      "normal": "ON9ABC",
+      "valid": true,
+      "base": "ON9ABC"
+    },
+    {
+      "call": "F1XYZ",
+      "normal": "F1XYZ",
+      "valid": true,
+      "base": "F1XYZ"
+    },
+    {
+      "call": "2E3XYZ",
+      "normal": "2E3XYZ",
+      "valid": true,
+      "base": "2E3XYZ"
+    },
+    {
+      "call": "JA4XYZ",
+      "normal": "JA4XYZ",
+      "valid": true,
+      "base": "JA4XYZ"
+    },
+    {
+      "call": "W6XYZ",
+      "normal": "W6XYZ",
+      "valid": true,
+      "base": "W6XYZ"
+    },
+    {
+      "call": "YO8XYZ",
+      "normal": "YO8XYZ",
+      "valid": true,
+      "base": "YO8XYZ"
+    },
+    {
+      "call": "SP0QRZ",
+      "normal": "SP0QRZ",
+      "valid": true,
+      "base": "SP0QRZ"
+    }
+  ]
+}

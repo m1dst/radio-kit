@@ -19,3 +19,4 @@ tests/fixtures
 **/__snapshots__
 wrangler.jsonc
 wrangler.*.jsonc
+test/fixtures/characterisation
