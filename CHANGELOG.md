@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Browser-safe subpaths `./http/errors`, `./auth/keys` and `./imports/types`, for code compiled
+  for both the browser and the Worker without Workers types (War Machines spec 011, Worked All 017).
 - ADIF: `MY_POTA_REF`, `MY_SOTA_REF` and `MY_WWFF_REF` as `myPotaRef`, `mySotaRef` and
   `myWwffRef`, read with `{ extended: true }` and upper-cased like the other references
   (Worked All 016).

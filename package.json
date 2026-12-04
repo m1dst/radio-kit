@@ -14,9 +14,12 @@
     "./testing": "./src/testing/index.ts",
     "./ops": "./src/ops/index.ts",
     "./auth": "./src/auth/index.ts",
+    "./auth/keys": "./src/auth/keys.ts",
     "./http": "./src/http/index.ts",
+    "./http/errors": "./src/http/errors.ts",
     "./web": "./src/web/index.ts",
     "./imports": "./src/imports/index.ts",
+    "./imports/types": "./src/imports/types.ts",
     "./random": "./src/random/index.ts"
   },
   "scripts": {
