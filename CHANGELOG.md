@@ -8,6 +8,16 @@
 - ADIF: `MY_POTA_REF`, `MY_SOTA_REF` and `MY_WWFF_REF` as `myPotaRef`, `mySotaRef` and
   `myWwffRef`, read with `{ extended: true }` and upper-cased like the other references
   (Worked All 016).
+- War Machines characterisation: `src/ham/war-machines-characterisation.test.ts` compares the kit
+  with War Machines' outputs captured at `048f1ea` (fixtures in
+  `test/fixtures/characterisation/war-machines-048f1ea/`); the accepted differences D1 and D2 are
+  listed in the test (Worked All 017).
+
+### Notes for consumers
+- War Machines (spec 011, Worked All 017) now uses the kit throughout. No kit setting changed for
+  it: its backups pass the magic `WMBAK2` through `BackupProduct`, and its Wrangler commands use the
+  default runner. The accepted differences D1–D19 are in Worked All's
+  `specs/017-war-machines-on-kit/contracts/differences.md`.
 
 ## 0.1.0 — 2026-12-03
 
