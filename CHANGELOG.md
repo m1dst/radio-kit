@@ -12,6 +12,14 @@
   with War Machines' outputs captured at `048f1ea` (fixtures in
   `test/fixtures/characterisation/war-machines-048f1ea/`); the accepted differences D1 and D2 are
   listed in the test (Worked All 017).
+- Lint rules (`eslint.config.js`): War Machines' rules, plus bans on dynamic code and `Math.random`
+  in shipped code. The kit passes with no code change (Worked All 018).
+- The release check runs `npm run lint` and `npm run format:check` after the tag check;
+  `--skip-tests` doesn't skip them (Worked All 018).
+
+### Changed
+- Formatting: every file matches Prettier; byte-compared fixtures (`src/auth/__golden__`,
+  `fixtures`) are excluded instead of reformatted (Worked All 018).
 
 ### Notes for consumers
 - War Machines (spec 011, Worked All 017) now uses the kit throughout. No kit setting changed for
@@ -23,10 +31,6 @@
 
 The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks
 noted), until now used through a local folder link.
-
-### Known gaps
-- No ESLint configuration yet, so `npm run lint` doesn't run; the release check runs typecheck and
-  tests only.
 
 ### Added
 - `scripts/release-check.ts` (`npm run release:check`): version, changelog, a clean tree, no
