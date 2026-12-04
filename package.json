@@ -25,6 +25,7 @@
   "scripts": {
     "test": "vitest run",
     "release:check": "tsx scripts/release-check.ts",
+    "corpus": "tsx scripts/corpus.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
