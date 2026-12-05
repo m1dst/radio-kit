@@ -16,7 +16,7 @@ const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export default defineConfig({
   test: {
     projects: [
-      { test: { name: 'pure', include: ['src/{adif,ham,dxcc,testing,random}/**/*.test.ts', 'test/**/*.test.ts'], environment: 'node' } },
+      { test: { name: 'pure', include: ['src/{adif,ham,dxcc,testing,random,branding}/**/*.test.ts', 'test/**/*.test.ts'], environment: 'node' } },
       // ops tests start local Wrangler databases: 5 s isn't enough on a busy machine (Worked All 013).
       { test: { name: 'ops', include: ['src/ops/**/*.test.ts'], environment: 'node', testTimeout: 60_000, hookTimeout: 60_000 } },
       {

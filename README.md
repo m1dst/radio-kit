@@ -18,6 +18,7 @@ Shared amateur-radio and platform foundations for SDARC club websites:
 | `@sdarc/radio-kit/web` | Unstyled web plumbing: API client, remembered key, key dialog, upload sender |
 | `@sdarc/radio-kit/ops` | Organiser tooling: D1 access, backup and restore, Wrangler and Cloudflare helpers, config rendering, versions, smoke checks, and the CI checks (migrations, portability, rollback note, kit pin, no duplicates, installation guards) |
 | `@sdarc/radio-kit/random` | Seeded PRNG |
+| `@sdarc/radio-kit/branding` | Club logo checks (PNG, JPEG or WebP judged by content, ≤ 60,000 bytes, no SVG; data URIs) and club website / contact email checks |
 | `@sdarc/radio-kit/testing` | Test helpers (`adif()`, `fakeFetch()`) |
 
 The package ships **TypeScript source**. Run scripts with `tsx`; plain `node` refuses TypeScript

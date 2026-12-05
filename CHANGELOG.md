@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-05
+
+For Worked All 021 (club look and feel); approved for release by the owner on 2026-12-05.
+
+### Added
+- `./branding`: the club logo checks (`sniffImageType`, `checkLogoBytes`, `logoDataUri`,
+  `parseLogoDataUri`; PNG, JPEG or WebP judged by the bytes, at most 60,000 bytes, SVG refused
+  with its own reason) and address checks (`isValidClubUrl`, `isValidContactEmail`). Moved from
+  War Machines' `packages/shared/src/logo.ts` with the same names and rules, so both sites keep
+  one copy (constitution VI); War Machines adopts it in its own time.
+
 ## 0.1.0 — 2026-12-04
 
 The first release (Worked All 013). Work pulled forward by Worked All features 003 to 012 (001 tasks

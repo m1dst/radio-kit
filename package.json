@@ -1,6 +1,6 @@
 {
   "name": "@sdarc/radio-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared amateur-radio and platform foundations for SDARC club websites (War Machines, Worked All).",
   "license": "MIT",
   "type": "module",
@@ -20,7 +20,8 @@
     "./web": "./src/web/index.ts",
     "./imports": "./src/imports/index.ts",
     "./imports/types": "./src/imports/types.ts",
-    "./random": "./src/random/index.ts"
+    "./random": "./src/random/index.ts",
+    "./branding": "./src/branding/index.ts"
   },
   "scripts": {
     "test": "vitest run --project pure --project ops --project workers --project web",
