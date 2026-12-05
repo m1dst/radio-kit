@@ -22,7 +22,11 @@ export function sniffImageType(b: Uint8Array): ClubLogoType | null {
 
 /** True when the bytes look like SVG or other XML text (refused with its own message). */
 function looksLikeSvg(b: Uint8Array): boolean {
-  const head = new TextDecoder().decode(b.subarray(0, 512)).replace(/^\u{FEFF}/u, '').trimStart().toLowerCase();
+  const head = new TextDecoder()
+    .decode(b.subarray(0, 512))
+    .replace(/^\u{FEFF}/u, '')
+    .trimStart()
+    .toLowerCase();
   return head.startsWith('<svg') || (head.startsWith('<?xml') && head.includes('<svg')) || head.startsWith('<!doctype svg');
 }
 
