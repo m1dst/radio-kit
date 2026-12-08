@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-08
+
+From the security review of Worked All and War Machines (2026-12-08); approved by the owner on
+2026-12-08.
+
 ### Added
 - `./ops`: `ensureApiRateLimit` makes sure a site's Cloudflare zone has the `/api/` flood-guard
   rate-limiting rule (per IP, 100 requests per 10 seconds, block for 10 seconds; the Free plan's
