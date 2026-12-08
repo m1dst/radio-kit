@@ -16,7 +16,7 @@ import type { BaseEnv, RequestContext } from '../http/router.js';
 import { credentialCrypto, type CredentialCrypto } from './crypto.js';
 import type { ProductIdentity } from './identity.js';
 import { classifyAccessKey } from './keys.js';
-import { checkLimit, consumeLimit, incrementStatement, type LimitSpec } from './limits.js';
+import { consumeLimit, refundStatement, type LimitSpec } from './limits.js';
 import { clearSessionCookie, readCookie, sessionCookie, SESSION_TOUCH_INTERVAL, SESSION_TTL_SECONDS } from './session.js';
 import { verifyTurnstile } from './turnstile.js';
 
@@ -229,19 +229,20 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     const accessKey = requireString(body, 'accessKey', 64);
     const ip = await clientKey(c);
     const db = c.env.DB;
-    await checkLimit(db, policy.limits.loginFailPerClient, ip, c.now);
-    await checkLimit(db, policy.limits.loginFailPerCallsign, callsign, c.now);
+    // Per client: every attempt is counted before the key is checked (one atomic statement, so a
+    // parallel burst can't slip past), and given back when the key is right.
+    await consumeLimit(db, policy.limits.loginFailPerClient, ip, c.now);
     const kind = classifyAccessKey(identity, accessKey);
     const verifier = kind && 'raw' in kind ? await cc.accessKeyVerifier(kind.raw) : null;
     const row = verifier ? await db.prepare(SELECT_LIVE_KEY).bind(callsign, verifier).first<{ id: number; status: string }>() : null;
     if (!row) {
-      await db.batch([
-        incrementStatement(db, policy.limits.loginFailPerClient, ip, c.now),
-        incrementStatement(db, policy.limits.loginFailPerCallsign, callsign, c.now),
-      ]);
       c.log('warn', 'login_failed', {});
+      // Per callsign: failures only, counted after the check, so the owner's correct key always
+      // works however many wrong ones others send (keys have 130 random bits).
+      await consumeLimit(db, policy.limits.loginFailPerCallsign, callsign, c.now);
       throw fail('INVALID_CREDENTIALS', 'Callsign or access key is incorrect.', kind && 'wrongProduct' in kind ? { wrongProduct: true } : undefined);
     }
+    await refundStatement(db, policy.limits.loginFailPerClient, ip, c.now).run();
     if (row.status === 'suspended') throw fail('ACCOUNT_SUSPENDED', 'This account is suspended. Please contact your club organiser.');
     const session = await newSessionStatement(db, callsign, c.now);
     await session.stmt.run();
@@ -256,7 +257,6 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     const code = requireString(body, 'recoveryCode', 64);
     const db = c.env.DB;
     await consumeLimit(db, policy.limits.recover, await clientKey(c), c.now);
-    if (policy.limits.recoverFailPerCallsign) await checkLimit(db, policy.limits.recoverFailPerCallsign, callsign, c.now);
     await turnstile(c, 'recover', optionalString(body, 'turnstileToken', 4096));
     const verifier = await cc.recoveryCodeVerifier(code);
     const row = verifier
@@ -271,7 +271,8 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
       : null;
     const invalid = () => fail('RECOVERY_INVALID', 'The recovery code is invalid, expired or already used. Ask your organiser for a new one.');
     if (!row) {
-      if (policy.limits.recoverFailPerCallsign) await incrementStatement(db, policy.limits.recoverFailPerCallsign, callsign, c.now).run();
+      // Failures only, counted after the check: a valid code always works (as for sign-in).
+      if (policy.limits.recoverFailPerCallsign) await consumeLimit(db, policy.limits.recoverFailPerCallsign, callsign, c.now);
       throw invalid();
     }
     if (row.status === 'suspended') throw fail('ACCOUNT_SUSPENDED', 'This account is suspended. Please contact your club organiser.');

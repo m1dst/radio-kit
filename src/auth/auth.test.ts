@@ -207,13 +207,32 @@ for (const v of VARIANTS) {
       });
       expect(foreign.json.error).toMatchObject({ code: 'INVALID_CREDENTIALS', details: { wrongProduct: true } });
 
-      // Failures per callsign: the (max+1)th attempt is refused, even from fresh addresses; existing sessions keep working.
-      for (let i = 0; i < v.loginFailMax - 2; i++)
-        await client(app, `192.0.2.${i}`).req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: 'WA-0000-0000-0000-0000-0000-0000-00' });
-      const limited = await client(app, '192.0.2.200').req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key });
+      // Failures per callsign: past the limit a wrong key is refused with a retry time, even from
+      // fresh addresses, but the owner's correct key still signs in (no lockout by strangers).
+      const wrong = (ip: string) => client(app, ip).req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: 'WA-0000-0000-0000-0000-0000-0000-00' });
+      for (let i = 0; i < v.loginFailMax - 2; i++) expect((await wrong(`192.0.2.${i}`)).status).toBe(401);
+      const limited = await wrong('192.0.2.199');
       expect(limited.status).toBe(429);
       expect(limited.json.error.details.retryAfterSeconds).toBeGreaterThan(0);
+      expect((await client(app, '192.0.2.200').req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key })).status).toBe(200);
       expect((await b.req('GET', '/private')).status).toBe(200);
+    });
+
+    it('limits sign-in attempts per client address atomically; correct keys are given back', async () => {
+      const app = makeApp();
+      const key = String((await client(app).req('POST', '/auth/register', { callsign: 'M0ABC' })).json.accessKey);
+      const max = v.policy().limits.loginFailPerClient.max;
+      const ip = '198.51.100.7';
+      // Signing in correctly doesn't use up the address's allowance.
+      for (let i = 0; i < max + 5; i++) expect((await client(app, ip).req('POST', '/auth/login', { callsign: 'M0ABC', accessKey: key })).status).toBe(200);
+      // A parallel burst of wrong keys from one address: at most `max` are checked.
+      const burst = await Promise.all(
+        Array.from({ length: max * 2 }, (_, i) =>
+          client(app, ip).req('POST', '/auth/login', { callsign: `M${i % 10}XYZ`, accessKey: 'WA-0000-0000-0000-0000-0000-0000-00' }),
+        ),
+      );
+      expect(burst.filter((r) => r.status === 401).length).toBeLessThanOrEqual(max);
+      expect(burst.filter((r) => r.status === 429).length).toBeGreaterThanOrEqual(max);
     });
 
     it('sessions expire after 30 days; logout ends one, logout all ends every session (audited)', async () => {
@@ -286,6 +305,24 @@ for (const v of VARIANTS) {
       expect(reuse.json.error.code).toBe('RECOVERY_INVALID');
       expect((await db().prepare("SELECT action FROM test_audit WHERE action = 'recover'").all()).results).toHaveLength(1);
       expect((await client(app, '203.0.113.55').req('POST', '/auth/register', { callsign: 'M0ABC' })).json.error.code).toBe('CALLSIGN_TAKEN');
+    });
+
+    it('wrong recovery codes from strangers never block a valid one', async () => {
+      const failMax = v.policy().limits.recoverFailPerCallsign?.max;
+      if (!failMax) return;
+      const app = makeApp();
+      await client(app).req('POST', '/auth/register', { callsign: 'M0ABC' });
+      const pid = (await db().prepare('SELECT id FROM players').first<{ id: number }>())!.id;
+      const issued = await app.auth.recoveryCodeStatements(db(), pid, T0);
+      await db().batch(issued.statements);
+      const statuses = [];
+      for (let i = 0; i <= failMax; i++)
+        statuses.push(
+          (await client(app, `192.0.2.${i}`).req('POST', '/auth/recover', { callsign: 'M0ABC', recoveryCode: 'WA-0000-0000-0000-0000-0000-0000-00' })).status,
+        );
+      expect(statuses.slice(0, failMax).every((s) => s === 401)).toBe(true);
+      expect(statuses.at(-1)).toBe(429);
+      expect((await client(app, '192.0.2.250').req('POST', '/auth/recover', { callsign: 'M0ABC', recoveryCode: issued.display })).status).toBe(200);
     });
 
     it('requires Turnstile only for the actions in the policy, and only when a secret is set', async () => {
