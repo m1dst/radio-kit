@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-From a security review of Worked All (2026-12-08).
+## 0.2.1 — 2026-12-08
+
+From a security review of Worked All (2026-12-08); approved for release by the owner on 2026-12-08.
 
 ### Fixed
 - Sign-in: a stranger could lock an entrant out by sending wrong keys for their callsign (the
