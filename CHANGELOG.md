@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+From a security review of Worked All (2026-12-08).
+
+### Fixed
+- Sign-in: a stranger could lock an entrant out by sending wrong keys for their callsign (the
+  per-callsign limit refused the owner's correct key too). The per-callsign limit now counts
+  failures only, after the key is checked, so a correct key always signs in; past the limit a
+  wrong key gets `RATE_LIMITED` as before. The same for recovery codes (`recoverFailPerCallsign`).
+  Keys and codes have 130 random bits, so this costs nothing against guessing.
+- Rate limits: `consumeLimit` counted after checking, so a burst of parallel requests could all
+  pass. It now counts and checks in one statement (`INSERT … RETURNING count`); refused attempts
+  count within their window. Sign-in counts every attempt per client address up front and gives
+  it back (`refundStatement`, new) when the key is right.
+
 ## 0.2.0 — 2026-12-05
 
 For Worked All 021 (club look and feel); approved for release by the owner on 2026-12-05.
