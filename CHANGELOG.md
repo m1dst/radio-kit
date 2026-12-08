@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+- `./ops`: `ensureApiRateLimit` makes sure a site's Cloudflare zone has the `/api/` flood-guard
+  rate-limiting rule (per IP, 100 requests per 10 seconds, block for 10 seconds; the Free plan's
+  one rule, shared by sites on one zone). It never replaces or edits a rule and never throws:
+  anything refused becomes a warning with the dashboard steps (`manualRateLimitSteps`,
+  `describeRateLimit`). Needs a token with Zone WAF: Edit (ADR-0006).
+
 ## 0.2.1 — 2026-12-08
 
 From a security review of Worked All (2026-12-08); approved for release by the owner on 2026-12-08.

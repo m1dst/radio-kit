@@ -60,3 +60,16 @@ export {
   type QueryableD1,
 } from './installation-guards.js';
 export { duplicateProblems, normaliseCode, type AllowedCopy, type DuplicateFinding, type DuplicateOptions } from './no-duplicates.js';
+export {
+  API_RATE_LIMIT_DESCRIPTION,
+  API_RATE_LIMIT_EXPRESSION,
+  API_RATE_LIMIT_REQUESTS,
+  apiRateLimitRule,
+  describeRateLimit,
+  ensureApiRateLimit,
+  manualRateLimitSteps,
+  zoneCandidates,
+  type EnsureRateLimitOptions,
+  type RateLimitResult,
+  type RateLimitRule,
+} from './rate-limit.js';
