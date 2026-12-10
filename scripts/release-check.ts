@@ -87,7 +87,7 @@ export function releaseCheck(root: string, opts: { runTests: boolean; run?: Runn
       '  git push origin main',
       `  git tag -a ${tag} -m "radio-kit ${version}"`,
       `  git push origin ${tag}`,
-      '  add RADIO_KIT_TOKEN to Worked All’s repository (its docs/CI.md)',
+      `  then adopt it: in Worked All, npm run kit:switch -- --tag ${tag} (its docs/CI.md); in War Machines, update the tag in package.json and run npm install`,
     );
   else lines.push('', 'Not ready to release.');
   return { ok, lines };
