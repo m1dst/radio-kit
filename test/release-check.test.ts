@@ -49,7 +49,7 @@ describe('release check', () => {
     expect(out).toContain('✓ lint passes');
     expect(out).toContain('✓ format check passes');
     expect(out).toContain('✓ typecheck and tests pass');
-    for (const step of ['git push origin main', 'git tag -a v0.1.0 -m "radio-kit 0.1.0"', 'git push origin v0.1.0', 'RADIO_KIT_TOKEN'])
+    for (const step of ['git push origin main', 'git tag -a v0.1.0 -m "radio-kit 0.1.0"', 'git push origin v0.1.0', 'npm run kit:switch -- --tag v0.1.0'])
       expect(out).toContain(step);
     expect(ran).toEqual([
       ['npm', 'run', 'lint'],
