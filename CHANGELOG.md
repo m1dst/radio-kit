@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.4.0 — 2026-12-12
+
+For Worked All's certificate redesign; approved for release by the owner on 2026-12-12.
+
+### Added
+- `./qr`: `qrMatrix(text)` draws a QR code (byte mode, error correction level M, versions 1 to
+  10, up to `MAX_BYTES` = 213 bytes) as rows of modules, `true` for dark, without the quiet zone.
+  Moved from War Machines' `apps/web/src/lib/certificate/qr.ts` (spec 016) with its tests, which
+  check it against ISO/IEC 18004's published values and read every code back with an independent
+  reader. Worked All's certificates use it for the verify link; War Machines can switch to it.
+
 ## 0.3.0 — 2026-12-08
 
 From the security review of Worked All and War Machines (2026-12-08); approved by the owner on
