@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-12
+
+For Worked All's entrant avatars (spec 027).
+
+### Added
+- `./image`: `inspectRaster(bytes)` walks the whole container of a PNG, JPEG or WebP file without
+  decoding pixels and accepts it only as a single still picture: no EXIF, XMP, text chunks,
+  comments or colour profiles (which can carry the camera, date or place), no animation, no unknown
+  chunks or segments, no bytes after the end, valid PNG CRCs and a matching RIFF size. It returns
+  the type, width and height, or a plain reason. `stripMetadata(bytes)` removes those hidden details
+  (and trailing bytes) so a browser can clean its own encoder's output (Chromium's canvas JPEG and
+  WebP embed an sRGB profile) before upload. Tested with hand-built files and real Chromium output.
+
 ## 0.4.0 — 2026-12-12
 
 For Worked All's certificate redesign; approved for release by the owner on 2026-12-12.
