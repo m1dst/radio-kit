@@ -30,6 +30,7 @@ One package, `@sdarc/radio-kit`, with a subpath for each area:
 | `@sdarc/radio-kit/ops` | Organiser tooling: D1 database access, backup and restore, Wrangler and Cloudflare helpers, version and smoke checks, the `/api/` rate-limiting rule, and CI checks |
 | `@sdarc/radio-kit/random` | Seeded random numbers, so results can be reproduced and checked |
 | `@sdarc/radio-kit/branding` | Checks for a club's logo, website and contact email |
+| `@sdarc/radio-kit/qr` | QR codes for links on printed certificates, with no dependencies |
 | `@sdarc/radio-kit/testing` | Test helpers for building ADIF logs and faking `fetch` |
 
 Some modules have browser-safe entry points (`/auth/keys`, `/http/errors`, `/imports/types`) for
