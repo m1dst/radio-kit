@@ -1,6 +1,6 @@
 {
   "name": "@sdarc/radio-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Shared amateur-radio and platform foundations for SDARC club websites (War Machines, Worked All).",
   "license": "MIT",
   "type": "module",
@@ -23,13 +23,17 @@
     "./random": "./src/random/index.ts",
     "./branding": "./src/branding/index.ts",
     "./qr": "./src/qr/index.ts",
-    "./image": "./src/image/index.ts"
+    "./image": "./src/image/index.ts",
+    "./flags": "./src/flags/index.ts",
+    "./flags/png/*": "./src/flags/png/*"
   },
   "scripts": {
     "test": "vitest run --project pure --project ops --project workers --project web",
     "bench": "vitest run --project bench",
     "release:check": "tsx scripts/release-check.ts",
     "corpus": "tsx scripts/corpus.ts",
+    "flags:snapshot": "tsx scripts/flags-snapshot.ts",
+    "flags:render": "tsx scripts/flags-render.ts",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -39,6 +43,7 @@
     "@cloudflare/vitest-plugin": "^1.10.2",
     "@cloudflare/workers-types": "^5.20261129.1",
     "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
     "@types/node": "^26.6.11",
@@ -47,6 +52,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^10.15.0",
     "fast-check": "^4.3.0",
+    "flag-icons": "7.8.0",
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
@@ -63,9 +69,9 @@
     "workerd@1.20261129.1": true
   },
   "peerDependencies": {
-    "wrangler": "^4.170.0",
     "react": ">=19",
-    "typescript": ">=5.9"
+    "typescript": ">=5.9",
+    "wrangler": "^4.170.0"
   },
   "peerDependenciesMeta": {
     "wrangler": {

@@ -1,0 +1,1736 @@
+{
+  "source": "AD1C country file (www.country-files.com), entity list only",
+  "date": "2026-11-30",
+  "entities": [
+    {
+      "prefix": "1A",
+      "name": "Sov Mil Order of Malta",
+      "dxcc": null
+    },
+    {
+      "prefix": "1S",
+      "name": "Spratly Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "3A",
+      "name": "Monaco",
+      "dxcc": null
+    },
+    {
+      "prefix": "3B6",
+      "name": "Agalega & St. Brandon",
+      "dxcc": null
+    },
+    {
+      "prefix": "3B8",
+      "name": "Mauritius",
+      "dxcc": null
+    },
+    {
+      "prefix": "3B9",
+      "name": "Rodriguez Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "3C",
+      "name": "Equatorial Guinea",
+      "dxcc": null
+    },
+    {
+      "prefix": "3C0",
+      "name": "Annobon Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "3D2",
+      "name": "Fiji",
+      "dxcc": null
+    },
+    {
+      "prefix": "3D2/c",
+      "name": "Conway Reef",
+      "dxcc": null
+    },
+    {
+      "prefix": "3D2/r",
+      "name": "Rotuma Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "3DA",
+      "name": "Kingdom of Eswatini",
+      "dxcc": null
+    },
+    {
+      "prefix": "3V",
+      "name": "Tunisia",
+      "dxcc": null
+    },
+    {
+      "prefix": "3W",
+      "name": "Vietnam",
+      "dxcc": null
+    },
+    {
+      "prefix": "3X",
+      "name": "Guinea",
+      "dxcc": null
+    },
+    {
+      "prefix": "3Y/b",
+      "name": "Bouvet",
+      "dxcc": null
+    },
+    {
+      "prefix": "3Y/p",
+      "name": "Peter 1 Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "4J",
+      "name": "Azerbaijan",
+      "dxcc": null
+    },
+    {
+      "prefix": "4L",
+      "name": "Georgia",
+      "dxcc": null
+    },
+    {
+      "prefix": "4O",
+      "name": "Montenegro",
+      "dxcc": null
+    },
+    {
+      "prefix": "4S",
+      "name": "Sri Lanka",
+      "dxcc": null
+    },
+    {
+      "prefix": "4U1I",
+      "name": "ITU HQ",
+      "dxcc": null
+    },
+    {
+      "prefix": "4U1U",
+      "name": "United Nations HQ",
+      "dxcc": null
+    },
+    {
+      "prefix": "4U1V",
+      "name": "Vienna Intl Ctr",
+      "dxcc": null
+    },
+    {
+      "prefix": "4W",
+      "name": "Timor - Leste",
+      "dxcc": null
+    },
+    {
+      "prefix": "4X",
+      "name": "Israel",
+      "dxcc": null
+    },
+    {
+      "prefix": "5A",
+      "name": "Libya",
+      "dxcc": null
+    },
+    {
+      "prefix": "5B",
+      "name": "Cyprus",
+      "dxcc": null
+    },
+    {
+      "prefix": "5H",
+      "name": "Tanzania",
+      "dxcc": null
+    },
+    {
+      "prefix": "5N",
+      "name": "Nigeria",
+      "dxcc": null
+    },
+    {
+      "prefix": "5R",
+      "name": "Madagascar",
+      "dxcc": null
+    },
+    {
+      "prefix": "5T",
+      "name": "Mauritania",
+      "dxcc": null
+    },
+    {
+      "prefix": "5U",
+      "name": "Niger",
+      "dxcc": null
+    },
+    {
+      "prefix": "5V",
+      "name": "Togo",
+      "dxcc": null
+    },
+    {
+      "prefix": "5W",
+      "name": "Samoa",
+      "dxcc": null
+    },
+    {
+      "prefix": "5X",
+      "name": "Uganda",
+      "dxcc": null
+    },
+    {
+      "prefix": "5Z",
+      "name": "Kenya",
+      "dxcc": null
+    },
+    {
+      "prefix": "6W",
+      "name": "Senegal",
+      "dxcc": null
+    },
+    {
+      "prefix": "6Y",
+      "name": "Jamaica",
+      "dxcc": null
+    },
+    {
+      "prefix": "7O",
+      "name": "Yemen",
+      "dxcc": null
+    },
+    {
+      "prefix": "7P",
+      "name": "Lesotho",
+      "dxcc": null
+    },
+    {
+      "prefix": "7Q",
+      "name": "Malawi",
+      "dxcc": null
+    },
+    {
+      "prefix": "7X",
+      "name": "Algeria",
+      "dxcc": null
+    },
+    {
+      "prefix": "8P",
+      "name": "Barbados",
+      "dxcc": null
+    },
+    {
+      "prefix": "8Q",
+      "name": "Maldives",
+      "dxcc": null
+    },
+    {
+      "prefix": "8R",
+      "name": "Guyana",
+      "dxcc": null
+    },
+    {
+      "prefix": "9A",
+      "name": "Croatia",
+      "dxcc": null
+    },
+    {
+      "prefix": "9G",
+      "name": "Ghana",
+      "dxcc": null
+    },
+    {
+      "prefix": "9H",
+      "name": "Malta",
+      "dxcc": null
+    },
+    {
+      "prefix": "9J",
+      "name": "Zambia",
+      "dxcc": null
+    },
+    {
+      "prefix": "9K",
+      "name": "Kuwait",
+      "dxcc": null
+    },
+    {
+      "prefix": "9L",
+      "name": "Sierra Leone",
+      "dxcc": null
+    },
+    {
+      "prefix": "9M2",
+      "name": "West Malaysia",
+      "dxcc": null
+    },
+    {
+      "prefix": "9M6",
+      "name": "East Malaysia",
+      "dxcc": null
+    },
+    {
+      "prefix": "9N",
+      "name": "Nepal",
+      "dxcc": null
+    },
+    {
+      "prefix": "9Q",
+      "name": "Dem. Rep. of the Congo",
+      "dxcc": null
+    },
+    {
+      "prefix": "9U",
+      "name": "Burundi",
+      "dxcc": null
+    },
+    {
+      "prefix": "9V",
+      "name": "Singapore",
+      "dxcc": null
+    },
+    {
+      "prefix": "9X",
+      "name": "Rwanda",
+      "dxcc": null
+    },
+    {
+      "prefix": "9Y",
+      "name": "Trinidad & Tobago",
+      "dxcc": null
+    },
+    {
+      "prefix": "A2",
+      "name": "Botswana",
+      "dxcc": null
+    },
+    {
+      "prefix": "A3",
+      "name": "Tonga",
+      "dxcc": null
+    },
+    {
+      "prefix": "A4",
+      "name": "Oman",
+      "dxcc": null
+    },
+    {
+      "prefix": "A5",
+      "name": "Bhutan",
+      "dxcc": null
+    },
+    {
+      "prefix": "A6",
+      "name": "United Arab Emirates",
+      "dxcc": null
+    },
+    {
+      "prefix": "A7",
+      "name": "Qatar",
+      "dxcc": null
+    },
+    {
+      "prefix": "A9",
+      "name": "Bahrain",
+      "dxcc": null
+    },
+    {
+      "prefix": "AP",
+      "name": "Pakistan",
+      "dxcc": null
+    },
+    {
+      "prefix": "BS7",
+      "name": "Scarborough Reef",
+      "dxcc": null
+    },
+    {
+      "prefix": "BV",
+      "name": "Taiwan",
+      "dxcc": null
+    },
+    {
+      "prefix": "BV9P",
+      "name": "Pratas Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "BY",
+      "name": "China",
+      "dxcc": null
+    },
+    {
+      "prefix": "C2",
+      "name": "Nauru",
+      "dxcc": null
+    },
+    {
+      "prefix": "C3",
+      "name": "Andorra",
+      "dxcc": null
+    },
+    {
+      "prefix": "C5",
+      "name": "The Gambia",
+      "dxcc": null
+    },
+    {
+      "prefix": "C6",
+      "name": "Bahamas",
+      "dxcc": null
+    },
+    {
+      "prefix": "C9",
+      "name": "Mozambique",
+      "dxcc": null
+    },
+    {
+      "prefix": "CE",
+      "name": "Chile",
+      "dxcc": null
+    },
+    {
+      "prefix": "CE0X",
+      "name": "San Felix & San Ambrosio",
+      "dxcc": null
+    },
+    {
+      "prefix": "CE0Y",
+      "name": "Easter Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "CE0Z",
+      "name": "Juan Fernandez Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "CE9",
+      "name": "Antarctica",
+      "dxcc": null
+    },
+    {
+      "prefix": "CM",
+      "name": "Cuba",
+      "dxcc": null
+    },
+    {
+      "prefix": "CN",
+      "name": "Morocco",
+      "dxcc": null
+    },
+    {
+      "prefix": "CP",
+      "name": "Bolivia",
+      "dxcc": null
+    },
+    {
+      "prefix": "CT",
+      "name": "Portugal",
+      "dxcc": null
+    },
+    {
+      "prefix": "CT3",
+      "name": "Madeira Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "CU",
+      "name": "Azores",
+      "dxcc": null
+    },
+    {
+      "prefix": "CX",
+      "name": "Uruguay",
+      "dxcc": null
+    },
+    {
+      "prefix": "CY0",
+      "name": "Sable Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "CY9",
+      "name": "St. Paul Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "D2",
+      "name": "Angola",
+      "dxcc": null
+    },
+    {
+      "prefix": "D4",
+      "name": "Cabo Verde",
+      "dxcc": null
+    },
+    {
+      "prefix": "D6",
+      "name": "Comoros",
+      "dxcc": null
+    },
+    {
+      "prefix": "DL",
+      "name": "Fed. Rep. of Germany",
+      "dxcc": null
+    },
+    {
+      "prefix": "DU",
+      "name": "Philippines",
+      "dxcc": null
+    },
+    {
+      "prefix": "E3",
+      "name": "Eritrea",
+      "dxcc": null
+    },
+    {
+      "prefix": "E4",
+      "name": "Palestine",
+      "dxcc": null
+    },
+    {
+      "prefix": "E5/n",
+      "name": "North Cook Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "E5/s",
+      "name": "South Cook Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "E6",
+      "name": "Niue",
+      "dxcc": null
+    },
+    {
+      "prefix": "E7",
+      "name": "Bosnia-Herzegovina",
+      "dxcc": null
+    },
+    {
+      "prefix": "EA",
+      "name": "Spain",
+      "dxcc": null
+    },
+    {
+      "prefix": "EA6",
+      "name": "Balearic Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "EA8",
+      "name": "Canary Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "EA9",
+      "name": "Ceuta & Melilla",
+      "dxcc": null
+    },
+    {
+      "prefix": "EI",
+      "name": "Ireland",
+      "dxcc": null
+    },
+    {
+      "prefix": "EK",
+      "name": "Armenia",
+      "dxcc": null
+    },
+    {
+      "prefix": "EL",
+      "name": "Liberia",
+      "dxcc": null
+    },
+    {
+      "prefix": "EP",
+      "name": "Iran",
+      "dxcc": null
+    },
+    {
+      "prefix": "ER",
+      "name": "Moldova",
+      "dxcc": null
+    },
+    {
+      "prefix": "ES",
+      "name": "Estonia",
+      "dxcc": null
+    },
+    {
+      "prefix": "ET",
+      "name": "Ethiopia",
+      "dxcc": null
+    },
+    {
+      "prefix": "EU",
+      "name": "Belarus",
+      "dxcc": null
+    },
+    {
+      "prefix": "EX",
+      "name": "Kyrgyzstan",
+      "dxcc": null
+    },
+    {
+      "prefix": "EY",
+      "name": "Tajikistan",
+      "dxcc": null
+    },
+    {
+      "prefix": "EZ",
+      "name": "Turkmenistan",
+      "dxcc": null
+    },
+    {
+      "prefix": "F",
+      "name": "France",
+      "dxcc": null
+    },
+    {
+      "prefix": "FG",
+      "name": "Guadeloupe",
+      "dxcc": null
+    },
+    {
+      "prefix": "FH",
+      "name": "Mayotte",
+      "dxcc": null
+    },
+    {
+      "prefix": "FJ",
+      "name": "St. Barthelemy",
+      "dxcc": null
+    },
+    {
+      "prefix": "FK",
+      "name": "New Caledonia",
+      "dxcc": null
+    },
+    {
+      "prefix": "FK/c",
+      "name": "Chesterfield Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FM",
+      "name": "Martinique",
+      "dxcc": null
+    },
+    {
+      "prefix": "FO",
+      "name": "French Polynesia",
+      "dxcc": null
+    },
+    {
+      "prefix": "FO/a",
+      "name": "Austral Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FO/c",
+      "name": "Clipperton Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "FO/m",
+      "name": "Marquesas Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FP",
+      "name": "St. Pierre & Miquelon",
+      "dxcc": null
+    },
+    {
+      "prefix": "FR",
+      "name": "Reunion Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "FS",
+      "name": "St. Martin",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/g",
+      "name": "Glorioso Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/j",
+      "name": "Juan de Nova, Europa",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/t",
+      "name": "Tromelin Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/w",
+      "name": "Crozet Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/x",
+      "name": "Kerguelen Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FT/z",
+      "name": "Amsterdam & St. Paul Is.",
+      "dxcc": null
+    },
+    {
+      "prefix": "FW",
+      "name": "Wallis & Futuna Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "FY",
+      "name": "French Guiana",
+      "dxcc": null
+    },
+    {
+      "prefix": "G",
+      "name": "England",
+      "dxcc": null
+    },
+    {
+      "prefix": "GD",
+      "name": "Isle of Man",
+      "dxcc": null
+    },
+    {
+      "prefix": "GI",
+      "name": "Northern Ireland",
+      "dxcc": null
+    },
+    {
+      "prefix": "GJ",
+      "name": "Jersey",
+      "dxcc": null
+    },
+    {
+      "prefix": "GM",
+      "name": "Scotland",
+      "dxcc": null
+    },
+    {
+      "prefix": "GM/s",
+      "name": "Shetland Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "GU",
+      "name": "Guernsey",
+      "dxcc": null
+    },
+    {
+      "prefix": "GW",
+      "name": "Wales",
+      "dxcc": null
+    },
+    {
+      "prefix": "H4",
+      "name": "Solomon Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "H40",
+      "name": "Temotu Province",
+      "dxcc": null
+    },
+    {
+      "prefix": "HA",
+      "name": "Hungary",
+      "dxcc": null
+    },
+    {
+      "prefix": "HB",
+      "name": "Switzerland",
+      "dxcc": null
+    },
+    {
+      "prefix": "HB0",
+      "name": "Liechtenstein",
+      "dxcc": null
+    },
+    {
+      "prefix": "HC",
+      "name": "Ecuador",
+      "dxcc": null
+    },
+    {
+      "prefix": "HC8",
+      "name": "Galapagos Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "HH",
+      "name": "Haiti",
+      "dxcc": null
+    },
+    {
+      "prefix": "HI",
+      "name": "Dominican Republic",
+      "dxcc": null
+    },
+    {
+      "prefix": "HK",
+      "name": "Colombia",
+      "dxcc": null
+    },
+    {
+      "prefix": "HK0/a",
+      "name": "San Andres & Providencia",
+      "dxcc": null
+    },
+    {
+      "prefix": "HK0/m",
+      "name": "Malpelo Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "HL",
+      "name": "Republic of Korea",
+      "dxcc": null
+    },
+    {
+      "prefix": "HP",
+      "name": "Panama",
+      "dxcc": null
+    },
+    {
+      "prefix": "HR",
+      "name": "Honduras",
+      "dxcc": null
+    },
+    {
+      "prefix": "HS",
+      "name": "Thailand",
+      "dxcc": null
+    },
+    {
+      "prefix": "HV",
+      "name": "Vatican City",
+      "dxcc": null
+    },
+    {
+      "prefix": "HZ",
+      "name": "Saudi Arabia",
+      "dxcc": null
+    },
+    {
+      "prefix": "I",
+      "name": "Italy",
+      "dxcc": null
+    },
+    {
+      "prefix": "IG9",
+      "name": "African Italy",
+      "dxcc": null
+    },
+    {
+      "prefix": "IS",
+      "name": "Sardinia",
+      "dxcc": null
+    },
+    {
+      "prefix": "IT9",
+      "name": "Sicily",
+      "dxcc": null
+    },
+    {
+      "prefix": "J2",
+      "name": "Djibouti",
+      "dxcc": null
+    },
+    {
+      "prefix": "J3",
+      "name": "Grenada",
+      "dxcc": null
+    },
+    {
+      "prefix": "J5",
+      "name": "Guinea-Bissau",
+      "dxcc": null
+    },
+    {
+      "prefix": "J6",
+      "name": "St. Lucia",
+      "dxcc": null
+    },
+    {
+      "prefix": "J7",
+      "name": "Dominica",
+      "dxcc": null
+    },
+    {
+      "prefix": "J8",
+      "name": "St. Vincent",
+      "dxcc": null
+    },
+    {
+      "prefix": "JA",
+      "name": "Japan",
+      "dxcc": null
+    },
+    {
+      "prefix": "JD/m",
+      "name": "Minami Torishima",
+      "dxcc": null
+    },
+    {
+      "prefix": "JD/o",
+      "name": "Ogasawara",
+      "dxcc": null
+    },
+    {
+      "prefix": "JT",
+      "name": "Mongolia",
+      "dxcc": null
+    },
+    {
+      "prefix": "JW",
+      "name": "Svalbard",
+      "dxcc": null
+    },
+    {
+      "prefix": "JW/b",
+      "name": "Bear Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "JX",
+      "name": "Jan Mayen",
+      "dxcc": null
+    },
+    {
+      "prefix": "JY",
+      "name": "Jordan",
+      "dxcc": null
+    },
+    {
+      "prefix": "K",
+      "name": "United States",
+      "dxcc": null
+    },
+    {
+      "prefix": "KG4",
+      "name": "Guantanamo Bay",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH0",
+      "name": "Mariana Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH1",
+      "name": "Baker & Howland Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH2",
+      "name": "Guam",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH3",
+      "name": "Johnston Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH4",
+      "name": "Midway Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH5",
+      "name": "Palmyra & Jarvis Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH6",
+      "name": "Hawaii",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH7K",
+      "name": "Kure Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH8",
+      "name": "American Samoa",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH8/s",
+      "name": "Swains Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KH9",
+      "name": "Wake Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KL",
+      "name": "Alaska",
+      "dxcc": null
+    },
+    {
+      "prefix": "KP1",
+      "name": "Navassa Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "KP2",
+      "name": "US Virgin Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "KP4",
+      "name": "Puerto Rico",
+      "dxcc": null
+    },
+    {
+      "prefix": "KP5",
+      "name": "Desecheo Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "LA",
+      "name": "Norway",
+      "dxcc": null
+    },
+    {
+      "prefix": "LU",
+      "name": "Argentina",
+      "dxcc": null
+    },
+    {
+      "prefix": "LX",
+      "name": "Luxembourg",
+      "dxcc": null
+    },
+    {
+      "prefix": "LY",
+      "name": "Lithuania",
+      "dxcc": null
+    },
+    {
+      "prefix": "LZ",
+      "name": "Bulgaria",
+      "dxcc": null
+    },
+    {
+      "prefix": "OA",
+      "name": "Peru",
+      "dxcc": null
+    },
+    {
+      "prefix": "OD",
+      "name": "Lebanon",
+      "dxcc": null
+    },
+    {
+      "prefix": "OE",
+      "name": "Austria",
+      "dxcc": null
+    },
+    {
+      "prefix": "OH",
+      "name": "Finland",
+      "dxcc": null
+    },
+    {
+      "prefix": "OH0",
+      "name": "Aland Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "OJ0",
+      "name": "Market Reef",
+      "dxcc": null
+    },
+    {
+      "prefix": "OK",
+      "name": "Czech Republic",
+      "dxcc": null
+    },
+    {
+      "prefix": "OM",
+      "name": "Slovak Republic",
+      "dxcc": null
+    },
+    {
+      "prefix": "ON",
+      "name": "Belgium",
+      "dxcc": null
+    },
+    {
+      "prefix": "OX",
+      "name": "Greenland",
+      "dxcc": null
+    },
+    {
+      "prefix": "OY",
+      "name": "Faroe Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "OZ",
+      "name": "Denmark",
+      "dxcc": null
+    },
+    {
+      "prefix": "P2",
+      "name": "Papua New Guinea",
+      "dxcc": null
+    },
+    {
+      "prefix": "P4",
+      "name": "Aruba",
+      "dxcc": null
+    },
+    {
+      "prefix": "P5",
+      "name": "DPR of Korea",
+      "dxcc": null
+    },
+    {
+      "prefix": "PA",
+      "name": "Netherlands",
+      "dxcc": null
+    },
+    {
+      "prefix": "PJ2",
+      "name": "Curacao",
+      "dxcc": null
+    },
+    {
+      "prefix": "PJ4",
+      "name": "Bonaire",
+      "dxcc": null
+    },
+    {
+      "prefix": "PJ5",
+      "name": "Saba & St. Eustatius",
+      "dxcc": null
+    },
+    {
+      "prefix": "PJ7",
+      "name": "Sint Maarten",
+      "dxcc": null
+    },
+    {
+      "prefix": "PY",
+      "name": "Brazil",
+      "dxcc": null
+    },
+    {
+      "prefix": "PY0F",
+      "name": "Fernando de Noronha",
+      "dxcc": null
+    },
+    {
+      "prefix": "PY0S",
+      "name": "St. Peter & St. Paul",
+      "dxcc": null
+    },
+    {
+      "prefix": "PY0T",
+      "name": "Trindade & Martim Vaz",
+      "dxcc": null
+    },
+    {
+      "prefix": "PZ",
+      "name": "Suriname",
+      "dxcc": null
+    },
+    {
+      "prefix": "R1FJ",
+      "name": "Franz Josef Land",
+      "dxcc": null
+    },
+    {
+      "prefix": "S0",
+      "name": "Western Sahara",
+      "dxcc": null
+    },
+    {
+      "prefix": "S2",
+      "name": "Bangladesh",
+      "dxcc": null
+    },
+    {
+      "prefix": "S5",
+      "name": "Slovenia",
+      "dxcc": null
+    },
+    {
+      "prefix": "S7",
+      "name": "Seychelles",
+      "dxcc": null
+    },
+    {
+      "prefix": "S9",
+      "name": "Sao Tome & Principe",
+      "dxcc": null
+    },
+    {
+      "prefix": "SM",
+      "name": "Sweden",
+      "dxcc": null
+    },
+    {
+      "prefix": "SP",
+      "name": "Poland",
+      "dxcc": null
+    },
+    {
+      "prefix": "ST",
+      "name": "Sudan",
+      "dxcc": null
+    },
+    {
+      "prefix": "SU",
+      "name": "Egypt",
+      "dxcc": null
+    },
+    {
+      "prefix": "SV",
+      "name": "Greece",
+      "dxcc": null
+    },
+    {
+      "prefix": "SV/a",
+      "name": "Mount Athos",
+      "dxcc": null
+    },
+    {
+      "prefix": "SV5",
+      "name": "Dodecanese",
+      "dxcc": null
+    },
+    {
+      "prefix": "SV9",
+      "name": "Crete",
+      "dxcc": null
+    },
+    {
+      "prefix": "T2",
+      "name": "Tuvalu",
+      "dxcc": null
+    },
+    {
+      "prefix": "T30",
+      "name": "Western Kiribati",
+      "dxcc": null
+    },
+    {
+      "prefix": "T31",
+      "name": "Central Kiribati",
+      "dxcc": null
+    },
+    {
+      "prefix": "T32",
+      "name": "Eastern Kiribati",
+      "dxcc": null
+    },
+    {
+      "prefix": "T33",
+      "name": "Banaba Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "T5",
+      "name": "Somalia",
+      "dxcc": null
+    },
+    {
+      "prefix": "T7",
+      "name": "San Marino",
+      "dxcc": null
+    },
+    {
+      "prefix": "T8",
+      "name": "Palau",
+      "dxcc": null
+    },
+    {
+      "prefix": "TA",
+      "name": "Asiatic Turkey",
+      "dxcc": null
+    },
+    {
+      "prefix": "TA1",
+      "name": "European Turkey",
+      "dxcc": null
+    },
+    {
+      "prefix": "TF",
+      "name": "Iceland",
+      "dxcc": null
+    },
+    {
+      "prefix": "TG",
+      "name": "Guatemala",
+      "dxcc": null
+    },
+    {
+      "prefix": "TI",
+      "name": "Costa Rica",
+      "dxcc": null
+    },
+    {
+      "prefix": "TI9",
+      "name": "Cocos Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "TJ",
+      "name": "Cameroon",
+      "dxcc": null
+    },
+    {
+      "prefix": "TK",
+      "name": "Corsica",
+      "dxcc": null
+    },
+    {
+      "prefix": "TL",
+      "name": "Central African Republic",
+      "dxcc": null
+    },
+    {
+      "prefix": "TN",
+      "name": "Republic of the Congo",
+      "dxcc": null
+    },
+    {
+      "prefix": "TR",
+      "name": "Gabon",
+      "dxcc": null
+    },
+    {
+      "prefix": "TT",
+      "name": "Chad",
+      "dxcc": null
+    },
+    {
+      "prefix": "TU",
+      "name": "Cote d'Ivoire",
+      "dxcc": null
+    },
+    {
+      "prefix": "TY",
+      "name": "Benin",
+      "dxcc": null
+    },
+    {
+      "prefix": "TZ",
+      "name": "Mali",
+      "dxcc": null
+    },
+    {
+      "prefix": "UA",
+      "name": "European Russia",
+      "dxcc": null
+    },
+    {
+      "prefix": "UA2",
+      "name": "Kaliningrad",
+      "dxcc": null
+    },
+    {
+      "prefix": "UA9",
+      "name": "Asiatic Russia",
+      "dxcc": null
+    },
+    {
+      "prefix": "UK",
+      "name": "Uzbekistan",
+      "dxcc": null
+    },
+    {
+      "prefix": "UN",
+      "name": "Kazakhstan",
+      "dxcc": null
+    },
+    {
+      "prefix": "UR",
+      "name": "Ukraine",
+      "dxcc": null
+    },
+    {
+      "prefix": "V2",
+      "name": "Antigua & Barbuda",
+      "dxcc": null
+    },
+    {
+      "prefix": "V3",
+      "name": "Belize",
+      "dxcc": null
+    },
+    {
+      "prefix": "V4",
+      "name": "St. Kitts & Nevis",
+      "dxcc": null
+    },
+    {
+      "prefix": "V5",
+      "name": "Namibia",
+      "dxcc": null
+    },
+    {
+      "prefix": "V6",
+      "name": "Micronesia",
+      "dxcc": null
+    },
+    {
+      "prefix": "V7",
+      "name": "Marshall Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "V8",
+      "name": "Brunei Darussalam",
+      "dxcc": null
+    },
+    {
+      "prefix": "VE",
+      "name": "Canada",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK",
+      "name": "Australia",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK0H",
+      "name": "Heard Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK0M",
+      "name": "Macquarie Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9C",
+      "name": "Cocos (Keeling) Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9L",
+      "name": "Lord Howe Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9M",
+      "name": "Mellish Reef",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9N",
+      "name": "Norfolk Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9W",
+      "name": "Willis Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VK9X",
+      "name": "Christmas Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP2E",
+      "name": "Anguilla",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP2M",
+      "name": "Montserrat",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP2V",
+      "name": "British Virgin Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP5",
+      "name": "Turks & Caicos Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP6",
+      "name": "Pitcairn Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP6/d",
+      "name": "Ducie Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP8",
+      "name": "Falkland Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP8/g",
+      "name": "South Georgia Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP8/h",
+      "name": "South Shetland Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP8/o",
+      "name": "South Orkney Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP8/s",
+      "name": "South Sandwich Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VP9",
+      "name": "Bermuda",
+      "dxcc": null
+    },
+    {
+      "prefix": "VQ9",
+      "name": "Chagos Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "VR",
+      "name": "Hong Kong",
+      "dxcc": null
+    },
+    {
+      "prefix": "VU",
+      "name": "India",
+      "dxcc": null
+    },
+    {
+      "prefix": "VU4",
+      "name": "Andaman & Nicobar Is.",
+      "dxcc": null
+    },
+    {
+      "prefix": "VU7",
+      "name": "Lakshadweep Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "XE",
+      "name": "Mexico",
+      "dxcc": null
+    },
+    {
+      "prefix": "XF4",
+      "name": "Revillagigedo",
+      "dxcc": null
+    },
+    {
+      "prefix": "XT",
+      "name": "Burkina Faso",
+      "dxcc": null
+    },
+    {
+      "prefix": "XU",
+      "name": "Cambodia",
+      "dxcc": null
+    },
+    {
+      "prefix": "XW",
+      "name": "Laos",
+      "dxcc": null
+    },
+    {
+      "prefix": "XX9",
+      "name": "Macao",
+      "dxcc": null
+    },
+    {
+      "prefix": "XZ",
+      "name": "Myanmar",
+      "dxcc": null
+    },
+    {
+      "prefix": "YA",
+      "name": "Afghanistan",
+      "dxcc": null
+    },
+    {
+      "prefix": "YB",
+      "name": "Indonesia",
+      "dxcc": null
+    },
+    {
+      "prefix": "YI",
+      "name": "Iraq",
+      "dxcc": null
+    },
+    {
+      "prefix": "YJ",
+      "name": "Vanuatu",
+      "dxcc": null
+    },
+    {
+      "prefix": "YK",
+      "name": "Syria",
+      "dxcc": null
+    },
+    {
+      "prefix": "YL",
+      "name": "Latvia",
+      "dxcc": null
+    },
+    {
+      "prefix": "YN",
+      "name": "Nicaragua",
+      "dxcc": null
+    },
+    {
+      "prefix": "YO",
+      "name": "Romania",
+      "dxcc": null
+    },
+    {
+      "prefix": "YS",
+      "name": "El Salvador",
+      "dxcc": null
+    },
+    {
+      "prefix": "YU",
+      "name": "Serbia",
+      "dxcc": null
+    },
+    {
+      "prefix": "YV",
+      "name": "Venezuela",
+      "dxcc": null
+    },
+    {
+      "prefix": "YV0",
+      "name": "Aves Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "Z2",
+      "name": "Zimbabwe",
+      "dxcc": null
+    },
+    {
+      "prefix": "Z3",
+      "name": "North Macedonia",
+      "dxcc": null
+    },
+    {
+      "prefix": "Z6",
+      "name": "Republic of Kosovo",
+      "dxcc": null
+    },
+    {
+      "prefix": "Z8",
+      "name": "Republic of South Sudan",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZA",
+      "name": "Albania",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZB",
+      "name": "Gibraltar",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZC4",
+      "name": "UK Base Areas on Cyprus",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZD7",
+      "name": "St. Helena",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZD8",
+      "name": "Ascension Island",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZD9",
+      "name": "Tristan da Cunha & Gough",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZF",
+      "name": "Cayman Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZK3",
+      "name": "Tokelau Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZL",
+      "name": "New Zealand",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZL7",
+      "name": "Chatham Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZL8",
+      "name": "Kermadec Islands",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZL9",
+      "name": "N.Z. Subantarctic Is.",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZP",
+      "name": "Paraguay",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZS",
+      "name": "South Africa",
+      "dxcc": null
+    },
+    {
+      "prefix": "ZS8",
+      "name": "Pr. Edward & Marion Is.",
+      "dxcc": null
+    }
+  ]
+}
