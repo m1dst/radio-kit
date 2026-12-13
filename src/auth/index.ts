@@ -6,4 +6,5 @@ export * from './crypto.js';
 export * from './session.js';
 export * from './limits.js';
 export * from './turnstile.js';
+export * from './seal.js';
 export { createAuth, type Auth, type AuthEnv, type AuthPolicy, type AuditFact, type Principal, type SessionPrincipal } from './auth.js';
