@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-12
+
+For Worked All's country flags (spec 028).
+
+### Added
+- `./flags`: `ENTITY_FLAGS`, a table giving every entity in the AD1C country file (keyed by primary
+  prefix, so the CQ/WAE-only entities too) a flag, with the reason where it borrows one or shows the
+  placeholder. Also `flagForEntity`, `flagForCallsign` (null when the callsign has no entity) and
+  `unmappedEntities` (for spotting entities a newer country file adds).
+- `./flags/png/<code>.png`: 258 pictures at 32 × 24 (about 126 KB in all; median about 500
+  bytes), rendered from flag-icons 7.8.0 (MIT, licence in `src/flags/LICENSE-flag-icons.txt`). The
+  placeholder is drawn from `src/flags/placeholder.svg`.
+- `npm run flags:snapshot -- <cty.dat>` and `npm run flags:render`, which regenerate the entity snapshot
+  and the pictures (the same bytes on every run). Dev dependencies `flag-icons` and
+  `@resvg/resvg-js` are used only by these scripts.
+
 ## 0.5.0 — 2026-12-12
 
 For Worked All's entrant avatars (spec 027).
