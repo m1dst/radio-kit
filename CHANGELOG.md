@@ -10,6 +10,8 @@ For Worked All's weekly club newsletter (spec 031).
   preheader), `headerBand`, `statTiles`, `card`, `progressBar` (table cells), `button` (with VML for
   Outlook), `escapeHtml`, and `assertEmailSafe`, which refuses SVG, scripts, linked style sheets,
   `@import`, pictures without an absolute address, size and alt, and anything over Gmail's 100 KB.
+- `./email`: `imageSize(bytes)` reads a PNG's or JPEG's width and height (null for anything else, as
+  WebP doesn't show in Outlook on Windows), and `fitSize` scales a size into a box, for a logo's `<img>`.
 
 ## 0.7.0 — 2026-12-13
 
