@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { assertEmailSafe, button, card, escapeHtml, headerBand, progressBar, shell, statTiles, type EmailTheme } from './index.js';
+import { assertEmailSafe, button, card, escapeHtml, fitSize, headerBand, imageSize, progressBar, shell, statTiles, type EmailTheme } from './index.js';
 
 const theme: EmailTheme = {
   brand: '#0b2a4a',
@@ -106,5 +106,25 @@ describe('assertEmailSafe', () => {
 
   it('refuses a document over 100 KB, which Gmail clips', () => {
     expect(() => assertEmailSafe('x'.repeat(102_401))).toThrow(/100 KB/);
+  });
+});
+
+describe('imageSize and fitSize', () => {
+  it('reads a PNG header', () => {
+    const png = new Uint8Array(24);
+    png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52, 0, 0, 1, 0x2c, 0, 0, 0, 0x64]);
+    expect(imageSize(png)).toEqual({ width: 300, height: 100 });
+  });
+  it('reads a JPEG frame header after other segments', () => {
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 17, 8, 0, 50, 0, 80, 3, 0, 0, 0, 0]);
+    expect(imageSize(jpeg)).toEqual({ width: 80, height: 50 });
+  });
+  it('gives null for anything else', () => {
+    expect(imageSize(new TextEncoder().encode('RIFF....WEBPVP8 '))).toBeNull();
+    expect(imageSize(new Uint8Array([0xff, 0xd8, 0x00]))).toBeNull();
+  });
+  it('fits a size inside a box, never enlarging', () => {
+    expect(fitSize({ width: 300, height: 100 }, { width: 200, height: 48 })).toEqual({ width: 144, height: 48 });
+    expect(fitSize({ width: 40, height: 20 }, { width: 200, height: 48 })).toEqual({ width: 40, height: 20 });
   });
 });

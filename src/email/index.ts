@@ -175,3 +175,44 @@ export function assertEmailSafe(html: string): void {
     if (!/\ssrc="https?:\/\//i.test(img)) throw new Error(`A picture must have an absolute http(s) address: ${img}`);
   }
 }
+
+/**
+ * A PNG's or baseline/progressive JPEG's pixel size, for an `<img>`'s width and height; null for
+ * anything else (WebP is left out of emails: Outlook on Windows doesn't show it).
+ */
+export function imageSize(bytes: Uint8Array): { width: number; height: number } | null {
+  const b = bytes;
+  if (b.length >= 24 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) {
+    const u32 = (i: number) => ((b[i]! << 24) | (b[i + 1]! << 16) | (b[i + 2]! << 8) | b[i + 3]!) >>> 0;
+    const width = u32(16);
+    const height = u32(20);
+    return width > 0 && height > 0 ? { width, height } : null;
+  }
+  if (b.length >= 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) return null;
+      const marker = b[i + 1]!;
+      if (marker === 0xff) {
+        i += 1;
+        continue;
+      }
+      const len = (b[i + 2]! << 8) | b[i + 3]!;
+      // SOF0–SOF15, except DHT (C4), JPG (C8) and DAC (CC).
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        const height = (b[i + 5]! << 8) | b[i + 6]!;
+        const width = (b[i + 7]! << 8) | b[i + 8]!;
+        return width > 0 && height > 0 ? { width, height } : null;
+      }
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+/** Scales a size to fit `max` (width and height), never up. */
+export function fitSize(size: { width: number; height: number }, max: { width: number; height: number }): { width: number; height: number } {
+  const k = Math.min(1, max.width / size.width, max.height / size.height);
+  return { width: Math.max(1, Math.round(size.width * k)), height: Math.max(1, Math.round(size.height * k)) };
+}
