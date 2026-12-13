@@ -19,7 +19,7 @@ export default defineConfig({
       {
         test: {
           name: 'pure',
-          include: ['src/{adif,ham,dxcc,testing,random,branding,email,qr,image,flags}/**/*.test.ts', 'test/**/*.test.ts'],
+          include: ['src/{adif,ham,dxcc,testing,random,branding,email,qr,image,flags,qrz}/**/*.test.ts', 'test/**/*.test.ts'],
           environment: 'node',
         },
       },
