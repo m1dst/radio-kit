@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.0 — 2026-12-13
+
+For Worked All's QRZ logbook sync (spec 032).
+
+### Added
+- `./qrz`: reading a QRZ.com logbook through the Logbook API's `FETCH`. `buildFetchOptions` builds
+  only `MAX` (1–250), `AFTERLOGID`, `MODSINCE`, `BETWEEN` and `TYPE:LOGIDS`, so a relay can't be
+  used to write. `qrzFetch` makes one form POST (15 s timeout, injected `fetch`, optional stand-in
+  address); `decodeReply` reads raw, entity- or URL-encoded ADIF, log id lists and empty replies, and
+  throws `QrzRefused`, `QrzLimited`, `QrzUnavailable` or `QrzUnreadable`, whose messages never carry
+  the key or the reply; `qrzRecords` pairs records with their `app_qrzlog_logid`; `qrzUserAgent`.
+- `./auth`: `sealSecret` / `openSecret`, AES-256-GCM under an HKDF-SHA256 key from a deployment
+  secret (≥ 32 bytes), a fresh IV per seal and caller-chosen AAD.
+
 ## 0.8.0 — 2026-12-13
 
 For Worked All's weekly club newsletter (spec 031).
