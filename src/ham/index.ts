@@ -9,4 +9,5 @@ export * from './time.js';
 export * from './locator.js';
 export * from './geo.js';
 export * from './qso.js';
+export * from './mode-group.js';
 export { canonicalJson, sha256Hex, toHex, randomHex } from './hash.js';

@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-13
+
+For Worked All's Year on the Air (spec 029).
+
+### Added
+- `./ham`: `modeGroup(mode, submode?)` groups a mode as `cw`, `phone` (including digital voice),
+  `digital` (ADIF data modes and their submodes, such as FT8, FT4, RTTY, PSK31, JS8) or `other`
+  (picture modes such as SSTV, and anything unrecognised).
+
 ## 0.6.0 — 2026-12-12
 
 For Worked All's country flags (spec 028).
