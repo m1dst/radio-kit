@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+For Worked All's weekly club newsletter (spec 031).
+
+### Added
+- `./email`: HTML email building blocks that mail clients agree on (Gmail, Outlook web and Windows,
+  Yahoo, Apple Mail): `shell` (a 600 px centred column with the colour-scheme meta and a hidden
+  preheader), `headerBand`, `statTiles`, `card`, `progressBar` (table cells), `button` (with VML for
+  Outlook), `escapeHtml`, and `assertEmailSafe`, which refuses SVG, scripts, linked style sheets,
+  `@import`, pictures without an absolute address, size and alt, and anything over Gmail's 100 KB.
+
 ## 0.7.0 — 2026-12-13
 
 For Worked All's Year on the Air (spec 029).

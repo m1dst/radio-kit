@@ -22,6 +22,7 @@
     "./imports/types": "./src/imports/types.ts",
     "./random": "./src/random/index.ts",
     "./branding": "./src/branding/index.ts",
+    "./email": "./src/email/index.ts",
     "./qr": "./src/qr/index.ts",
     "./image": "./src/image/index.ts",
     "./flags": "./src/flags/index.ts",
