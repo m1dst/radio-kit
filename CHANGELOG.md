@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 — 2026-12-14
+
+For War Machines' mode groups (spec 019).
+
+### Added
+- `./ham`: `modeGroupMembers(group)` lists every mode name that `modeGroup` puts in `cw`, `phone`
+  or `digital` on its own, as normalised modes, sorted and frozen (`cw` is just `CW`; `other` has no
+  list, since it also takes every unrecognised mode). A product can store a group's list to fix its
+  members at one moment, so a later kit version that moves a mode doesn't change what it saved.
+  New type `ListedModeGroup`.
+
 ## 0.9.0 — 2026-12-13
 
 For Worked All's QRZ logbook sync (spec 032).

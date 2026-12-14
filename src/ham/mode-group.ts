@@ -85,3 +85,22 @@ const KNOWN_DIGITAL = new Set([
   'CLO',
   'DYNAMIC',
 ]);
+
+/** The groups with a fixed list of members: `other` also takes every unrecognised mode, so it has none. */
+export type ListedModeGroup = Exclude<ModeGroup, 'other'>;
+
+const MEMBERS: Record<ListedModeGroup, readonly string[]> = (() => {
+  const of = (group: ListedModeGroup, names: Iterable<string>) =>
+    Object.freeze([...new Set(names)].filter((n) => normalizeMode(n, undefined) === n && modeGroup(n) === group).sort());
+  return { cw: of('cw', ['CW']), phone: of('phone', PHONE), digital: of('digital', KNOWN_DIGITAL) };
+})();
+
+/**
+ * Every mode name that `modeGroup` puts in `group` on its own (no SUBMODE), as normalised mode
+ * strings, sorted. A product can store this list to fix a group's members at one moment, so a later
+ * kit version that moves a mode between groups does not change what it already saved. CW submodes
+ * such as PCW are recognised only as a SUBMODE, so `cw` is just `CW`.
+ */
+export function modeGroupMembers(group: ListedModeGroup): readonly string[] {
+  return MEMBERS[group];
+}
