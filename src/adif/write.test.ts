@@ -25,7 +25,7 @@ describe('adifField', () => {
     expect(adifField('COMMENT', '📻')).toBe('<COMMENT:4>📻 ');
   });
 
-  it.each(['', 'A B', 'A:B', 'A,B', 'A<B', 'A>B', 'A{B', 'A}B'])('refuses the name %j', (name) => {
+  it.each(['', 'A B', 'A:B', 'A,B', 'A<B', 'A>B', 'A{B', 'A}B', 'A-B', 'ÄB'])('refuses the name %j', (name) => {
     expect(() => adifField(name, 'x')).toThrow(RangeError);
   });
 });
@@ -60,14 +60,18 @@ describe('qsoToAdif', () => {
     grid: 'JO62',
     potaRef: 'DE-0001',
     myGrid: '',
-    extra: { 'APP_WORKEDALL_SCRABBLE-2026_BONUS': 'yes' },
+    extra: { APP_WORKEDALL_SCRABBLE_2026_BONUS: 'yes' },
   };
 
   it('writes date and time with seconds, fields in a fixed order, extras last', () => {
     expect(qsoToAdif(qso)).toBe(
       '<CALL:5>DL1AA <QSO_DATE:8>20261215 <TIME_ON:6>104207 <STATION_CALLSIGN:5>M1DST <BAND:3>20m <MODE:3>SSB <SUBMODE:3>USB ' +
-        '<GRIDSQUARE:4>JO62 <POTA_REF:7>DE-0001 <APP_WORKEDALL_SCRABBLE-2026_BONUS:3>yes <EOR>\n',
+        '<GRIDSQUARE:4>JO62 <POTA_REF:7>DE-0001 <APP_WORKEDALL_SCRABBLE_2026_BONUS:3>yes <EOR>\n',
     );
+  });
+
+  it('writes extras that read back', () => {
+    expect(parseAdif(qsoToAdif(qso)).records[0]).toMatchObject({ APP_WORKEDALL_SCRABBLE_2026_BONUS: 'yes' });
   });
 
   it('is deterministic', () => {

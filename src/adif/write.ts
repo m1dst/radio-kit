@@ -11,8 +11,8 @@ import { compactUtc } from '../ham/time.js';
 export const ADIF_VERSION = '3.1.4';
 
 const encoder = new TextEncoder();
-/** Field names may not be empty or contain `,` `:` `<` `>` `{` `}` or whitespace (ADIF 3.1). */
-const BAD_NAME = /[,:<>{}\s]/;
+/** Letters, digits and `_` only: what `parseAdif` reads back (stricter than ADIF 3.1, which most loggers also are). */
+const NAME = /^[A-Za-z0-9_]+$/;
 
 function byteLength(s: string): number {
   for (let i = 0; i < s.length; i++) if (s.charCodeAt(i) > 0x7f) return encoder.encode(s).length;
@@ -21,7 +21,7 @@ function byteLength(s: string): number {
 
 /** One field, `<NAME:LEN>value ` (LEN in UTF-8 bytes); '' for null, undefined or ''. */
 export function adifField(name: string, value: string | number | null | undefined): string {
-  if (name === '' || BAD_NAME.test(name)) throw new RangeError(`Not an ADIF field name: ${JSON.stringify(name)}`);
+  if (!NAME.test(name)) throw new RangeError(`Not an ADIF field name: ${JSON.stringify(name)}`);
   if (value === null || value === undefined) return '';
   const v = String(value);
   return v === '' ? '' : `<${name}:${byteLength(v)}>${v} `;

@@ -19,7 +19,7 @@ const qsos: AdifQso[] = Array.from({ length: N }, (_, i) => ({
   myGrid: 'IO92AB',
   potaRef: i % 7 ? null : 'GB-0001',
   txPwr: '100',
-  extra: i % 11 ? undefined : { 'APP_WORKEDALL_SCRABBLE-2026_BONUS': 'yes' },
+  extra: i % 11 ? undefined : { APP_WORKEDALL_SCRABBLE_2026_BONUS: 'yes' },
 }));
 
 describe('ADIF writer speed', () => {
