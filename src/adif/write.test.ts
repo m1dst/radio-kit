@@ -56,7 +56,7 @@ describe('qsoToAdif', () => {
     band: '20m',
     mode: 'SSB',
     submode: 'USB',
-    station: 'M1DST',
+    station: 'M0TST',
     grid: 'JO62',
     potaRef: 'DE-0001',
     myGrid: '',
@@ -65,7 +65,7 @@ describe('qsoToAdif', () => {
 
   it('writes date and time with seconds, fields in a fixed order, extras last', () => {
     expect(qsoToAdif(qso)).toBe(
-      '<CALL:5>DL1AA <QSO_DATE:8>20261215 <TIME_ON:6>104207 <STATION_CALLSIGN:5>M1DST <BAND:3>20m <MODE:3>SSB <SUBMODE:3>USB ' +
+      '<CALL:5>DL1AA <QSO_DATE:8>20261215 <TIME_ON:6>104207 <STATION_CALLSIGN:5>M0TST <BAND:3>20m <MODE:3>SSB <SUBMODE:3>USB ' +
         '<GRIDSQUARE:4>JO62 <POTA_REF:7>DE-0001 <APP_WORKEDALL_SCRABBLE_2026_BONUS:3>yes <EOR>\n',
     );
   });
@@ -97,10 +97,7 @@ function toAdifQso(q: QsoInput, at: number): AdifQso {
 describe.each([
   ['edge cases', '../../test/fixtures/adif/edge-cases.adi'],
   ['War Machines characterisation', '../../test/fixtures/characterisation/war-machines-048f1ea/edge-cases.adi'],
-  [
-    'extended, non-ASCII and angle brackets',
-    null,
-  ],
+  ['extended, non-ASCII and angle brackets', null],
 ])('round trip: %s', (_name, path) => {
   const text =
     path === null

@@ -14,7 +14,7 @@ const qsos: AdifQso[] = Array.from({ length: N }, (_, i) => ({
   qsoAt: start + i * 97,
   band: i % 2 ? '20m' : '40m',
   mode: i % 3 ? 'SSB' : 'CW',
-  station: 'M1DST',
+  station: 'M0TST',
   grid: 'IO91WM',
   myGrid: 'IO92AB',
   potaRef: i % 7 ? null : 'GB-0001',
