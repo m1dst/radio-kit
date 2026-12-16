@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.10.0 — 2026-12-14
+## 0.11.0 — 2026-12-16
 
-For War Machines' mode groups (spec 019) and Worked All's ADIF log download (spec 035).
+For Worked All's ADIF log download (spec 035).
 
 ### Added
 - `./adif`: writing ADIF 3.1.4, the parser's inverse. `adifField(name, value)` writes one
@@ -12,6 +12,12 @@ For War Machines' mode groups (spec 019) and Worked All's ADIF log download (spe
   one Unix-seconds `qsoAt` for QSO_DATE and TIME_ON, plus `extra` fields such as `APP_…`), with
   fields in a fixed order. Round-trip tested against `parseAdif` and `recordToQsoInput` over the
   ADIF fixtures. 100,000 contacts take about 250 ms in workerd (`bench/adif-write.bench-test.ts`).
+
+## 0.10.0 — 2026-12-14
+
+For War Machines' mode groups (spec 019).
+
+### Added
 - `./ham`: `modeGroupMembers(group)` lists every mode name that `modeGroup` puts in `cw`, `phone`
   or `digital` on its own, as normalised modes, sorted and frozen (`cw` is just `CW`; `other` has no
   list, since it also takes every unrecognised mode). A product can store a group's list to fix its
