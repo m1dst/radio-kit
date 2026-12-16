@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.1 — 2026-12-16
+
+### Fixed
+- `./ham`: `modeGroupMembers` builds its lists on first call instead of at import. Work done at import
+  can't be tree-shaken, so every product importing `./ham` carried it in its bundle (Worked All's main
+  chunk grew by about 0.5 KB gzipped without calling it).
+
 ## 0.11.0 — 2026-12-16
 
 For Worked All's ADIF log download (spec 035).
