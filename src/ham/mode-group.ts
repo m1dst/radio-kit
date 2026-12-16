@@ -89,11 +89,15 @@ const KNOWN_DIGITAL = new Set([
 /** The groups with a fixed list of members: `other` also takes every unrecognised mode, so it has none. */
 export type ListedModeGroup = Exclude<ModeGroup, 'other'>;
 
-const MEMBERS: Record<ListedModeGroup, readonly string[]> = (() => {
+// Built on first use, not at import: top-level work can't be tree-shaken, so a product that never
+// calls modeGroupMembers would still carry it in its bundle.
+let members: Record<ListedModeGroup, readonly string[]> | undefined;
+
+function membersOf(): Record<ListedModeGroup, readonly string[]> {
   const of = (group: ListedModeGroup, names: Iterable<string>) =>
     Object.freeze([...new Set(names)].filter((n) => normalizeMode(n, undefined) === n && modeGroup(n) === group).sort());
   return { cw: of('cw', ['CW']), phone: of('phone', PHONE), digital: of('digital', KNOWN_DIGITAL) };
-})();
+}
 
 /**
  * Every mode name that `modeGroup` puts in `group` on its own (no SUBMODE), as normalised mode
@@ -102,5 +106,6 @@ const MEMBERS: Record<ListedModeGroup, readonly string[]> = (() => {
  * such as PCW are recognised only as a SUBMODE, so `cw` is just `CW`.
  */
 export function modeGroupMembers(group: ListedModeGroup): readonly string[] {
-  return MEMBERS[group];
+  members ??= membersOf();
+  return members[group];
 }
