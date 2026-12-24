@@ -68,18 +68,31 @@ export interface AuthPolicy<E extends AuthEnv = AuthEnv> {
   /** What the API returns as the principal (default: everything except the session id). */
   publicPrincipal?(p: Principal): unknown;
   messages?: { callsignTaken?(callsign: string): string };
+  /**
+   * Also accept an approved alias (`player_aliases.status = 'approved'`) as the callsign at sign-in
+   * and recovery, for the same player and key. Default false: only the primary signs in. A revoked
+   * or unknown callsign fails exactly like a wrong key either way.
+   */
+  signInWithAliases?: boolean;
   /** For tests: the fetch used for Turnstile verification. */
   fetch?: typeof fetch;
 }
 
-const SELECT_LIVE_KEY = `SELECT p.id, p.status FROM players p JOIN credentials k ON k.player_id = p.id
-  WHERE p.callsign = ?1 AND p.status <> 'deleted' AND k.kind = 'access_key' AND k.revoked_at IS NULL AND k.verifier = ?2`;
+/** Who a typed callsign names: the primary only, or (opt-in) also an approved alias's player. */
+const PRIMARY_ONLY = 'p.callsign = ?1';
+const PRIMARY_OR_ALIAS = "(p.callsign = ?1 OR p.id = (SELECT a.player_id FROM player_aliases a WHERE a.callsign = ?1 AND a.status = 'approved'))";
+
+const selectLiveKey = (who: string) => `SELECT p.id, p.callsign, p.status FROM players p JOIN credentials k ON k.player_id = p.id
+  WHERE ${who} AND p.status <> 'deleted' AND k.kind = 'access_key' AND k.revoked_at IS NULL AND k.verifier = ?2`;
 
 export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity>, policy: AuthPolicy<E>) {
   const cc: CredentialCrypto = credentialCrypto(identity);
   const view = (p: Principal) => (policy.publicPrincipal ? policy.publicPrincipal(p) : p);
   const takenMessage = (call: string) =>
     policy.messages?.callsignTaken?.(call) ?? 'This callsign is already registered. Sign in with your access key, or ask your organiser for a recovery code.';
+
+  const who = policy.signInWithAliases ? PRIMARY_OR_ALIAS : PRIMARY_ONLY;
+  const SELECT_LIVE_KEY = selectLiveKey(who);
 
   const clientIp = (c: RequestContext<E>) => c.request.headers.get('CF-Connecting-IP') ?? 'unknown';
   const clientKey = (c: RequestContext<E>) =>
@@ -91,21 +104,33 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     return v.callsign;
   }
 
-  async function newSessionStatement(db: D1Database, callsign: string, now: number) {
+  /**
+   * A new session for a player, by id; or by callsign at registration, where the player row is
+   * inserted in the same batch and has no id yet.
+   */
+  async function newSessionStatement(db: D1Database, player: { id: number } | { callsign: string }, now: number) {
     const token = cc.generateSessionToken();
     const hash = await cc.sessionTokenHash(token);
     const expiresAt = now + SESSION_TTL_SECONDS;
-    const stmt = db
-      .prepare('INSERT INTO sessions (player_id, token_hash, created_at, expires_at, last_seen_at) SELECT id, ?2, ?3, ?4, ?3 FROM players WHERE callsign = ?1')
-      .bind(callsign, hash, now, expiresAt);
+    const stmt =
+      'id' in player
+        ? db
+            .prepare('INSERT INTO sessions (player_id, token_hash, created_at, expires_at, last_seen_at) VALUES (?1, ?2, ?3, ?4, ?3)')
+            .bind(player.id, hash, now, expiresAt)
+        : db
+            .prepare(
+              'INSERT INTO sessions (player_id, token_hash, created_at, expires_at, last_seen_at) SELECT id, ?2, ?3, ?4, ?3 FROM players WHERE callsign = ?1',
+            )
+            .bind(player.callsign, hash, now, expiresAt);
     return { token, stmt, expiresAt };
   }
 
-  async function principalFor(db: D1Database, callsign: string, expiresAt: number): Promise<Principal> {
-    const p = await db
-      .prepare('SELECT id, callsign, status FROM players WHERE callsign = ?1')
-      .bind(callsign)
-      .first<{ id: number; callsign: string; status: string }>();
+  async function principalFor(db: D1Database, player: { id: number } | { callsign: string }, expiresAt: number): Promise<Principal> {
+    const p = await (
+      'id' in player
+        ? db.prepare('SELECT id, callsign, status FROM players WHERE id = ?1').bind(player.id)
+        : db.prepare('SELECT id, callsign, status FROM players WHERE callsign = ?1').bind(player.callsign)
+    ).first<{ id: number; callsign: string; status: string }>();
     if (!p) throw fail('INTERNAL_ERROR', 'Player not found after write');
     const aliases = await db
       .prepare("SELECT callsign FROM player_aliases WHERE player_id = ?1 AND status = 'approved' ORDER BY callsign")
@@ -201,7 +226,7 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
 
     const key = cc.generateAccessKey();
     const verifier = (await cc.accessKeyVerifier(key.raw))!;
-    const session = await newSessionStatement(c.env.DB, callsign, c.now);
+    const session = await newSessionStatement(c.env.DB, { callsign }, c.now);
     const db = c.env.DB;
     try {
       // One transaction: UNIQUE(callsign) makes concurrent claims atomic.
@@ -219,7 +244,7 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     }
     c.log('info', 'player_registered', {});
     c.responseHeaders.append('Set-Cookie', sessionCookie(identity, session.token, SESSION_TTL_SECONDS));
-    return jsonResponse({ principal: view(await principalFor(db, callsign, session.expiresAt)), accessKey: key.display }, { status: 201 });
+    return jsonResponse({ principal: view(await principalFor(db, { callsign }, session.expiresAt)), accessKey: key.display }, { status: 201 });
   }
 
   async function login(c: RequestContext<E>): Promise<Response> {
@@ -234,7 +259,7 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     await consumeLimit(db, policy.limits.loginFailPerClient, ip, c.now);
     const kind = classifyAccessKey(identity, accessKey);
     const verifier = kind && 'raw' in kind ? await cc.accessKeyVerifier(kind.raw) : null;
-    const row = verifier ? await db.prepare(SELECT_LIVE_KEY).bind(callsign, verifier).first<{ id: number; status: string }>() : null;
+    const row = verifier ? await db.prepare(SELECT_LIVE_KEY).bind(callsign, verifier).first<{ id: number; callsign: string; status: string }>() : null;
     if (!row) {
       c.log('warn', 'login_failed', {});
       // Per callsign: failures only, counted after the check, so the owner's correct key always
@@ -244,10 +269,10 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     }
     await refundStatement(db, policy.limits.loginFailPerClient, ip, c.now).run();
     if (row.status === 'suspended') throw fail('ACCOUNT_SUSPENDED', 'This account is suspended. Please contact your club organiser.');
-    const session = await newSessionStatement(db, callsign, c.now);
+    const session = await newSessionStatement(db, { id: row.id }, c.now);
     await session.stmt.run();
     c.responseHeaders.append('Set-Cookie', sessionCookie(identity, session.token, SESSION_TTL_SECONDS));
-    return jsonResponse({ authenticated: true, principal: view(await principalFor(db, callsign, session.expiresAt)) });
+    return jsonResponse({ authenticated: true, principal: view(await principalFor(db, { id: row.id }, session.expiresAt)) });
   }
 
   async function recover(c: RequestContext<E>): Promise<Response> {
@@ -262,12 +287,12 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     const row = verifier
       ? await db
           .prepare(
-            `SELECT k.id AS credential_id, p.id AS player_id, p.status FROM players p JOIN credentials k ON k.player_id = p.id
-              WHERE p.callsign = ?1 AND p.status <> 'deleted' AND k.kind = 'recovery_code' AND k.verifier = ?2
+            `SELECT k.id AS credential_id, p.id AS player_id, p.callsign, p.status FROM players p JOIN credentials k ON k.player_id = p.id
+              WHERE ${who} AND p.status <> 'deleted' AND k.kind = 'recovery_code' AND k.verifier = ?2
                 AND k.used_at IS NULL AND k.revoked_at IS NULL AND (k.expires_at IS NULL OR k.expires_at > ?3)`,
           )
           .bind(callsign, verifier, c.now)
-          .first<{ credential_id: number; player_id: number; status: string }>()
+          .first<{ credential_id: number; player_id: number; callsign: string; status: string }>()
       : null;
     const invalid = () => fail('RECOVERY_INVALID', 'The recovery code is invalid, expired or already used. Ask your organiser for a new one.');
     if (!row) {
@@ -278,7 +303,7 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
     if (row.status === 'suspended') throw fail('ACCOUNT_SUSPENDED', 'This account is suspended. Please contact your club organiser.');
     const key = cc.generateAccessKey();
     const newVerifier = (await cc.accessKeyVerifier(key.raw))!;
-    const session = await newSessionStatement(db, callsign, c.now);
+    const session = await newSessionStatement(db, { id: row.player_id }, c.now);
     const results = await db.batch([
       db.prepare('UPDATE credentials SET used_at = ?2 WHERE id = ?1 AND used_at IS NULL').bind(row.credential_id, c.now),
       db.prepare("UPDATE credentials SET revoked_at = ?2 WHERE player_id = ?1 AND kind = 'access_key' AND revoked_at IS NULL").bind(row.player_id, c.now),
@@ -287,11 +312,11 @@ export function createAuth<E extends AuthEnv>(identity: Readonly<ProductIdentity
         .prepare("INSERT INTO credentials (player_id, kind, verifier, created_at, created_by) VALUES (?1, 'access_key', ?2, ?3, 'recovery')")
         .bind(row.player_id, newVerifier, c.now),
       session.stmt,
-      ...audit(db, { at: c.now, playerId: row.player_id, callsign, action: 'recover' }),
+      ...audit(db, { at: c.now, playerId: row.player_id, callsign: row.callsign, action: 'recover' }),
     ]);
     if ((results[0]?.meta.changes ?? 0) !== 1) throw invalid();
     c.responseHeaders.append('Set-Cookie', sessionCookie(identity, session.token, SESSION_TTL_SECONDS));
-    return jsonResponse({ principal: view(await principalFor(db, callsign, session.expiresAt)), accessKey: key.display });
+    return jsonResponse({ principal: view(await principalFor(db, { id: row.player_id }, session.expiresAt)), accessKey: key.display });
   }
 
   async function rotateKey(c: RequestContext<E>): Promise<Response> {
