@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.12.0 — 2026-12-24
+
+For Worked All's primary callsign switch (spec 040).
+
+### Added
+- `./auth`: `AuthPolicy.signInWithAliases` (default `false`). When on, `login` and `recover` also
+  accept an approved alias (`player_aliases.status = 'approved'`) as the callsign, for the same
+  player and key. The session and the returned principal are the player's, with `callsign` the
+  primary; audit facts carry the primary. A revoked or unknown callsign fails exactly like a wrong
+  key (`INVALID_CREDENTIALS`, `RECOVERY_INVALID`). Rate limits are unchanged: the per-callsign
+  failure bucket is keyed by the callsign typed. With the flag off, sign-in is as in 0.11.1.
+
+### Changed
+- `./auth`: sign-in and recovery create the session and load the principal by player id rather than
+  by callsign. No change to tables, error codes or responses.
+
 ## 0.11.1 — 2026-12-16
 
 ### Fixed
