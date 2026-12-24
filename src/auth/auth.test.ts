@@ -86,8 +86,8 @@ const VARIANTS: Variant[] = [
 for (const v of VARIANTS) {
   describe(`auth (${v.name})`, () => {
     const db = () => (env as unknown as Env).DB;
-    function makeApp(fetchImpl?: typeof fetch) {
-      const auth = createAuth<Env>(v.identity, v.policy(fetchImpl));
+    function makeApp(fetchImpl?: typeof fetch, extra: Partial<AuthPolicy<Env>> = {}) {
+      const auth = createAuth<Env>(v.identity, { ...v.policy(fetchImpl), ...extra });
       const router = new Router<Env>()
         .post('/auth/register', auth.register)
         .post('/auth/login', auth.login)
@@ -351,6 +351,81 @@ for (const v of VARIANTS) {
       expect(ok.status).toBe(201);
       // A missing token is refused without calling Cloudflare; only the recovery (with a token) is verified, and only where the policy asks.
       expect(calls).toBe(v.name === 'War Machines' ? 0 : 1);
+    });
+
+    describe('sign-in under approved aliases (signInWithAliases)', () => {
+      const WRONG = `${v.identity.keyPrefix}-0000-0000-0000-0000-0000-0000-00`;
+      async function setUp(signInWithAliases?: boolean) {
+        const app = makeApp(undefined, signInWithAliases === undefined ? {} : { signInWithAliases });
+        const key = String((await client(app).req('POST', '/auth/register', { callsign: 'M9WHQ' })).json.accessKey);
+        const pid = (await db().prepare('SELECT id FROM players').first<{ id: number }>())!.id;
+        await db()
+          .prepare("INSERT INTO player_aliases (player_id, callsign, status, created_at) VALUES (?1, '2E0WHQ', 'approved', 1), (?1, 'M7WHQ', 'revoked', 1)")
+          .bind(pid)
+          .run();
+        await db().prepare('DELETE FROM test_audit').run();
+        return { app, key, pid };
+      }
+      const strip = (j: Record<string, any>) => ({ ...j, requestId: 0 });
+
+      it('signs in under an approved alias as the same player, with the primary in the principal and audit', async () => {
+        const { app, key, pid } = await setUp(true);
+        const b = client(app, '203.0.113.70');
+        const ok = await b.req('POST', '/auth/login', { callsign: '2e0whq', accessKey: key });
+        expect(ok.status).toBe(200);
+        expect(ok.json.principal).toMatchObject({ callsign: 'M9WHQ', aliases: ['2E0WHQ'] });
+        const me = await b.req('GET', '/private');
+        expect(me.status).toBe(200);
+        expect(me.json).toMatchObject({ playerId: pid, callsign: 'M9WHQ' });
+        expect((await db().prepare('SELECT COUNT(*) AS n FROM sessions WHERE player_id = ?1').bind(pid).first<{ n: number }>())!.n).toBe(2);
+        expect((await client(app, '203.0.113.71').req('POST', '/auth/login', { callsign: 'M9WHQ', accessKey: key })).status).toBe(200);
+      });
+
+      it('fails a revoked alias, an unknown callsign and a wrong key identically', async () => {
+        const { app, key } = await setUp(true);
+        const revoked = await client(app, '203.0.113.72').req('POST', '/auth/login', { callsign: 'M7WHQ', accessKey: key });
+        const unknown = await client(app, '203.0.113.73').req('POST', '/auth/login', { callsign: 'G4NONE', accessKey: key });
+        const wrong = await client(app, '203.0.113.74').req('POST', '/auth/login', { callsign: '2E0WHQ', accessKey: WRONG });
+        expect(revoked.status).toBe(401);
+        expect(strip(revoked.json)).toEqual(strip(unknown.json));
+        expect(strip(wrong.json)).toEqual(strip(unknown.json));
+        expect(revoked.json.error.code).toBe('INVALID_CREDENTIALS');
+      });
+
+      it('recovers under an approved alias; a revoked alias fails like a bad code', async () => {
+        const { app, pid } = await setUp(true);
+        const issued = await app.auth.recoveryCodeStatements(db(), pid, T0);
+        await db().batch(issued.statements);
+        const revoked = await client(app, '203.0.113.75').req('POST', '/auth/recover', { callsign: 'M7WHQ', recoveryCode: issued.display });
+        const bad = await client(app, '203.0.113.76').req('POST', '/auth/recover', { callsign: '2E0WHQ', recoveryCode: WRONG });
+        expect(strip(revoked.json)).toEqual(strip(bad.json));
+        expect(revoked.json.error.code).toBe('RECOVERY_INVALID');
+        const r = client(app, '203.0.113.77');
+        const ok = await r.req('POST', '/auth/recover', { callsign: '2E0WHQ', recoveryCode: issued.display });
+        expect(ok.status).toBe(200);
+        expect(ok.json.principal.callsign).toBe('M9WHQ');
+        expect((await r.req('GET', '/private')).json.playerId).toBe(pid);
+        expect((await db().prepare("SELECT target FROM test_audit WHERE action = 'recover'").all()).results).toEqual([{ target: 'M9WHQ' }]);
+      });
+
+      for (const flag of [false, undefined]) {
+        it(`refuses an approved alias when the flag is ${String(flag)}`, async () => {
+          const { app, key, pid } = await setUp(flag);
+          const r = await client(app, '203.0.113.78').req('POST', '/auth/login', { callsign: '2E0WHQ', accessKey: key });
+          expect(r.status).toBe(401);
+          expect(r.json.error.code).toBe('INVALID_CREDENTIALS');
+          const issued = await app.auth.recoveryCodeStatements(db(), pid, T0);
+          await db().batch(issued.statements);
+          expect((await client(app, '203.0.113.79').req('POST', '/auth/recover', { callsign: '2E0WHQ', recoveryCode: issued.display })).json.error.code).toBe(
+            'RECOVERY_INVALID',
+          );
+        });
+      }
+
+      it('still refuses to register a callsign held as an approved alias', async () => {
+        const { app } = await setUp(true);
+        expect((await client(app, '203.0.113.80').req('POST', '/auth/register', { callsign: '2E0WHQ' })).json.error.code).toBe('CALLSIGN_TAKEN');
+      });
     });
 
     it('writes no audit row of its own outside the policy callback', async () => {
